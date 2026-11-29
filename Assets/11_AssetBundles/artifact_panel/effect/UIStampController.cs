@@ -15,6 +15,8 @@ public class UIStampController : MonoBehaviour {
     public Rect circleContact = new Rect(0,0,1,1), heartContact = new Rect(0,0,1,1), starContact = new Rect(0,0,1,1);
     [Range(.05f,1f)] public float duration=.42f;
     [Range(0,.2f)] public float pressSpread=.065f;
+    [Tooltip("Normalized time to maximum spread.")] [Range(.01f,.95f)] public float pressAttack=.20f;
+    [Tooltip("Normalized time at which spread returns to normal.")] [Range(.02f,1f)] public float pressRecovery=.75f;
     [Range(.5f,2f)] public float maskScale=1.1f;
     [Range(0,1)] public float imprintDepth=.32f;
     [Range(0,1)] public float waveStrength=.42f;
@@ -97,7 +99,7 @@ public class UIStampController : MonoBehaviour {
         render.SetVector("_SpriteUVBounds",mat.GetVector("_SpriteUVBounds"));
         render.SetTexture("_IdleNoise",mat.GetTexture("_IdleNoise")); render.SetVector("_IdleOffset",mat.GetVector("_IdleOffset"));
     }
-    static readonly string[] FloatKeys={"_Active","_T","_Spread","_Depth","_Wave","_Distort","_MaskScale","_IdleStrength","_IdleTiling"};
+    static readonly string[] FloatKeys={"_Active","_T","_Spread","_Depth","_Wave","_Distort","_MaskScale","_PressAttack","_PressRecovery","_IdleStrength","_IdleTiling"};
     void ApplyFrame(float t) { SetFloat("_T",Mathf.Clamp01(t)); Sync(); }
     public void Play() { StampContact(); }
     public void StampContact() {
@@ -125,6 +127,7 @@ public class UIStampController : MonoBehaviour {
         mat.SetVector("_Rect",new Vector4(lr.xMin,lr.yMin,lr.width,lr.height));
         SetFloat("_Spread",pressSpread); SetFloat("_Depth",imprintDepth); SetFloat("_Wave",waveStrength); SetFloat("_Distort",distortion);
         SetFloat("_MaskScale",maskScale);
+        SetFloat("_PressAttack",pressAttack); SetFloat("_PressRecovery",pressRecovery);
         SetFloat("_Active",1); elapsed=0; playing=true; ApplyFrame(0);
         if(debugLogs) Debug.Log("[Stamp V8] "+s.name+" center="+center+" timeScale="+Time.timeScale+" setupMs="+((Time.realtimeSinceStartup-contactStart)*1000f),this);
     }

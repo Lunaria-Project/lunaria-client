@@ -12,6 +12,8 @@ Properties {
  _Active("Active",Float)=0
  _T("Progress",Float)=0
  _Spread("Spread",Float)=.065
+ _PressAttack("Press Attack",Float)=.20
+ _PressRecovery("Press Recovery End",Float)=.75
  _Depth("Depth",Float)=.32
  _Wave("Wave",Float)=.42
  _Distort("Distort",Float)=.012
@@ -43,10 +45,13 @@ SubShader {
  struct v2f { float4 pos:SV_POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; float2 local:TEXCOORD1; float2 clipPos:TEXCOORD2; };
  sampler2D _MainTex,_Shape,_IdleNoise; float4 _Color,_TextureSampleAdd,_ClipRect,_Center,_Inv,_Rect;
  float _Active,_T,_Spread,_Depth,_Wave,_Distort,_MaskScale;
+ float _PressAttack,_PressRecovery;
  float _IdleStrength,_IdleTiling; float4 _IdleOffset,_SpriteUVBounds,_MainTex_TexelSize;
  v2f vert(app v) {
   v2f o; o.local=(v.vertex.xy-_Rect.xy)/max(_Rect.zw,float2(.001,.001));
-  float t=saturate(_T); float press=exp(-7*t)*_Active;
+  float t=saturate(_T); float attack=clamp(_PressAttack,.01,.95);
+  float recovery=clamp(_PressRecovery,attack+.001,1.0);
+  float press=smoothstep(0.0,attack,t)*(1.0-smoothstep(attack,recovery,t))*_Active;
   float2 mid=_Rect.xy+_Rect.zw*.5; v.vertex.xy+=(v.vertex.xy-mid)*_Spread*press;
   o.pos=UnityObjectToClipPos(v.vertex); o.clipPos=v.vertex.xy; o.uv=v.uv; o.color=v.color*_Color; return o;
  }
