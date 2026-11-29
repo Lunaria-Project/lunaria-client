@@ -3,7 +3,7 @@ using UnityEngine;
 
 public struct ArtifactCraftPaymentPopupParameter : IPopupParameter
 {
-    public long RequiredCoinQuantity { get; init; }
+    public int ArtifactItemId { get; init; }
 }
 
 public class ArtifactCraftPaymentPopup : Popup<ArtifactCraftPaymentPopupParameter>
@@ -17,9 +17,13 @@ public class ArtifactCraftPaymentPopup : Popup<ArtifactCraftPaymentPopupParamete
     private const string CardAbleLayoutKey = "CardAble";
     private const string CardDisableLayoutKey = "CardDisable";
 
+    private int _artifactItemId;
+
     protected override void OnShow(ArtifactCraftPaymentPopupParameter parameter)
     {
-        var requiredCoinQuantity = parameter.RequiredCoinQuantity;
+        _artifactItemId = parameter.ArtifactItemId;
+
+        var requiredCoinQuantity = GameData.Instance.GetArtifactCraftData(_artifactItemId).RequiredCoinQuantity;
         _coinTexts.SetTexts(requiredCoinQuantity.ToPrice());
 
         var hasEnoughCoin = UserData.Instance.GetMainCoinCount() >= requiredCoinQuantity;
@@ -34,10 +38,20 @@ public class ArtifactCraftPaymentPopup : Popup<ArtifactCraftPaymentPopupParamete
     public void OnCoinPaymentButtonClick()
     {
         // TODO(지선): 코인 결제 처리
+        OnHideButtonClick();
+        PopupManager.Instance.ShowPopup(PopupManager.Type.ArtifactCraft, new ArtifactCraftPopupParameter
+        {
+            ArtifactItemId = _artifactItemId,
+        });
     }
 
     public void OnCardPaymentButtonClick()
     {
         // TODO(지선): 카드 결제 처리
+        OnHideButtonClick();
+        PopupManager.Instance.ShowPopup(PopupManager.Type.ArtifactCraft, new ArtifactCraftPopupParameter
+        {
+            ArtifactItemId = _artifactItemId,
+        });
     }
 }

@@ -2,19 +2,19 @@ using System;
 using Lunaria;
 using UnityEngine;
 
-public struct ArtifactCraftPopupParameter : IPopupParameter
+public struct ArtifactCraftConfirmPopupParameter : IPopupParameter
 {
     public int ArtifactItemId { get; init; }
     public Action OnConfirm { get; init; }
 }
 
-public class ArtifactCraftConfirmPopup : Popup<ArtifactCraftPopupParameter>
+public class ArtifactCraftConfirmPopup : Popup<ArtifactCraftConfirmPopupParameter>
 {
     [SerializeField] private ItemThumbnail _thumbnail;
 
     private Action _onConfirm;
 
-    protected override void OnShow(ArtifactCraftPopupParameter parameter)
+    protected override void OnShow(ArtifactCraftConfirmPopupParameter parameter)
     {
         _thumbnail.SetData(parameter.ArtifactItemId);
         _onConfirm = parameter.OnConfirm;

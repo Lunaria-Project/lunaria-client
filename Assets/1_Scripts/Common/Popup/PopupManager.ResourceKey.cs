@@ -27,6 +27,8 @@ public partial class PopupManager
         LibraryMinigameResult = 20,
         ArtifactCraftConfirm = 21,
         ArtifactCraftPayment = 22,
+        ArtifactCraft = 23,
+        ArtifactCraftResult = 24,
     }
 
     private readonly Dictionary<Type, string> _popupResourceKey = new()
@@ -52,5 +54,7 @@ public partial class PopupManager
         { Type.LibraryMinigameReady, "library_minigame_ready_popup" },
         { Type.ArtifactCraftConfirm, "artifact_craft_confirm_popup" },
         { Type.ArtifactCraftPayment, "artifact_craft_payment_popup" },
+        { Type.ArtifactCraft, "artifact_craft_popup" },
+        { Type.ArtifactCraftResult, "artifact_craft_result_popup" },
     };
 }

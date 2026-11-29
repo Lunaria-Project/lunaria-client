@@ -246,7 +246,7 @@ public class ArtifactCraftContent : MonoBehaviour
 
     private void OnHandlePulled()
     {
-        var popup = PopupManager.Instance.ShowPopup(PopupManager.Type.ArtifactCraftConfirm, new ArtifactCraftPopupParameter
+        var popup = PopupManager.Instance.ShowPopup(PopupManager.Type.ArtifactCraftConfirm, new ArtifactCraftConfirmPopupParameter
         {
             ArtifactItemId = _selectedCraftId,
             OnConfirm = OnCraftConfirm,
@@ -257,10 +257,9 @@ public class ArtifactCraftContent : MonoBehaviour
 
     private void OnCraftConfirm()
     {
-        var craftData = GameData.Instance.GetArtifactCraftData(_selectedCraftId);
         PopupManager.Instance.ShowPopup(PopupManager.Type.ArtifactCraftPayment, new ArtifactCraftPaymentPopupParameter
         {
-            RequiredCoinQuantity = craftData.RequiredCoinQuantity,
+            ArtifactItemId = _selectedCraftId,
         });
     }
 
