@@ -96,5 +96,12 @@ public static partial class LunariaMenu
         var source = menuCommand.context as UnityEngine.UI.Button;
         UIEditor.ChangeScript<UnityEngine.UI.Button, Lunaria.Button>(source);
     }
+
+    [MenuItem("CONTEXT/Slider/Slider => SimpleGauge", false)]
+    private static void ChangeToSimpleGauge(MenuCommand menuCommand)
+    {
+        var source = menuCommand.context as UnityEngine.UI.Slider;
+        UIEditor.ChangeScript<UnityEngine.UI.Slider, Lunaria.SimpleGauge>(source);
+    }
 }
 #endif
