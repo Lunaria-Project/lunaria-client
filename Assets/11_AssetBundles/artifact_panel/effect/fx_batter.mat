@@ -7,16 +7,15 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: fx_distort_bg_01
-  m_Shader: {fileID: 4800000, guid: b312830d45ff146e9af1d3adf8e673ee, type: 3}
+  m_Name: fx_batter
+  m_Shader: {fileID: 4800000, guid: f5bac7adae8d3bd4396d25815a3a6827, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _MTEXWRAPMODE_NONE
+  m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 1
-  m_DoubleSidedGI: 1
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
@@ -25,7 +24,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _Atex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: a8ba280b99394b144b8e148c2aa0989f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -44,25 +43,25 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _DsAtex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - _Dstex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Dtex:
-        m_Texture: {fileID: 2800000, guid: d72af35248991d742a1d0c89c17daf8a, type: 3}
-        m_Scale: {x: 1, y: 1}
+        m_Texture: {fileID: 2800000, guid: 057137d610c2dd3409411df5c2fff6cd, type: 3}
+        m_Scale: {x: 0.5, y: 2}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _IdleNoise:
+        m_Texture: {fileID: 2800000, guid: 9a17052784bdf314b8a54fd39bef1aa4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 5200476a20c5b8342993e773370a81bb, type: 3}
-        m_Scale: {x: 2, y: 1}
+        m_Texture: {fileID: 2800000, guid: c2c1827f4b1954849b923a8592bc6024, type: 3}
+        m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
@@ -76,24 +75,32 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Shape:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StampTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SubTex:
-        m_Texture: {fileID: 2800000, guid: 9bdfa4860356079429d7ec121a66d783, type: 3}
-        m_Scale: {x: 0.3, y: 1}
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AClip: 0.01
-    - _Ai: 0
+    - _Active: 0
+    - _Ai: 1
     - _AtexSpdX: 0
     - _AtexSpdY: 0
     - _BumpScale: 1
     - _ColorMask: 15
     - _Culling: 0
     - _Cutoff: 0.5
+    - _Depth: 0.32
     - _DetailNormalMapScale: 1
-    - _Di: 0.5
-    - _DsAi: 0
-    - _DsDi: 0
+    - _Di: 0.2
+    - _Distort: 0.012
     - _DsEdgeMul: 0
     - _DsEdgeRange: 0
     - _Dsi: 0
@@ -102,24 +109,32 @@ Material:
     - _DstexSpdX: 0
     - _DstexSpdY: 0
     - _DtexSpdX: 0.2
-    - _DtexSpdY: 0
+    - _DtexSpdY: 0.4
+    - _Expansion: 3
     - _Fade: 1
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
+    - _GlowIntensity: 0.3
+    - _IdleStrength: 0.5
+    - _IdleTiling: 1.5
+    - _ImprintDepth: 0.45
+    - _MaskScale: 1.1
     - _Metallic: 0
     - _Mode: 0
-    - _MtexSpdX: 2
+    - _MtexSpdX: 0
     - _MtexSpdY: 0
-    - _MtexWrapMode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
+    - _PressSpread: 0
+    - _Progress: 0
     - _SBDi: 0
     - _SBMix: 0
-    - _SBtexSpdX: 1
+    - _SBtexSpdX: 0
     - _SBtexSpdY: 0
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
+    - _Spread: 0.065
     - _SrcBlend: 1
     - _SrcMode: 5
     - _Stencil: 0
@@ -127,22 +142,32 @@ Material:
     - _StencilOp: 0
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
+    - _T: 0
     - _UVSec: 0
-    - _UseDDsTex: 0
-    - _UseDsATex: 0
-    - _UsePolar: 0
     - _UseUIAlphaClip: 0
     - _UseUnscaledTime: 0
+    - _Wave: 0.42
+    - _WaveCount: 3
+    - _WaveStrength: 0.018
+    - _WaveWidth: 0.012
     - _ZWrite: 1
     - _Zwrite: 0
     m_Colors:
+    - _Center: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DsEdgeC: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _MtexC: {r: 1, g: 1, b: 1, a: 1}
-    - _MtexUV: {r: 0, g: 0, b: 1, a: 1}
+    - _HighlightColor: {r: 1, g: 1, b: 1, a: 1}
+    - _IdleOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _Inv: {r: 2, g: 0, b: 0, a: 2}
+    - _LiquidRect: {r: 0, g: 0, b: 1, a: 1}
+    - _MtexC: {r: 1.4142135, g: 1.4142135, b: 1.4142135, a: 1}
+    - _Rect: {r: 0, g: 0, b: 1, a: 1}
     - _SBtexC: {r: 1, g: 1, b: 1, a: 1}
-    - _UnscaledTime: {r: 31.932322, g: 638.6464, b: 1277.2928, a: 1915.9392}
+    - _SpriteUVBounds: {r: 0, g: 0, b: 1, a: 1}
+    - _StampCenter: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _StampInverse: {r: 2, g: 0, b: 0, a: 2}
+    - _UnscaledTime: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
