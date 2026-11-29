@@ -65,6 +65,8 @@ public class ArtifactCraftContent : MonoBehaviour
     public void OnShow()
     {
         gameObject.SetActive(true);
+        UserData.Instance.OnArtifactCreated -= OnArtifactCreated;
+        UserData.Instance.OnArtifactCreated += OnArtifactCreated;
 
         _craftDataList.Clear();
         _craftDataList.AddRange(GameData.Instance.DTArtifactCraftData.Values);
@@ -88,6 +90,8 @@ public class ArtifactCraftContent : MonoBehaviour
 
     public void OnHide()
     {
+        UserData.Instance.OnArtifactCreated -= OnArtifactCreated;
+
         if (_autoFillSequence != null)
         {
             _autoFillSequence.Kill();
@@ -261,6 +265,14 @@ public class ArtifactCraftContent : MonoBehaviour
         {
             ArtifactItemId = _selectedCraftId,
         });
+    }
+
+    private void OnArtifactCreated(int craftId)
+    {
+        _filledMaterialIds.Clear();
+        RefreshTabs();
+        RefreshMaterialList();
+        RefreshInputSlots();
     }
 
     private void OnTabClick(int craftId)
