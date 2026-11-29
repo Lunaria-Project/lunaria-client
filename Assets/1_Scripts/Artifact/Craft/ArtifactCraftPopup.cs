@@ -22,6 +22,8 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
     [SerializeField] private GameObject _mixingBlockObject;
     [SerializeField] private DragArea _dragArea;
     [SerializeField] private UnityEngine.UI.Slider _gaugeSlider;
+    [SerializeField] private GameObject _gaugeMixingEffectObject;
+    [SerializeField] private GameObject _gaugeCompleteEffectObject;
     [SerializeField] private GameObject _mixingEffectObject;
     [Tooltip("게이지를 가득 채우는 데 필요한 총 드래그 거리 (화면 높이의 배수)")]
     [SerializeField, Min(0.1f)] private float _requiredDragScreenHeights = 3f;
@@ -60,7 +62,18 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
         {
             case State.Mixing:
             {
-                if (_isPressed) return;
+                if (_isPressed)
+                {
+                    if (_gaugeSlider.value > 0.01f && !_gaugeMixingEffectObject.activeSelf)
+                    {
+                        _gaugeMixingEffectObject.SetActive(true);
+                    }
+                    if (_gaugeSlider.value > 0.98f && _gaugeMixingEffectObject.activeSelf)
+                    {
+                        _gaugeMixingEffectObject.SetActive(false);
+                    }
+                    return;
+                }
 
                 _idleTimer += Time.unscaledDeltaTime;
                 if (_idleTimer < IdleGuideDelaySeconds) return;
@@ -73,6 +86,9 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
             {
                 _completeTimer += Time.unscaledDeltaTime;
                 if (_completeTimer < _mixingCompleteEffectDurationSeconds) return;
+
+                _gaugeCompleteEffectObject.SetActive(true);
+                _gaugeMixingEffectObject.SetActive(false);
 
                 _state = State.Stamping;
                 _mixingCompleteEffectObject.SetActive(false);
@@ -113,6 +129,8 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
         _idleTimer = 0f;
         _completeTimer = 0f;
         _gaugeSlider.normalizedValue = 0f;
+        _gaugeCompleteEffectObject.SetActive(false);
+        _gaugeMixingEffectObject.SetActive(false);
         _mixingBlockObject.SetActive(true);
         _mixingEffectObject.SetActive(false);
         _mixingCompleteEffectObject.SetActive(false);
