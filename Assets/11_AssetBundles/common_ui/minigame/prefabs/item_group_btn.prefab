@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5543912955615432052}
   - component: {fileID: 3462638458996107597}
   - component: {fileID: 1556520625088068515}
+  - component: {fileID: 2949959951123030419}
   m_Layer: 5
   m_Name: Btn1
   m_TagString: Untagged
@@ -124,7 +125,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 3
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -149,6 +150,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2949959951123030419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920352147265471699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 029cacefe2eb4398892917929ea44596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pressedScaleMultiplier: {x: 1.2, y: 0.94, z: 1}
+  pressDuration: 0.06
+  releaseDuration: 0.12
+  releaseOvershoot: 1.7
 --- !u!1 &1787752344048294351
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,6 +329,7 @@ GameObject:
   - component: {fileID: 7481897505342448692}
   - component: {fileID: 2206578227953401187}
   - component: {fileID: 10850061209768525}
+  - component: {fileID: 7216501152086820115}
   m_Layer: 5
   m_Name: Btn2
   m_TagString: Untagged
@@ -449,6 +467,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7216501152086820115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2309025729339980693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 029cacefe2eb4398892917929ea44596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pressedScaleMultiplier: {x: 1.2, y: 0.94, z: 1}
+  pressDuration: 0.06
+  releaseDuration: 0.12
+  releaseOvershoot: 1.7
 --- !u!1 &3748993504779534297
 GameObject:
   m_ObjectHideFlags: 0
