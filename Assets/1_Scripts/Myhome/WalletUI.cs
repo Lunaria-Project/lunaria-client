@@ -11,8 +11,8 @@ public class WalletUI : MonoBehaviour
     [SerializeField] Text[] _walletTexts;
     [SerializeField] LayoutSwitcher _layoutSwitcher;
 
-    private const string SingleLayoutKey = "Single";
-    private const string MultipleLayoutKey = "Multiple";
+    private const string SingleLayoutKey = "Saving";
+    private const string MultipleLayoutKey = "Saving_Card";
 
     protected void OnEnable()
     {
