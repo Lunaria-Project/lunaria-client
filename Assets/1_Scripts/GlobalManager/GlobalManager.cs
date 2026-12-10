@@ -7,7 +7,8 @@ using UnityEngine;
 public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
 {
     [SerializeField] private Camera _globalCamara;
-    [SerializeField] private Image _toastMessageBackground;
+    [SerializeField] private GameObject _toastMessageObject;
+    [SerializeField] private Image[] _toastMessageBackgrounds;
     [SerializeField] private Text _toastMessageText;
 
     public GameData.LocalType LocalType = GameData.LocalType.Ko;
@@ -36,13 +37,13 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
     protected override void Start()
     {
         base.Start();
-        _toastMessageBackground.SetActive(false);
+        _toastMessageObject.SetActive(false);
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        DOTween.Kill(_toastMessageBackground);
+        DOTween.Kill(_toastMessageBackgrounds);
         OnApplicationResume -= HideUserCursor;
     }
 
@@ -131,20 +132,31 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
 
     public void ShowToastMessage(string message, float showTimeSeconds = 0.8f)
     {
-        _toastMessageBackground.color = new Color(_toastMessageBackground.color.r, _toastMessageBackground.color.g, _toastMessageBackground.color.b, 0);
+        foreach (var background in _toastMessageBackgrounds)
+        {
+            background.color = new Color(background.color.r, background.color.g, background.color.b, 0);
+        }
         _toastMessageText.color = _transparentColor;
 
-        _toastMessageBackground.SetActive(true);
+        _toastMessageObject.SetActive(true);
         _toastMessageText.SetText(message);
 
-        DOTween.Kill(_toastMessageBackground);
-        var sequence = DOTween.Sequence().SetId(_toastMessageBackground);
-        sequence.Append(_toastMessageBackground.DOFade(0.78f, 0.2f))
-            .Join(_toastMessageText.DOFade(1f, 0.2f))
-            .AppendInterval(showTimeSeconds)
-            .Append(_toastMessageBackground.DOFade(0f, 0.2f))
-            .Join(_toastMessageText.DOFade(0f, 0.2f))
-            .OnComplete(() => { _toastMessageBackground.SetActive(false); });
+        DOTween.Kill(_toastMessageBackgrounds);
+        var sequence = DOTween.Sequence().SetId(_toastMessageBackgrounds);
+        sequence.Append(_toastMessageText.DOFade(1f, 0.2f));
+        foreach (var background in _toastMessageBackgrounds)
+        {
+            sequence.Join(background.DOFade(0.78f, 0.2f));
+        }
+
+        sequence.AppendInterval(showTimeSeconds);
+        sequence.Append(_toastMessageText.DOFade(0f, 0.2f));
+        foreach (var background in _toastMessageBackgrounds)
+        {
+            sequence.Join(background.DOFade(0f, 0.2f));
+        }
+
+        sequence.OnComplete(() => { _toastMessageObject.SetActive(false); });
     }
 
     #endregion
