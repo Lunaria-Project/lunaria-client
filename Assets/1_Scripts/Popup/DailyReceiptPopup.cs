@@ -5,6 +5,7 @@ public class DailyReceiptPopup : EmptyParamPopup
 {
     [SerializeField] private LayoutSwitcher _layoutSwitcher;
     [SerializeField] private Text _dayText;
+    [SerializeField] private Text[] _productIncomeTexts;
     [SerializeField] private Text _totalPriceText;
     [SerializeField] private Animator _animator;
     [SerializeField] private DailyReceiptMinigameCell[] _minigameSimpleCells;
@@ -12,15 +13,19 @@ public class DailyReceiptPopup : EmptyParamPopup
     
     private const string SimpleLayoutKey = "Simple";
     private const string DetailsLayoutKey = "Details";
-    private static readonly int TouchTriggerHash = Animator.StringToHash("touch");
+    private static readonly int TouchSimpleTriggerHash = Animator.StringToHash("touch_simple");
+    private static readonly int TouchDetailTriggerHash = Animator.StringToHash("touch_detail");
 
     private bool _isFinished;
+    private bool _isDetail;
 
     protected override void OnShow()
     {
         _isFinished = false;
+        _isDetail = false;
         _layoutSwitcher.SetLayout(SimpleLayoutKey);
         _dayText.SetText(LocalizationKey.DayFormat.Text(UserData.Instance.CurrentDay.ToPrice()));
+        _productIncomeTexts.SetTexts("0"); // TODO(지선)
         _totalPriceText.SetText("0"); // TODO(지선)
         RefreshMinigameCells();
     }
@@ -68,12 +73,14 @@ public class DailyReceiptPopup : EmptyParamPopup
     
     public void OnShowDetailButtonClick()
     {
+        _isDetail = true;
         _layoutSwitcher.SetLayout(DetailsLayoutKey);
     }
     
     public void OnShowSimpleButtonClick()
     {
         // TODO(지선): 버튼 추가된 후 연결 필요
+        _isDetail = false;
         _layoutSwitcher.SetLayout(SimpleLayoutKey);
     }
     
@@ -81,6 +88,6 @@ public class DailyReceiptPopup : EmptyParamPopup
     {
         if (_isFinished) return;
         _isFinished = true;
-        _animator.SetTrigger(TouchTriggerHash);
+        _animator.SetTrigger(_isDetail ? TouchDetailTriggerHash : TouchSimpleTriggerHash);
     }
 }
