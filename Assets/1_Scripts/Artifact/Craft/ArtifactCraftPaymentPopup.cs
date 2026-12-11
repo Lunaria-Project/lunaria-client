@@ -1,9 +1,11 @@
+using System;
 using Lunaria;
 using UnityEngine;
 
 public struct ArtifactCraftPaymentPopupParameter : IPopupParameter
 {
     public int ArtifactItemId { get; init; }
+    public Action OnPaid { get; init; }
 }
 
 public class ArtifactCraftPaymentPopup : Popup<ArtifactCraftPaymentPopupParameter>
@@ -18,10 +20,12 @@ public class ArtifactCraftPaymentPopup : Popup<ArtifactCraftPaymentPopupParamete
     private const string CardDisableLayoutKey = "CardDisable";
 
     private int _artifactItemId;
+    private Action _onPaid;
 
     protected override void OnShow(ArtifactCraftPaymentPopupParameter parameter)
     {
         _artifactItemId = parameter.ArtifactItemId;
+        _onPaid = parameter.OnPaid;
 
         var requiredCoinQuantity = GameData.Instance.GetArtifactCraftData(_artifactItemId).RequiredCoinQuantity;
         _coinTexts.SetTexts(requiredCoinQuantity.ToPrice());
@@ -38,6 +42,7 @@ public class ArtifactCraftPaymentPopup : Popup<ArtifactCraftPaymentPopupParamete
     public void OnCoinPaymentButtonClick()
     {
         // TODO(지선): 코인 결제 처리
+        _onPaid?.Invoke();
         OnHideButtonClick();
         PopupManager.Instance.ShowPopup(PopupManager.Type.ArtifactCraft, new ArtifactCraftPopupParameter
         {
@@ -48,6 +53,7 @@ public class ArtifactCraftPaymentPopup : Popup<ArtifactCraftPaymentPopupParamete
     public void OnCardPaymentButtonClick()
     {
         // TODO(지선): 카드 결제 처리
+        _onPaid?.Invoke();
         OnHideButtonClick();
         PopupManager.Instance.ShowPopup(PopupManager.Type.ArtifactCraft, new ArtifactCraftPopupParameter
         {

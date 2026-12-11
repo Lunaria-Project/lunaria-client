@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Generated;
 using Lunaria;
@@ -27,6 +28,7 @@ public class ArtifactCraftContent : MonoBehaviour
     [SerializeField] private GameObject _autoFillButtonObject;
     [SerializeField] private GameObject _autoFillDisabledObject;
     [SerializeField] private ArtifactCraftHandle _handle;
+    [SerializeField] private ArtifactCraftPhaseBlock _phaseBlock;
 
     private const float FlyDurationSeconds = 0.3f;
     private const float FlyIntervalSeconds = 0.1f;
@@ -38,6 +40,7 @@ public class ArtifactCraftContent : MonoBehaviour
     private ArtifactCraftMaterialListCell _tooltipCell;
     private int _draggingItemId;
     private Sequence _autoFillSequence;
+    private ArtifactCraftPhaseType _currentPhaseType;
 
     private FlyingThumbnail DragThumbnail => _flyingThumbnails.GetAt(0);
 
@@ -77,6 +80,7 @@ public class ArtifactCraftContent : MonoBehaviour
         _selectedCraftId = _craftDataList.GetAt(0)?.Id ?? 0;
         _filledMaterialIds.Clear();
         _draggingItemId = 0;
+        SetPhase(ArtifactCraftPhaseType.PlaceMaterial, false);
         RefreshTabs();
         RefreshMaterialList();
         RefreshInputSlots();
@@ -100,6 +104,8 @@ public class ArtifactCraftContent : MonoBehaviour
             _autoFillSequence = null;
             InputManager.Instance.Unblock(this);
         }
+
+        _phaseBlock.StopMove();
 
         foreach (var craftData in _craftDataList)
         {
@@ -190,6 +196,41 @@ public class ArtifactCraftContent : MonoBehaviour
         _autoFillButtonObject.SetActive(hasAllMaterials);
         _autoFillDisabledObject.SetActive(!hasAllMaterials);
         _handle.SetData(craftData.RequiredCoinQuantity, isAllMaterialFilled);
+
+        if (_currentPhaseType is ArtifactCraftPhaseType.PlaceMaterial or ArtifactCraftPhaseType.PullLever)
+        {
+            var nextPhase = isAllMaterialFilled ? ArtifactCraftPhaseType.PullLever : ArtifactCraftPhaseType.PlaceMaterial;
+            if (nextPhase != _currentPhaseType)
+            {
+                SetPhase(nextPhase, true);
+            }
+        }
+    }
+
+    private void SetPhase(ArtifactCraftPhaseType phaseType, bool isAnimated)
+    {
+        _currentPhaseType = phaseType;
+        _phaseBlock.SetPhase(phaseType, isAnimated);
+    }
+
+    private async UniTask WaitCraftPopupsClosedAsync()
+    {
+        while (!CanReturnFromCraftPopup())
+        {
+            await UniTask.NextFrame();
+        }
+
+        if (this == null || !gameObject.activeInHierarchy) return;
+        if (_currentPhaseType is not (ArtifactCraftPhaseType.OpenPopup or ArtifactCraftPhaseType.Complete)) return;
+
+        var nextPhase = _currentPhaseType is ArtifactCraftPhaseType.Complete ? ArtifactCraftPhaseType.PlaceMaterial : ArtifactCraftPhaseType.PullLever;
+        SetPhase(nextPhase, true);
+    }
+
+    private bool CanReturnFromCraftPopup()
+    {
+        if (PopupManager.Instance.IsShownAnyPopup) return false;
+        return true;
     }
 
     private void TryFillMaterial(int materialId)
@@ -260,6 +301,8 @@ public class ArtifactCraftContent : MonoBehaviour
         });
         if (popup == null) return;
         popup.SetOnHideAction(_handle.ResetSlider);
+
+        WaitCraftPopupsClosedAsync().Forget();
     }
 
     private void OnCraftConfirm()
@@ -267,7 +310,13 @@ public class ArtifactCraftContent : MonoBehaviour
         PopupManager.Instance.ShowPopup(PopupManager.Type.ArtifactCraftPayment, new ArtifactCraftPaymentPopupParameter
         {
             ArtifactItemId = _selectedCraftId,
+            OnPaid = OnCraftPaid,
         });
+    }
+
+    private void OnCraftPaid()
+    {
+        SetPhase(ArtifactCraftPhaseType.OpenPopup, true);
     }
 
     private void OnArtifactCreated(int craftId)
@@ -276,6 +325,7 @@ public class ArtifactCraftContent : MonoBehaviour
         RefreshTabs();
         RefreshMaterialList();
         RefreshInputSlots();
+        SetPhase(ArtifactCraftPhaseType.Complete, true);
     }
 
     private void OnTabClick(int craftId)
