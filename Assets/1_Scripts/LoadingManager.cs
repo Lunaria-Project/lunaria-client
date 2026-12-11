@@ -18,6 +18,19 @@ public class LoadingManager : SingletonMonoBehaviour<LoadingManager>
         ShowLoading(currentHours >= TimeUtil.NightStartHours ? LoadingType.NormalNight : LoadingType.NormalDay);
     }
 
+    public void ShowShopLoading(ShopType shopType)
+    {
+        var loadingType = shopType switch
+        {
+            ShopType.CottonCandyShop => LoadingType.CottonCandyShop,
+            ShopType.PowderShop      => LoadingType.PowderShop,
+            ShopType.BlanketShop     => LoadingType.BlanketShop,
+            ShopType.Library         => LoadingType.Library,
+            _                        => LoadingType.None,
+        };
+        ShowLoading(loadingType);
+    }
+
     public void ShowLoading(LoadingType loadingType)
     {
         if (loadingType == LoadingType.None)

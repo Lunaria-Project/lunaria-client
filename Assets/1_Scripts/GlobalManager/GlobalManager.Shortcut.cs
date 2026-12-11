@@ -59,7 +59,14 @@ public partial class GlobalManager
     private async UniTask GoToShoppingSquareAsync(ShopType type = ShopType.None)
     {
         GameTimeManager.Instance.Pause(this);
-        LoadingManager.Instance.ShowNormalLoading();
+        if (type == ShopType.None)
+        {
+            LoadingManager.Instance.ShowNormalLoading();
+        }
+        else
+        {
+            LoadingManager.Instance.ShowShopLoading(type);
+        }
 
         await UniTask.WhenAll(PopupManager.Instance.HideAllPopups(), UniTask.Delay(LoadingManager.DefaultLoadingAwaitMillis, ignoreTimeScale: true));
 
@@ -93,15 +100,7 @@ public partial class GlobalManager
     private async UniTask GoToShopAsync(ShopType shopType)
     {
         GameTimeManager.Instance.Pause(this);
-        var loadingType = shopType switch
-        {
-            ShopType.CottonCandyShop => LoadingType.CottonCandyShop,
-            ShopType.PowderShop      => LoadingType.PowderShop,
-            ShopType.BlanketShop     => LoadingType.BlanketShop,
-            ShopType.Library         => LoadingType.Library,
-            _                        => LoadingType.None,
-        };
-        LoadingManager.Instance.ShowLoading(loadingType);
+        LoadingManager.Instance.ShowShopLoading(shopType);
 
         await UniTask.WhenAll(PopupManager.Instance.HideAllPopups(), UniTask.Delay(LoadingManager.DefaultLoadingAwaitMillis, ignoreTimeScale: true));
 
