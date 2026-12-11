@@ -10,6 +10,7 @@ public class ArtifactCraftContent : MonoBehaviour
     [Serializable]
     private class FlyingThumbnail
     {
+        public GameObject TrailEffect;
         public ItemThumbnail Thumbnail;
         public RectTransform RectTransform;
     }
@@ -85,6 +86,7 @@ public class ArtifactCraftContent : MonoBehaviour
         foreach (var flyingThumbnail in _flyingThumbnails)
         {
             flyingThumbnail.Thumbnail.SetActive(false);
+            flyingThumbnail.TrailEffect.SetActive(false);
         }
     }
 
@@ -232,6 +234,7 @@ public class ArtifactCraftContent : MonoBehaviour
         _draggingItemId = itemId;
         DragThumbnail.Thumbnail.SetData(itemId);
         DragThumbnail.Thumbnail.SetActive(true);
+        DragThumbnail.TrailEffect.SetActive(false);
         RefreshInputSlots();
     }
 
@@ -316,13 +319,18 @@ public class ArtifactCraftContent : MonoBehaviour
             flyingThumbnail.RectTransform.position = startCell.RectTransform.position;
 
             var startTime = flyCount * FlyIntervalSeconds;
-            sequence.InsertCallback(startTime, () => flyingThumbnail.Thumbnail.SetActive(true));
+            sequence.InsertCallback(startTime, () =>
+            {
+                flyingThumbnail.Thumbnail.SetActive(true);
+                flyingThumbnail.TrailEffect.SetActive(true);
+            });
             sequence.Insert(startTime, flyingThumbnail.RectTransform
                 .DOMove(_inputSlots.GetAt(i).RectTransform.position, FlyDurationSeconds)
                 .SetEase(Ease.OutQuad)
                 .OnComplete(() =>
                 {
                     flyingThumbnail.Thumbnail.SetActive(false);
+                    flyingThumbnail.TrailEffect.SetActive(false);
                     TryFillMaterial(materialId);
                 }));
             flyCount++;
