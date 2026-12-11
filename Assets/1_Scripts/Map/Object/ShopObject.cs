@@ -85,6 +85,11 @@ public class ShopObject : MapObject
                     GlobalManager.Instance.ShortcutInvoke(ShortcutType.BlanketShop).Forget();
                     break;
                 }
+                case ShopType.Library:
+                {
+                    GlobalManager.Instance.ShortcutInvoke(ShortcutType.Library).Forget();
+                    break;
+                }
             }
         }
     }

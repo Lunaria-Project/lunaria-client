@@ -70,6 +70,7 @@ public enum MapType
     PowderShop = 3,
     CottonCandyShop = 4,
     BlanketShop = 5,
+    Library = 6,
 }
 
 [SerializeEnum]
@@ -112,5 +113,6 @@ public enum ShopType
     CottonCandyShop = 1,
     PowderShop = 2,
     BlanketShop = 3,
+    Library = 4,
 }
 

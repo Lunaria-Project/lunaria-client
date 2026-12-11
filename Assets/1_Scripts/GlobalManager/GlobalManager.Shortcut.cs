@@ -12,6 +12,8 @@ public enum ShortcutType
     ShoppingSquareByBlanketShop = 6,
     ShoppingSquareByCottonCandyShop = 7,
     BlanketShop = 8,
+    Library = 9,
+    ShoppingSquareByLibrary = 10,
 }
 
 public partial class GlobalManager
@@ -43,9 +45,11 @@ public partial class GlobalManager
             case ShortcutType.PowderShop: return GoToShopAsync(ShopType.PowderShop);
             case ShortcutType.CottonCandyShop: return GoToShopAsync(ShopType.CottonCandyShop);
             case ShortcutType.BlanketShop: return GoToShopAsync(ShopType.BlanketShop);
+            case ShortcutType.Library: return GoToShopAsync(ShopType.Library);
             case ShortcutType.ShoppingSquareByPowderShop: return GoToShoppingSquareAsync(ShopType.PowderShop);
             case ShortcutType.ShoppingSquareByBlanketShop: return GoToShoppingSquareAsync(ShopType.BlanketShop);
             case ShortcutType.ShoppingSquareByCottonCandyShop: return GoToShoppingSquareAsync(ShopType.CottonCandyShop);
+            case ShortcutType.ShoppingSquareByLibrary: return GoToShoppingSquareAsync(ShopType.Library);
         }
         return UniTask.CompletedTask;
     }
@@ -94,6 +98,7 @@ public partial class GlobalManager
             ShopType.CottonCandyShop => LoadingType.CottonCandyShop,
             ShopType.PowderShop      => LoadingType.PowderShop,
             ShopType.BlanketShop     => LoadingType.BlanketShop,
+            ShopType.Library         => LoadingType.Library,
             _                        => LoadingType.None,
         };
         LoadingManager.Instance.ShowLoading(loadingType);
@@ -105,6 +110,7 @@ public partial class GlobalManager
             ShopType.PowderShop      => MapType.PowderShop,
             ShopType.CottonCandyShop => MapType.CottonCandyShop,
             ShopType.BlanketShop     => MapType.BlanketShop,
+            ShopType.Library         => MapType.Library,
             _                        => MapType.ShoppingSquare,
         };
         OnChangeMap(mapType);

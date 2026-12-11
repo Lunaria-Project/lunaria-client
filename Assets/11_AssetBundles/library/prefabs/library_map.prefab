@@ -19704,8 +19704,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3998043353923906686}
   - component: {fileID: 1135797092390113960}
-  - component: {fileID: 1668826279780528872}
-  - component: {fileID: 529748302388743743}
+  - component: {fileID: 988578429591854220}
+  - component: {fileID: 4422681513609211638}
   m_Layer: 7
   m_Name: TouchCollider
   m_TagString: Untagged
@@ -19740,8 +19740,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c2de93cb919e4dcf9beb78db14c520a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseButtonTrigger
---- !u!58 &1668826279780528872
-CircleCollider2D:
+--- !u!60 &988578429591854220
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -19775,8 +19775,23 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 49
---- !u!114 &529748302388743743
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 87.16962, y: 66.90873}
+      - {x: -41.346718, y: 59.839478}
+      - {x: -34.60521, y: -41.20468}
+      - {x: 89.77095, y: -32.700336}
+  m_UseDelaunayMesh: 0
+--- !u!114 &4422681513609211638
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -34542,7 +34557,7 @@ GameObject:
   - component: {fileID: 53315929369973065}
   - component: {fileID: 6773781543719066225}
   m_Layer: 0
-  m_Name: library_shop_map
+  m_Name: library_map
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39610,16 +39625,20 @@ PolygonCollider2D:
     - - {x: 342.85126, y: -405.8281}
       - {x: 370.32635, y: -360.45782}
       - {x: 402.92114, y: -341.1115}
-      - {x: 447.8307, y: -357.22858}
-      - {x: 635.9165, y: -248.16629}
-      - {x: 553.1738, y: -151.24954}
-      - {x: 586.70746, y: -112.03436}
+      - {x: 542.1381, y: -283.9938}
+      - {x: 553.0936, y: -366.75922}
+      - {x: 606.9491, y: -361.37695}
+      - {x: 637.18414, y: -318.74835}
+      - {x: 697.2494, y: -281.64716}
+      - {x: 622.3118, y: -204.32907}
+      - {x: 739.1041, y: -193.57515}
+      - {x: 731.82385, y: -115.05762}
       - {x: 943.60986, y: -114.03756}
       - {x: 984.58606, y: -146.55215}
       - {x: 1036.1299, y: -150.5931}
-      - {x: 1023.0802, y: -205.45346}
-      - {x: 1090.704, y: -207.6463}
-      - {x: 1128.1953, y: -247.3737}
+      - {x: 1030.6383, y: -185.80228}
+      - {x: 1107.3319, y: -224.27422}
+      - {x: 1170.5209, y: -264.0016}
       - {x: 1201.0045, y: -253.346}
       - {x: 1224.6635, y: -238.2482}
       - {x: 1354.1682, y: -398.64197}
@@ -39666,7 +39685,7 @@ Transform:
   m_GameObject: {fileID: 7658126648542873363}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 203, y: -278, z: 0}
+  m_LocalPosition: {x: 195, y: -239, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44553,7 +44572,7 @@ Transform:
   m_GameObject: {fileID: 8683576937888353153}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3, y: -8, z: 0}
+  m_LocalPosition: {x: 33, y: -12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44702,8 +44721,8 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 668.7207, y: -28.064041}
-      - {x: -518.26514, y: -39.118988}
+    - - {x: 671.34784, y: -56.96254}
+      - {x: -528.7737, y: -65.39035}
       - {x: -627.9478, y: -166.0741}
       - {x: 769.35394, y: -147.41821}
   m_UseDelaunayMesh: 0

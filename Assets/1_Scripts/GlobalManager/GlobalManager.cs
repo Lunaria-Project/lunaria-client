@@ -230,6 +230,7 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
             ShopType.PowderShop      => ShortcutType.ShoppingSquareByPowderShop,
             ShopType.BlanketShop     => ShortcutType.ShoppingSquareByBlanketShop,
             ShopType.CottonCandyShop => ShortcutType.ShoppingSquareByCottonCandyShop,
+            ShopType.Library         => ShortcutType.ShoppingSquareByLibrary,
             _                        => ShortcutType.ShoppingSquare,
         };
 

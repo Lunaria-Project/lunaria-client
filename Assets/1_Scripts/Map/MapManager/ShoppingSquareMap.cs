@@ -5,6 +5,7 @@ public class ShoppingSquareMap : NormalMap
     [SerializeField] private Transform _powderShopPosition;
     [SerializeField] private Transform _blanketShopPosition;
     [SerializeField] private Transform _cottonCandyShopPosition;
+    [SerializeField] private Transform _libraryPosition;
     [SerializeField] private ShopObject[] _shopObjects;
     
     public ShopObject[] ShopObjects => _shopObjects;
@@ -16,6 +17,7 @@ public class ShoppingSquareMap : NormalMap
             ShopType.PowderShop      => _powderShopPosition.position,
             ShopType.BlanketShop     => _blanketShopPosition.position,
             ShopType.CottonCandyShop => _cottonCandyShopPosition.position,
+            ShopType.Library         => _libraryPosition.position,
             _                        => Vector3.zero,
         };
     }

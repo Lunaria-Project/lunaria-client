@@ -224,6 +224,7 @@ public class MapManager : SingletonMonoBehaviour<MapManager>
             case MapType.PowderShop:
             case MapType.CottonCandyShop:
             case MapType.BlanketShop:
+            case MapType.Library:
             {
                 PanelManager.Instance.ShowPanel(PanelManager.Type.LunariaDefault, type);
                 break;

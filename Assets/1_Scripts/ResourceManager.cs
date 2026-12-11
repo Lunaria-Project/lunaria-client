@@ -103,6 +103,7 @@ public class ResourceManager : Singleton<ResourceManager>
             MapType.PowderShop      => "powder_shop_map",
             MapType.CottonCandyShop => "cotton_candy_shop_map",
             MapType.BlanketShop     => "blanket_shop_map",
+            MapType.Library         => "library_map",
             _                       => string.Empty,
         };
         if (string.IsNullOrEmpty(resourceKey)) return null;
