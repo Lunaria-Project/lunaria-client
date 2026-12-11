@@ -12,12 +12,6 @@ public class LoadingManager : SingletonMonoBehaviour<LoadingManager>
     private readonly Dictionary<string, LoadingObject> _loadingObjectMap = new();
     [CanBeNull] private LoadingObject _currentLoadingObject;
 
-    public void ShowNormalLoading()
-    {
-        var currentHours = TimeUtil.SecondsToHours(GameTimeManager.Instance.CurrentGameTime.TotalSeconds);
-        ShowLoading(currentHours >= TimeUtil.NightStartHours ? LoadingType.NormalNight : LoadingType.NormalDay);
-    }
-
     public void ShowShopLoading(ShopType shopType)
     {
         var loadingType = shopType switch

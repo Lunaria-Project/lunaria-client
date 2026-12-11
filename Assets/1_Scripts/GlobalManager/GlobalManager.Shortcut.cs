@@ -40,7 +40,7 @@ public partial class GlobalManager
         LogManager.LogColor($"GlobalManager.Shortcut: Invoke type({type})", Color.pink);
         switch (type)
         {
-            case ShortcutType.Myhome: return GoToMyhomeAsync();
+            case ShortcutType.Myhome: return GoToMyhomeAsync(LoadingType.NormalDay);
             case ShortcutType.ShoppingSquare: return GoToShoppingSquareAsync();
             case ShortcutType.PowderShop: return GoToShopAsync(ShopType.PowderShop);
             case ShortcutType.CottonCandyShop: return GoToShopAsync(ShopType.CottonCandyShop);
@@ -61,7 +61,7 @@ public partial class GlobalManager
         GameTimeManager.Instance.Pause(this);
         if (type == ShopType.None)
         {
-            LoadingManager.Instance.ShowNormalLoading();
+            LoadingManager.Instance.ShowLoading(LoadingType.NormalDay);
         }
         else
         {
@@ -82,10 +82,10 @@ public partial class GlobalManager
         LoadingManager.Instance.HideLoading();
     }
 
-    private async UniTask GoToMyhomeAsync()
+    private async UniTask GoToMyhomeAsync(LoadingType loadingType)
     {
         GameTimeManager.Instance.Pause(this);
-        LoadingManager.Instance.ShowNormalLoading();
+        LoadingManager.Instance.ShowLoading(loadingType);
 
         await UniTask.WhenAll(PopupManager.Instance.HideAllPopups(), UniTask.Delay(LoadingManager.DefaultLoadingAwaitMillis, ignoreTimeScale: true));
 

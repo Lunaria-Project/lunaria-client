@@ -7,6 +7,7 @@ public class MapManager : SingletonMonoBehaviour<MapManager>
     [SerializeField] private Transform _mapParent;
 
     public NormalMap CurrentMap { get; private set; }
+    public MapType CurrentMapType => _currentMapType;
     public PlayerObject PlayerObject { get; private set; }
     private MapConfig _config;
     private readonly List<NpcObject> _npcObjects = new();

@@ -106,12 +106,27 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
             await UniTask.NextFrame();
         }
 
+        if (MapManager.Instance.CurrentMapType is not MapType.Myhome)
+        {
+            _isShortcutInvoking = true;
+            try
+            {
+                ClearPreviousShortcut();
+                await GoToMyhomeAsync(LoadingType.NormalNight);
+            }
+            finally
+            {
+                _isShortcutInvoking = false;
+            }
+        }
+
         var popup = PopupManager.Instance.ShowPopupWithEmptyParameter(PopupManager.Type.DailyReceipt);
         popup.SetOnHideAction(OnDailyReceiptHidden);
     }
 
     private bool CanShowDailyReceipt()
     {
+        if (_isShortcutInvoking) return false;
         //if (PopupManager.Instance.IsShownAnyPopup) return false;
         return true;
     }
