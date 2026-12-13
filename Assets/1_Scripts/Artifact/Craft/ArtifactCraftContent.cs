@@ -21,7 +21,7 @@ public class ArtifactCraftContent : MonoBehaviour
     [SerializeField] private ArtifactCraftMaterialListCell[] _materialListCells;
     [SerializeField] private GameObject _materialEmptyObject;
     [SerializeField] private GameObject _materialExistObject;
-    [SerializeField] private GameObject _tooltipObject;
+    [SerializeField] private ArtifactMaterialToolTip _tooltip;
     [SerializeField] private ArtifactCraftInputSlot[] _inputSlots;
     [SerializeField] private DropArea _dropArea;
     [SerializeField] private FlyingThumbnail[] _flyingThumbnails;
@@ -86,7 +86,7 @@ public class ArtifactCraftContent : MonoBehaviour
         RefreshInputSlots();
 
         _tooltipCell = null;
-        _tooltipObject.SetActive(false);
+        _tooltip.Hide();
         foreach (var flyingThumbnail in _flyingThumbnails)
         {
             flyingThumbnail.Thumbnail.SetActive(false);
@@ -259,7 +259,7 @@ public class ArtifactCraftContent : MonoBehaviour
         }
 
         _tooltipCell = cell;
-        _tooltipObject.SetActive(true);
+        _tooltip.Show(cell.ItemDataId, Array.IndexOf(_materialListCells, cell));
     }
 
     private void OnMaterialTooltipHide(ArtifactCraftMaterialListCell cell)
@@ -267,7 +267,7 @@ public class ArtifactCraftContent : MonoBehaviour
         if (_tooltipCell != cell) return;
 
         _tooltipCell = null;
-        _tooltipObject.SetActive(false);
+        _tooltip.Hide();
     }
 
     private void OnMaterialBeginDrag(int itemId)

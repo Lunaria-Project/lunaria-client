@@ -348,7 +348,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.0010009262, y: -0.0010070801}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1968623268265063306
@@ -1328,7 +1328,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4378472135312837239}
   - component: {fileID: 1472390990128390793}
+  - component: {fileID: 4757335413953607225}
   - component: {fileID: 7780628575520263328}
+  - component: {fileID: 3607440590310393605}
   m_Layer: 5
   m_Name: item_material_tooltip
   m_TagString: Untagged
@@ -1366,6 +1368,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8900761537382853374}
   m_CullTransparentMesh: 1
+--- !u!114 &4757335413953607225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8900761537382853374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbc6a0bcac4934e5f93f1d5feb8e1a5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArtifactMaterialToolTip
+  _rectTransform: {fileID: 4378472135312837239}
+  _viewport: {fileID: 0}
+  _layoutSwitcher: {fileID: 3607440590310393605}
+  _itemImage: {fileID: 7533420188218198272}
+  _nameText: {fileID: 5070553632256270309}
+  _descriptionText: {fileID: 5788099020898199767}
 --- !u!114 &7780628575520263328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1396,3 +1416,34 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3607440590310393605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8900761537382853374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 411654edb2673479080968e76185e45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lunaria.LayoutSwitcher
+  _layouts:
+  - Key: TopLeft
+    Objects:
+    - {fileID: 2543915196609415101}
+  - Key: TopMiddle
+    Objects:
+    - {fileID: 8332374692947037759}
+  - Key: TopRight
+    Objects:
+    - {fileID: 6096716935548135095}
+  - Key: BottomLeft
+    Objects:
+    - {fileID: 3015488455731905446}
+  - Key: BottomMiddle
+    Objects:
+    - {fileID: 1573546529352527538}
+  - Key: BottomRight
+    Objects:
+    - {fileID: 4663979844652960052}

@@ -36201,7 +36201,7 @@ MonoBehaviour:
   - {fileID: 740774831917059430}
   _materialEmptyObject: {fileID: 3617474325989492321}
   _materialExistObject: {fileID: 1072629693314708295}
-  _tooltipObject: {fileID: 4981034244957747164}
+  _tooltip: {fileID: 8980345255475686171}
   _inputSlots:
   - {fileID: 4162347875437178900}
   - {fileID: 8722601643585361771}
@@ -47331,11 +47331,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2331191353724481856, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.2657169
+      value: 0.00085460686
       objectReference: {fileID: 0}
     - target: {fileID: 2331191353724481856, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.14308167
+      value: -0.0004119873
       objectReference: {fileID: 0}
     - target: {fileID: 4378472135312837239, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_Pivot.x
@@ -47417,6 +47417,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4757335413953607225, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
+      propertyPath: _viewport
+      value: 
+      objectReference: {fileID: 5325871098168345112}
     - target: {fileID: 5921157493284811249, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -47467,11 +47471,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4378472135312837239, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
   m_PrefabInstance: {fileID: 4514272812544367906}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4981034244957747164 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8900761537382853374, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
+--- !u!114 &8980345255475686171 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4757335413953607225, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
   m_PrefabInstance: {fileID: 4514272812544367906}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbc6a0bcac4934e5f93f1d5feb8e1a5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArtifactMaterialToolTip
 --- !u!1001 &4654922035533400627
 PrefabInstance:
   m_ObjectHideFlags: 0
