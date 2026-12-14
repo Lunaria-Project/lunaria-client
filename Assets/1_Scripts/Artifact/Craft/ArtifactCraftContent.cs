@@ -267,7 +267,7 @@ public class ArtifactCraftContent : MonoBehaviour
         if (_tooltipCell != cell) return;
 
         _tooltipCell = null;
-        _tooltip.Hide();
+        _tooltip.HideWithDelay();
     }
 
     private void OnMaterialBeginDrag(int itemId)

@@ -9,6 +9,7 @@ public class ArtifactMaterialToolTip : MonoBehaviour
     [SerializeField] private Image _itemImage;
     [SerializeField] private Text _nameText;
     [SerializeField] private Text _descriptionText;
+    [SerializeField] private float _hideDelaySeconds = 0.5f;
 
     private const string TopLeftLayoutKey = "TopLeft";
     private const string TopMiddleLayoutKey = "TopMiddle";
@@ -26,14 +27,27 @@ public class ArtifactMaterialToolTip : MonoBehaviour
     private readonly Vector3[] _tooltipCorners = new Vector3[4];
     private readonly Vector3[] _viewportCorners = new Vector3[4];
     private Vector2 _baseAnchoredPosition;
+    private bool _isHideReserved;
+    private float _hideTimer;
 
     protected void Awake()
     {
         _baseAnchoredPosition = _rectTransform.anchoredPosition;
     }
 
+    protected void Update()
+    {
+        if (!_isHideReserved) return;
+
+        _hideTimer += Time.unscaledDeltaTime;
+        if (_hideTimer < _hideDelaySeconds) return;
+        Hide();
+    }
+
     public void Show(int itemId, int cellIndex)
     {
+        _isHideReserved = false;
+
         // 비활성 상태에서 처음 켜질 때 Awake가 먼저 돌아 기준 위치가 잡히도록 위치 계산 전에 활성화
         gameObject.SetActive(true);
 
@@ -71,6 +85,14 @@ public class ArtifactMaterialToolTip : MonoBehaviour
 
     public void Hide()
     {
+        _isHideReserved = false;
         gameObject.SetActive(false);
+    }
+
+    public void HideWithDelay()
+    {
+        if (!gameObject.activeSelf) return;
+        _isHideReserved = true;
+        _hideTimer = 0f;
     }
 }
