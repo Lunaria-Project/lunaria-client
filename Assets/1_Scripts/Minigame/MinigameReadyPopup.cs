@@ -66,7 +66,10 @@ public class MinigameReadyPopup : EmptyParamPopup
 
     public void OnStartButtonClick()
     {
-        var requiredArtifactType = GameData.Instance.GetMinigameInfoData(_minigameType).EquippedArtifactType;
+        var infoData = GameData.Instance.GetMinigameInfoData(_minigameType);
+        if (!UserData.Instance.HasEnoughUserHp(infoData.RequiredHp)) return;
+
+        var requiredArtifactType = infoData.EquippedArtifactType;
         var artifactData = GameData.Instance.GetArtifactData(UserData.Instance.EquippedArtifactId);
         if (artifactData?.ArtifactType != requiredArtifactType)
         {
@@ -83,6 +86,8 @@ public class MinigameReadyPopup : EmptyParamPopup
                 return;
             }
         }
+        if (!UserData.Instance.TryUseUserHp(infoData.RequiredHp)) return;
+
         OnHideButtonClick();
         PanelManager.Instance.ShowPanel(GetMinigamePanelType())
             .SetOnHideAction(() => { MapManager.Instance.RefreshNpc(); });

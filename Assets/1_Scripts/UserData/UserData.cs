@@ -25,6 +25,8 @@ public class UserDataInfo
     public List<FamiliarInfo> Familiars = new();
     public int UnlockedFamiliarSlotCount;
     public Dictionary<MinigameType, DailyMinigameRecord> DailyMinigameRecords = new();
+    public int UserHp;
+    public int MaxUserHp;
 
     public void AddItem(int itemId, long quantity)
     {
@@ -94,6 +96,7 @@ public partial class UserData : Singleton<UserData>
                 _userDataInfo.AddItem(id, data.Quantity);
             }
         }
+        InitUserHp(addInitialItems);
 
         GameTimeManager.Instance.OnIntervalChanged -= OnIntervalChanged;
         GameTimeManager.Instance.OnIntervalChanged += OnIntervalChanged;
@@ -117,5 +120,6 @@ public partial class UserData : Singleton<UserData>
     {
         _userDataInfo.CurrentDay++;
         RefreshFamiliarsOnNewDay();
+        RecoverUserHpFull();
     }
 }

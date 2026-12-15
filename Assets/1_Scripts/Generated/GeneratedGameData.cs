@@ -348,8 +348,9 @@ namespace Generated
         public string Description { get; private set; }
         public List<int> FamiliarRewardIds { get; private set; }
         public List<int> FamiliarRewardQuantities { get; private set; }
+        public int RequiredHp { get; private set; }
 
-        public MinigameInfoData(MinigameType minigameType, int durationHours, int familiarDurationHours, int minigameSeconds, ArtifactType equippedArtifactType, string title, string description, List<int> familiarRewardIds, List<int> familiarRewardQuantities)
+        public MinigameInfoData(MinigameType minigameType, int durationHours, int familiarDurationHours, int minigameSeconds, ArtifactType equippedArtifactType, string title, string description, List<int> familiarRewardIds, List<int> familiarRewardQuantities, int requiredHp)
         {
             MinigameType = minigameType;
             DurationHours = durationHours;
@@ -360,6 +361,7 @@ namespace Generated
             Description = description;
             FamiliarRewardIds = familiarRewardIds;
             FamiliarRewardQuantities = familiarRewardQuantities;
+            RequiredHp = requiredHp;
         }
     }
 
