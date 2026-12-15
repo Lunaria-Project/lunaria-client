@@ -5,16 +5,17 @@ using UnityEngine.UI;
 using UiButton = Lunaria.Button;
 #endif
 using UiImage = Lunaria.Image;
+using UiText = Lunaria.Text;
 
 public partial class LibraryMinigamePanel
 {
     [SerializeField] private RectTransform _shelfGrid;
-    [SerializeField] private MinigameRemainTime _timerPrefab;
+    [SerializeField] private MinigameRemainTime _timer;
     [SerializeField] private RectTransform _timeAttackEffectPrefab;
+    [SerializeField] private UiText _parchmentCountText;
 
     private readonly UiImage[] _shelfCells = new UiImage[ShelfCellCount];
     private RectTransform _boardRoot;
-    private MinigameRemainTime _timer;
     private RectTransform _timeAttackEffect;
     private Camera _uiCamera;
     private float _layoutWidth;
@@ -71,6 +72,29 @@ public partial class LibraryMinigamePanel
         rectTransform.localScale = Vector3.one;
     }
 
+    private void RefreshParchmentCountUi()
+    {
+        if (_parchmentCountText == null) return;
+        _parchmentCountText.SetText(_parchmentCount.ToString());
+    }
+
+    private void ShowResult()
+    {
+        if (_timeAttackEffect != null) _timeAttackEffect.gameObject.SetActive(false);
+        if (_timer != null) _timer.gameObject.SetActive(false);
+
+        PopupManager.Instance.ShowPopup(PopupManager.Type.LibraryMinigameResult, new LibraryMinigameResultPopupParameter
+        {
+            ParchmentCount = _parchmentCount,
+            RetryAction = () =>
+            {
+                ClearRound();
+                StartSession();
+            },
+            HideAction = HidePanel,
+        });
+    }
+
 #if UNITY_EDITOR
     private const string EditorRetryButtonPref = "Lunaria.LibraryMinigame.ShowRetryButton";
     private UiButton _editorRetryButton;
@@ -101,7 +125,7 @@ public partial class LibraryMinigamePanel
         rect.sizeDelta = new Vector2(192f, 60f);
         image.color = new Color(0.20f, 0.29f, 0.39f);
 
-        var label = new GameObject("Label", typeof(RectTransform), typeof(Lunaria.Text)).GetComponent<Lunaria.Text>();
+        var label = new GameObject("Label", typeof(RectTransform), typeof(UiText)).GetComponent<UiText>();
         label.rectTransform.SetParent(rect, false);
         Stretch(label.rectTransform);
         label.font = UnityEditor.AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/Fonts/NPSfont_regular SDF.asset");
@@ -124,7 +148,7 @@ public partial class LibraryMinigamePanel
         if (!_canInteract) return;
 
         ClearRound();
-        StartRound();
+        StartSession();
     }
 #endif
 }

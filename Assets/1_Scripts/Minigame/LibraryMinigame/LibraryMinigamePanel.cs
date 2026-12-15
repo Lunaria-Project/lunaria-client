@@ -17,6 +17,7 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
 
     private readonly List<(Book Book, int CursorOffset)> _selectedBooks = new(BooksPerSelection);
     private readonly Book[,] _shelfBooks = new Book[ShelfCellCount, BooksPerShelf];
+    private readonly bool[] _shelfMatchCounted = new bool[ShelfCellCount];
     private readonly Vector3[] _worldCorners = new Vector3[4];
     private float _minigameTime;
     private float _remainingTime;
@@ -25,11 +26,21 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
     private float _pickupProgress;
     private bool _canInteract;
     private bool _isResolving;
+    private int _parchmentCount;
+
+    /// <summary>완성한 서가 수(= 양피지 장수). 보상 산출용.</summary>
+    public int ParchmentCount => _parchmentCount;
 
     protected override void OnShow(params object[] args)
     {
         GlobalManager.Instance.IsMinigamePlaying = true;
         GameTimeManager.Instance.Pause(this);
+        StartSession();
+    }
+
+    private void StartSession()
+    {
+        _parchmentCount = 0;
         StartRound();
     }
 
@@ -38,6 +49,7 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
         CreateBoard();
         CreateBooks();
         InitTimer();
+        RefreshParchmentCountUi();
 #if UNITY_EDITOR
         CreateEditorRetryButton();
 #endif
@@ -74,10 +86,7 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
         _resolutionSequence?.Kill();
         _resolutionSequence = null;
 
-        foreach (var book in _books)
-        {
-            if (book.RectTransform != null) book.RectTransform.DOKill();
-        }
+        ClearBooksAndShelf();
 
         if (_boardRoot != null)
         {
@@ -86,15 +95,32 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
             _boardRoot = null;
         }
 
-        _timer = null;
         _timeAttackEffect = null;
 #if UNITY_EDITOR
         _editorRetryButton = null;
 #endif
+        System.Array.Clear(_shelfCells, 0, _shelfCells.Length);
+    }
+
+    private void ClearBooksAndShelf()
+    {
+        foreach (var book in _books)
+        {
+            if (book.RectTransform == null) continue;
+            book.RectTransform.DOKill();
+            Destroy(book.Image.gameObject);
+        }
+
         _books.Clear();
         _selectedBooks.Clear();
         System.Array.Clear(_shelfBooks, 0, _shelfBooks.Length);
-        System.Array.Clear(_shelfCells, 0, _shelfCells.Length);
+        System.Array.Clear(_shelfMatchCounted, 0, _shelfMatchCounted.Length);
+    }
+
+    private void RestartBoardSet()
+    {
+        ClearBooksAndShelf();
+        CreateBooks();
     }
 
     private void InitTimer()
@@ -108,13 +134,11 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
         _timeAttackEffect.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
         Stretch(_timeAttackEffect);
 
-        _timer = Instantiate(_timerPrefab, _boardRoot, false);
-        var timerRect = (RectTransform)_timer.transform;
-        var topCenter = new Vector2(0.5f, 1f);
-        timerRect.anchorMin = timerRect.anchorMax = timerRect.pivot = topCenter;
-        timerRect.anchoredPosition = new Vector2(0f, -24f);
+        _timer.gameObject.SetActive(true);
         // 타이머 장식이 책을 집거나 놓는 입력을 가로채지 않게 합니다.
-        _timer.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
+        var timerCanvasGroup = _timer.GetComponent<CanvasGroup>();
+        if (timerCanvasGroup == null) timerCanvasGroup = _timer.gameObject.AddComponent<CanvasGroup>();
+        timerCanvasGroup.blocksRaycasts = false;
         _timer.SetRemainTime(_remainingTime, _minigameTime);
     }
 
@@ -127,7 +151,7 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
         if (_remainingTime <= 0f)
         {
             _canInteract = false;
-            HidePanel();
+            ShowResult();
             return;
         }
 
@@ -252,13 +276,19 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
             sequence.Join(book.RectTransform.DORotate(new Vector3(0, 0, tilt), returnToFloorDuration));
         }
 
-        var boardComplete = true;
+        var completedSetCount = 0;
         for (var cell = 0; cell < ShelfCellCount; cell++)
         {
-            if (IsShelfComplete(cell)) continue;
-            boardComplete = false;
-            break;
+            if (!IsShelfComplete(cell)) continue;
+
+            completedSetCount++;
+            if (_shelfMatchCounted[cell]) continue;
+            _shelfMatchCounted[cell] = true;
+            _parchmentCount++;
+            RefreshParchmentCountUi();
         }
+
+        var boardComplete = completedSetCount >= ShelfCellCount;
         if (boardComplete) _canInteract = false;
 
         sequence.OnComplete(() =>
@@ -273,7 +303,12 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
             _selectedBooks.Clear();
             _resolutionSequence = null;
             _isResolving = false;
-            if (boardComplete) HidePanel();
+
+            if (!boardComplete) return;
+
+            // 선반을 모두 채우면 남은 시간으로 새 세트를 이어서 플레이합니다.
+            RestartBoardSet();
+            _canInteract = true;
         });
     }
 
@@ -296,12 +331,14 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
 
         var sameColor = left.Type.Color == middle.Type.Color && left.Type.Color == right.Type.Color;
         var samePattern = left.Type.Pattern == middle.Type.Pattern && left.Type.Pattern == right.Type.Pattern;
+        if (!sameColor || !samePattern) return false;
+
         if (left.Type.SeriesNumber > 0 || middle.Type.SeriesNumber > 0 || right.Type.SeriesNumber > 0)
         {
-            return sameColor && samePattern && left.Type.SeriesNumber == 1 && middle.Type.SeriesNumber == 2 && right.Type.SeriesNumber == 3;
+            return left.Type.SeriesNumber == 1 && middle.Type.SeriesNumber == 2 && right.Type.SeriesNumber == 3;
         }
 
-        return sameColor || (left.Type.Pattern > 0 && samePattern);
+        return true;
     }
 
     private void BeginShelfBookDrag(int centerCellIndex)

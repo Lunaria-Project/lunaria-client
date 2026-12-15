@@ -35,24 +35,11 @@ public sealed class LibraryMinigameConfig : ScriptableObject
             if (System.Array.TrueForAll(seriesBooks, type => type != null)) sets.Add(seriesBooks);
         }
 
-        for (var pattern = 0; pattern <= MaxPatternNumber; pattern++)
+        // 시리즈가 아닌 책은 색·문양이 같은 표지 3장으로 한 세트를 만든다.
+        foreach (var type in _bookTypes)
         {
-            var covers = System.Array.FindAll(_bookTypes, type =>
-                type.Cover != null && type.SeriesNumber == 0 && type.Pattern == pattern);
-            if (pattern == 0)
-            {
-                foreach (var cover in covers)
-                    sets.Add(new[] { cover, cover, cover });
-                continue;
-            }
-
-            for (var index = 0; index < covers.Length; index += BooksPerShelf)
-            {
-                var set = new BookType[BooksPerShelf];
-                for (var slot = 0; slot < set.Length; slot++)
-                    set[slot] = covers[(index + slot) % covers.Length];
-                sets.Add(set);
-            }
+            if (type.Cover != null && type.SeriesNumber == 0)
+                sets.Add(new[] { type, type, type });
         }
 
         if (sets.Count == 0) throw new System.InvalidOperationException("Library book catalog has no playable sets.");

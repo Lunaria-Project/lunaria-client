@@ -6,7 +6,7 @@ using UiImage = Lunaria.Image;
 public partial class LibraryMinigamePanel
 {
     
-    private const int DeckSetCount = ShelfCellCount + 1; // 마지막 칸까지 완성하도록 예비 3권
+    private const int DeckSetCount = ShelfCellCount; // 선반 15칸 × 3권 = 45권
     private const int PileLayerCount = 2;
     private const float FloorHeightRatio = -0.40f;
     private const float PileWidthRatio = 0.36f;
