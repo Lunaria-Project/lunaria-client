@@ -52,6 +52,7 @@ public partial class PopupManager
         { Type.DailyReceipt, "daily_receipt_popup" },
         { Type.LibraryMinigameInfo, "library_minigame_info_popup" },
         { Type.LibraryMinigameReady, "library_minigame_ready_popup" },
+        { Type.LibraryMinigameResult, "library_minigame_result_popup" },
         { Type.ArtifactCraftConfirm, "artifact_craft_confirm_popup" },
         { Type.ArtifactCraftPayment, "artifact_craft_payment_popup" },
         { Type.ArtifactCraft, "artifact_craft_popup" },
