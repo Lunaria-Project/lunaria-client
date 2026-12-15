@@ -8,10 +8,10 @@ public partial class UserData // Hp
     public int UserHp => _userDataInfo.UserHp;
     public int MaxUserHp => Mathf.Min(_userDataInfo.MaxUserHp + _userDataInfo.TodayMaxUserHpBonus, GameSetting.Instance.MaximumUserHp);
 
-    private void InitUserHp(bool isNewUser)
+    private void InitUserHp()
     {
-        // 기존 세이브에는 HP 필드가 없어 0으로 로드되므로 시작 HP로 보정한다.
-        if (!isNewUser && _userDataInfo.MaxUserHp > 0) return;
+        // 새 게임이나 HP 필드가 없는 기존 세이브는 0으로 들어오므로 시작 HP로 보정한다. (치트로 미리 넣은 값은 유지)
+        if (_userDataInfo.MaxUserHp > 0) return;
 
         _userDataInfo.MaxUserHp = GameSetting.Instance.StartUserHp;
         _userDataInfo.UserHp = _userDataInfo.MaxUserHp;

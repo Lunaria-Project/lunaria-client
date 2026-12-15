@@ -18,21 +18,27 @@ public class UserDataCheatAsset : ScriptableObject
     }
 
     [Serializable]
-    public struct FamiliarCallDataId
+    public struct SummonedFamiliar
     {
 #if UNITY_EDITOR
         [ValueDropdown("@DataIdDropDownList.GetFamiliarCallDataIds()")]
 #endif
         public int DataId;
+        [InfoBox("0 이하면 최대 HP로 시작")]
+        public int Hp;
     }
 
     [SerializeField] private SerializedUserData _userInventory = new();
-    [SerializeField] private FamiliarCallDataId[] _summonedFamiliars = Array.Empty<FamiliarCallDataId>();
+    [SerializeField] private SummonedFamiliar[] _summonedFamiliars = Array.Empty<SummonedFamiliar>();
     [SerializeField] private float _initSlimeGauge;
     [SerializeField] private int _timeSpeedMultiplier;
+    [SerializeField] private int _initMaxUserHp;
+    [SerializeField] private int _initUserHp = -1;
 
     public SerializedUserData UserInventory => _userInventory;
-    public FamiliarCallDataId[] SummonedFamiliars => _summonedFamiliars;
+    public SummonedFamiliar[] SummonedFamiliars => _summonedFamiliars;
     public float InitSlimeGauge => _initSlimeGauge;
+    public int InitMaxUserHp => _initMaxUserHp;
+    public int InitUserHp => _initUserHp;
     public int TimeSpeedMultiplier => _timeSpeedMultiplier;
 }

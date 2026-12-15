@@ -57,6 +57,7 @@ public class UserDataInfo
             FamiliarId = familiarId,
             CurrentHp = familiarCallData.MaxHp,
             State = FamiliarState.Idle,
+            LastHpUpdatedGameSeconds = Math.Max(GameTimeManager.Instance.CurrentGameTime.TotalSeconds, GameSetting.Instance.StartGameTimeSeconds),
         });
     }
 }
@@ -98,7 +99,7 @@ public partial class UserData : Singleton<UserData>
                 _userDataInfo.AddItem(id, data.Quantity);
             }
         }
-        InitUserHp(addInitialItems);
+        InitUserHp();
 
         GameTimeManager.Instance.OnIntervalChanged -= OnIntervalChanged;
         GameTimeManager.Instance.OnIntervalChanged += OnIntervalChanged;

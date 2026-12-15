@@ -77,8 +77,14 @@ public class TitleMainPanel : Panel<TitleMainPanel>
         foreach (var familiar in userData.SummonedFamiliars)
         {
             userDataInfo.AddFamiliar(familiar.DataId);
+            if (familiar.Hp <= 0) continue;
+
+            var familiarInfo = userDataInfo.Familiars.GetLast();
+            familiarInfo.CurrentHp = Mathf.Min(familiar.Hp, familiarInfo.CurrentHp);
         }
         userDataInfo.SlimeGauge = Mathf.Min(userData.InitSlimeGauge, 100);
+        userDataInfo.MaxUserHp = userData.InitMaxUserHp > 0 ? Mathf.Min(userData.InitMaxUserHp, GameSetting.Instance.MaximumUserHp) : GameSetting.Instance.StartUserHp;
+        userDataInfo.UserHp = userData.InitUserHp < 0 ? userDataInfo.MaxUserHp : Mathf.Min(userData.InitUserHp, userDataInfo.MaxUserHp);
         userDataInfo.CurrentDay = 1;
         StartGame(userDataInfo, true).Forget();
 #endif
