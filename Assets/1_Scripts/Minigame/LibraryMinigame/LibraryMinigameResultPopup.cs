@@ -51,7 +51,7 @@ public class LibraryMinigameResultPopup : Popup<LibraryMinigameResultPopupParame
 
         _layoutSwitcher.SetLayout(hasReward ? NormalLayoutKey : NoRewardLayoutKey);
         _titleText.SetText(hasReward ? LocalizationKey.LibraryMinigameResultPopup_Title : LocalizationKey.LibraryMinigameResultPopup_NoRewardTitle);
-        _scoreTexts.SetTexts(parameter.ParchmentCount.ToPrice());
+        _scoreTexts.SetTexts(LocalizationKey.LibraryMinigameResultPopup_Score.Format(parameter.ParchmentCount.ToPrice()));
         _buttonText.SetText(hasReward ? LocalizationKey.MinigameResultPopup_RewardButton : LocalizationKey.MinigameResultPopup_NoRewardButton);
         if (_retryButton != null) _retryButton.SetActive(true);
 
