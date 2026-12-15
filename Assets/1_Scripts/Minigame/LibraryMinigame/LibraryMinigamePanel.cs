@@ -343,9 +343,11 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
 
     private void BeginShelfBookDrag(int centerCellIndex)
     {
-        var column = centerCellIndex % ShelfColumnCount;
+        // 좌/우 끝 열 서가는 직접 눌러 꺼낼 수 없습니다. 옆 서가에서 함께 빠지는 건 허용합니다.
+        if (IsShelfPickupLocked(centerCellIndex)) return;
         if (_shelfBooks[centerCellIndex, 0] == null) return;
 
+        var column = centerCellIndex % ShelfColumnCount;
         var firstCell = column == 0 ? centerCellIndex : centerCellIndex - 1;
         var lastCell = column == ShelfColumnCount - 1 ? centerCellIndex : centerCellIndex + 1;
         for (var cellIndex = firstCell; cellIndex <= lastCell; cellIndex++)
@@ -366,6 +368,13 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
         }
 
         if (_selectedBooks.Count > 0) AnimateBookPickup();
+    }
+
+    /// <summary>좌/우 끝 열(item_library_minigame, (4)(5)(9)(10)(14))은 직접 클릭으로 책을 꺼낼 수 없습니다.</summary>
+    private static bool IsShelfPickupLocked(int cellIndex)
+    {
+        var column = cellIndex % ShelfColumnCount;
+        return column == 0 || column == ShelfColumnCount - 1;
     }
 
     private void SetSelectedBooksAroundPointer(Vector2 screenPosition)
