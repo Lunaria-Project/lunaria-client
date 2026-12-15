@@ -74,7 +74,7 @@ public class ImageAnimation : MonoBehaviour
         }
     }
 
-    private void Play()
+    public void Play()
     {
         if (_sprites == null || _sprites.Length == 0)
         {
@@ -86,5 +86,10 @@ public class ImageAnimation : MonoBehaviour
         _currentFrame = 0;
         _isPlaying = true;
         _image.SetSprite(_sprites[0]);
+    }
+
+    public void Stop()
+    {
+        _isPlaying = false;
     }
 }

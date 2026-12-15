@@ -25,6 +25,7 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
     [SerializeField] private GameObject _gaugeMixingEffectObject;
     [SerializeField] private GameObject _gaugeCompleteEffectObject;
     [SerializeField] private GameObject _mixingEffectObject;
+    [SerializeField] private ImageAnimation _mixingAnimation;
     [Tooltip("게이지를 가득 채우는 데 필요한 총 드래그 거리 (화면 높이의 배수)")]
     [SerializeField, Min(0.1f)] private float _requiredDragScreenHeights = 3f;
     [SerializeField] private GameObject _mixingCompleteEffectObject;
@@ -47,6 +48,7 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
     private int _artifactItemId;
     private State _state;
     private bool _isPressed;
+    private bool _isMixing;
     private float _idleTimer;
     private float _completeTimer;
 
@@ -126,8 +128,10 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
         _artifactItemId = parameter.ArtifactItemId;
         _state = State.Mixing;
         _isPressed = false;
+        _isMixing = false;
         _idleTimer = 0f;
         _completeTimer = 0f;
+        _mixingAnimation.Stop();
         _gaugeSlider.normalizedValue = 0f;
         _gaugeCompleteEffectObject.SetActive(false);
         _gaugeMixingEffectObject.SetActive(false);
@@ -145,6 +149,12 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
         _isPressed = true;
         _idleTimer = 0f;
         _mixingEffectObject.SetActive(_state is State.Mixing);
+
+        _isMixing = _state is State.Mixing;
+        if (_isMixing)
+        {
+            _mixingAnimation.Play();
+        }
     }
 
     private void OnAreaPointerUp()
@@ -152,6 +162,12 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
         _isPressed = false;
         _idleTimer = 0f;
         _mixingEffectObject.SetActive(false);
+
+        if (_isMixing)
+        {
+            _isMixing = false;
+            _mixingAnimation.Stop();
+        }
     }
 
     private void OnAreaDragInside(Vector2 screenDelta)
@@ -165,6 +181,9 @@ public class ArtifactCraftPopup : Popup<ArtifactCraftPopupParameter>
         _completeTimer = 0f;
         _mixingEffectObject.SetActive(false);
         _mixingCompleteEffectObject.SetActive(true);
+
+        _isMixing = false;
+        _mixingAnimation.Stop();
     }
 
     public void OnStampAreaButtonClick()
