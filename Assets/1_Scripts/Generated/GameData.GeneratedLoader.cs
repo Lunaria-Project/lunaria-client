@@ -120,7 +120,7 @@ public partial class GameData
         _dtItemData.Clear();
         foreach (var row in rows)
         {
-            var newData = new ItemData(Convert.ToInt32(row[0]), GetLocalString((row[1] as string) ?? string.Empty), GetLocalString((row[2] as string) ?? string.Empty), (row[3] as string) ?? string.Empty, ((string)row[4]).ParseEnum<ItemType>(), Convert.ToInt32(row[5]));
+            var newData = new ItemData(Convert.ToInt32(row[0]), GetLocalString((row[1] as string) ?? string.Empty), GetLocalString((row[2] as string) ?? string.Empty), (row[3] as string) ?? string.Empty, ((string)row[4]).ParseEnum<ItemType>(), Convert.ToInt32(row[5]), Convert.ToInt32(row[6]), Convert.ToInt32(row[7]));
             _dtItemData.Add(newData.Id, newData);
         }
     }

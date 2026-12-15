@@ -120,4 +120,42 @@ public partial class UserData // Inventory
     }
 
     #endregion
+
+    #region ItemUse
+
+    public IReadOnlyDictionary<int, int> DailyItemUseCounts => _userDataInfo.DailyItemUseCounts;
+
+    public bool CanUseItemToday(int itemId, bool showToastMessage = true)
+    {
+        var dailyUseMaxCount = GameData.Instance.GetItemData(itemId).DailyUseMaxCount;
+        if (dailyUseMaxCount <= 0) return true;
+
+        var useCount = GetDailyItemUseCount(itemId);
+        if (useCount < dailyUseMaxCount) return true;
+
+        LogManager.Log($"[Item] CanUseItemToday: 하루 사용 횟수 초과 (itemId={itemId}, useCount={useCount}, max={dailyUseMaxCount})");
+        if (showToastMessage)
+        {
+            // TODO(지선): 로컬라이제이션 키 추가 후 교체
+            GlobalManager.Instance.ShowToastMessage("@오늘은 더 이상 사용할 수 없음");
+        }
+        return false;
+    }
+
+    public int GetDailyItemUseCount(int itemId)
+    {
+        return _userDataInfo.DailyItemUseCounts.GetValueOrDefault(itemId);
+    }
+
+    public void AddDailyItemUseCount(int itemId)
+    {
+        _userDataInfo.DailyItemUseCounts[itemId] = GetDailyItemUseCount(itemId) + 1;
+    }
+
+    private void ClearDailyItemUseCounts()
+    {
+        _userDataInfo.DailyItemUseCounts.Clear();
+    }
+
+    #endregion
 }

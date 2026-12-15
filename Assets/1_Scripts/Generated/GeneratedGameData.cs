@@ -221,8 +221,10 @@ namespace Generated
         public string IconResourceKey { get; private set; }
         public ItemType ItemType { get; private set; }
         public int Order { get; private set; }
+        public int ItemValue { get; private set; }
+        public int DailyUseMaxCount { get; private set; }
 
-        public ItemData(int id, string name, string description, string iconResourceKey, ItemType itemType, int order)
+        public ItemData(int id, string name, string description, string iconResourceKey, ItemType itemType, int order, int itemValue, int dailyUseMaxCount)
         {
             Id = id;
             Name = name;
@@ -230,6 +232,8 @@ namespace Generated
             IconResourceKey = iconResourceKey;
             ItemType = itemType;
             Order = order;
+            ItemValue = itemValue;
+            DailyUseMaxCount = dailyUseMaxCount;
         }
     }
 

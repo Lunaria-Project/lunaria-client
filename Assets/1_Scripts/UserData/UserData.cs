@@ -27,6 +27,8 @@ public class UserDataInfo
     public Dictionary<MinigameType, DailyMinigameRecord> DailyMinigameRecords = new();
     public int UserHp;
     public int MaxUserHp;
+    public int TodayMaxUserHpBonus;
+    public Dictionary<int, int> DailyItemUseCounts = new();
 
     public void AddItem(int itemId, long quantity)
     {
@@ -120,6 +122,7 @@ public partial class UserData : Singleton<UserData>
     {
         _userDataInfo.CurrentDay++;
         RefreshFamiliarsOnNewDay();
-        RecoverUserHpFull();
+        RefreshUserHpOnNewDay(); // 오늘 사용한 아이템 기록으로 보너스를 계산하므로 기록 초기화보다 먼저 호출
+        ClearDailyItemUseCounts();
     }
 }

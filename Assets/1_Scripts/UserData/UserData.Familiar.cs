@@ -118,6 +118,50 @@ public partial class UserData // Familiar
         OnFamiliarChanged?.Invoke();
     }
 
+    public bool TryRecoverFamiliarHp(FamiliarInfo familiar, int amount, bool showToastMessage = true)
+    {
+        // TODO(지선): 패밀리어 선택 팝업 차원에서 막아야 함
+        if (familiar.State is FamiliarState.Working or FamiliarState.WorkDone)
+        {
+            LogManager.Log($"[Familiar] TryRecoverFamiliarHp: 근무 중이거나 근무 완료 상태라 회복 불가 (familiarId={familiar.FamiliarId}, state={familiar.State})");
+            if (showToastMessage)
+            {
+                // TODO(지선): 로컬라이제이션 키 추가 후 교체
+                GlobalManager.Instance.ShowToastMessage("@근무 중인 패밀리어는 회복할 수 없음");
+            }
+            return false;
+        }
+
+        var maxHp = GameData.Instance.GetFamiliarCallData(familiar.FamiliarId).MaxHp;
+        if (maxHp <= familiar.CurrentHp)
+        {
+            LogManager.Log($"[Familiar] TryRecoverFamiliarHp: 패밀리어 HP가 이미 최대치 (familiarId={familiar.FamiliarId}, hp={familiar.CurrentHp}, max={maxHp})");
+            if (showToastMessage)
+            {
+                // TODO(지선): 로컬라이제이션 키 추가 후 교체
+                GlobalManager.Instance.ShowToastMessage("@패밀리어 체력이 이미 가득 참");
+            }
+            return false;
+        }
+
+        RecoverFamiliarHp(familiar, amount);
+        // 아이템으로 회복하면 탈진 상태에서 바로 풀려난다.
+        if (familiar.State is FamiliarState.NoEnergy && familiar.CurrentHp > 0)
+        {
+            familiar.State = FamiliarState.Idle;
+            familiar.NoEnergyElapsedSeconds = 0;
+            familiar.LastHpUpdatedGameSeconds = GameTimeManager.Instance.CurrentGameTime.TotalSeconds;
+        }
+        OnFamiliarChanged?.Invoke();
+        return true;
+    }
+
+    public bool TryRecoverFamiliarHpFull(FamiliarInfo familiar, bool showToastMessage = true)
+    {
+        var maxHp = GameData.Instance.GetFamiliarCallData(familiar.FamiliarId).MaxHp;
+        return TryRecoverFamiliarHp(familiar, maxHp, showToastMessage);
+    }
+
     public bool CanStartFamiliarWork(FamiliarInfo familiar)
     {
         if (familiar.State is not (FamiliarState.Idle or FamiliarState.Summoned)) return false;

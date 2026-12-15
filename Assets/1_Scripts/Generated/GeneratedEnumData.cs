@@ -38,14 +38,15 @@ public enum ItemType
     MainCoin = 1,
     Artifact = 2,
     PlayerHpRecovery = 3,
-    FamiliarHpRecovery = 4,
-    FamiliarTiredRecovery = 5,
-    RefinedMaterial = 6,
-    Material = 7,
-    Quest = 8,
-    Ride = 9,
-    FamiliarCall = 10,
-    ArtifactRateUp = 11,
+    PlayerHpRecoveryNextDay = 4,
+    FamiliarHpRecovery = 5,
+    FamiliarTiredRecovery = 6,
+    RefinedMaterial = 7,
+    Material = 8,
+    Quest = 9,
+    Ride = 10,
+    FamiliarCall = 11,
+    ArtifactRateUp = 12,
 }
 
 [SerializeEnum]
