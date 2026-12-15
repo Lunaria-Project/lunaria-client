@@ -1,10 +1,12 @@
 using Lunaria;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class UserHp : MonoBehaviour
+public class UserHp : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] SimpleGauge[] _hpGauges;
     [SerializeField] LayoutSwitcher _layoutSwitcher;
+    [SerializeField] GameObject _hoverObject;
 
     private const string NormalLayoutKey = "Normal";
     private const string Under50LayoutKey = "Under50";
@@ -16,6 +18,7 @@ public class UserHp : MonoBehaviour
     {
         UserData.Instance.OnUserHpChanged -= Refresh;
         UserData.Instance.OnUserHpChanged += Refresh;
+        _hoverObject.SetActive(false);
         Refresh();
     }
 
@@ -40,5 +43,15 @@ public class UserHp : MonoBehaviour
             < Under50Ratio => Under50LayoutKey,
             _              => NormalLayoutKey,
         });
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        _hoverObject.SetActive(true);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        _hoverObject.SetActive(false);
     }
 }
