@@ -11,7 +11,7 @@ public class TopTimeUI : MonoBehaviour
     private const string DayLayoutKey = "Day";
     private const string NightLayoutKey = "Night";
 
-    public void OnShow()
+    protected void OnEnable()
     {
         GameTimeManager.Instance.OnIntervalChanged -= OnTimeChanged;
         GameTimeManager.Instance.OnIntervalChanged += OnTimeChanged;
@@ -20,7 +20,7 @@ public class TopTimeUI : MonoBehaviour
         OnTimeChanged();
     }
 
-    public void OnHide()
+    protected void OnDisable()
     {
         GameTimeManager.Instance.OnIntervalChanged -= OnTimeChanged;
         GameTimeManager.Instance.OnTimeSecondsChanged -= OnTimeSecondsChanged;

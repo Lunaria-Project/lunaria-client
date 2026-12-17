@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df53079d45a9942d193562ee21201a73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EmptyBasePanel
-  _timeUI: {fileID: 5823898712553387714}
+  _pauseTime: 0
 --- !u!1 &9178074608369002436
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,6 +97,10 @@ PrefabInstance:
     - target: {fileID: 4770147414137017203, guid: cf400e7fe96f843cf97b28395349a456, type: 3}
       propertyPath: m_Name
       value: top_time_ui
+      objectReference: {fileID: 0}
+    - target: {fileID: 4770147414137017203, guid: cf400e7fe96f843cf97b28395349a456, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9069186048641782465, guid: cf400e7fe96f843cf97b28395349a456, type: 3}
       propertyPath: m_Pivot.x
@@ -188,14 +192,3 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 9069186048641782465, guid: cf400e7fe96f843cf97b28395349a456, type: 3}
   m_PrefabInstance: {fileID: 8050001056446373622}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5823898712553387714 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4568334794791331892, guid: cf400e7fe96f843cf97b28395349a456, type: 3}
-  m_PrefabInstance: {fileID: 8050001056446373622}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72ce3cdd037e84ea698e25959822e4bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MyhomeTimeUI

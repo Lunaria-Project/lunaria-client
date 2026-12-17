@@ -19,6 +19,7 @@ public class WalletUI : MonoBehaviour
         UserData.Instance.OnItemQuantityChanged -= OnItemQuantityChanged;
         UserData.Instance.OnItemQuantityChanged += OnItemQuantityChanged;
         _layoutSwitcher.SetLayout(SingleLayoutKey); // TODO(지선): 임시
+        Refresh();
     }
 
     protected void OnDisable()

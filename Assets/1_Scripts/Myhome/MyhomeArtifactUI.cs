@@ -12,7 +12,7 @@ public class MyhomeArtifactUI : MonoBehaviour
     private Vector3 _rotation;
     private Vector3 _rotationCache = Vector3.zero;
 
-    public void OnShow()
+    protected void OnEnable()
     {
         _isRotating = false;
         _rotation = Vector3.zero;
@@ -59,7 +59,7 @@ public class MyhomeArtifactUI : MonoBehaviour
         GlobalManager.Instance.OnEKeyDown += OnEKeyDown;
     }
 
-    public void OnHide()
+    protected void OnDisable()
     {
         GlobalManager.Instance.OnQKeyDown -= OnQKeyDown;
         GlobalManager.Instance.OnEKeyDown -= OnEKeyDown;

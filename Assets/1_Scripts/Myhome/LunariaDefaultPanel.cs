@@ -3,9 +3,6 @@ using UnityEngine;
 
 public class LunariaDefaultPanel : Panel<LunariaDefaultPanel>
 {
-    [SerializeField] private WalletUI _walletUI;
-    [SerializeField] private TopTimeUI _timeUI;
-    [SerializeField] private MyhomeArtifactUI _artifactUI;
     [SerializeField] private InventoryQuickBlock _quickBlock;
     [SerializeField] private FamiliarSlotGroup _familiarSlotGroup;
     [SerializeField] private GameObject _shoppingSquareButton;
@@ -20,10 +17,6 @@ public class LunariaDefaultPanel : Panel<LunariaDefaultPanel>
     {
         var mapType = (MapType)args.GetAtWithError(0);
 
-        _timeUI.OnShow();
-        _artifactUI.OnShow();
-        _walletUI.Refresh();
-
         _quickBlock.Init();
         _familiarSlotGroup.OnShow();
 
@@ -32,8 +25,6 @@ public class LunariaDefaultPanel : Panel<LunariaDefaultPanel>
 
     protected override void OnHide()
     {
-        _timeUI.OnHide();
-        _artifactUI.OnHide();
         _familiarSlotGroup.OnHide();
     }
 
