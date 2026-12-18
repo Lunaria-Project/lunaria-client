@@ -22,6 +22,7 @@ public class TopTimeUI : MonoBehaviour
 
     protected void OnDisable()
     {
+        if (!GameTimeManager.HasInstance) return;
         GameTimeManager.Instance.OnIntervalChanged -= OnTimeChanged;
         GameTimeManager.Instance.OnTimeSecondsChanged -= OnTimeSecondsChanged;
     }

@@ -61,6 +61,7 @@ public class MyhomeArtifactUI : MonoBehaviour
 
     protected void OnDisable()
     {
+        if (!GlobalManager.HasInstance) return;
         GlobalManager.Instance.OnQKeyDown -= OnQKeyDown;
         GlobalManager.Instance.OnEKeyDown -= OnEKeyDown;
     }
