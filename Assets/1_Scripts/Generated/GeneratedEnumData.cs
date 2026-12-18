@@ -82,7 +82,6 @@ public enum MinigameType
     PowderPortal = 2,
     CottonCandy = 3,
     Library = 4,
-    SpaceFishing = 5,
 }
 
 [SerializeEnum]

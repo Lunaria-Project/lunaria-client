@@ -12,5 +12,6 @@ public partial class PanelManager
         { Type.CottonCandyMinigame, "cotton_candy_minigame_panel" },
         { Type.LibraryMinigame, "library_minigame_panel" },
         { Type.Artifact, "artifact_panel" },
+        { Type.SpaceFishing, "space_fishing_panel" },
     };
 }

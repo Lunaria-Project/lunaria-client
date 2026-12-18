@@ -36,6 +36,11 @@ public partial class GlobalManager
                 PanelManager.Instance.ShowPanel(PanelManager.Type.Artifact, ArtifactPanel.ArtifactTabType.Craft);
                 break;
             }
+            case NpcMenuFunctionType.ShowSpaceFishingPanel:
+            {
+                PanelManager.Instance.ShowPanel(PanelManager.Type.SpaceFishing);
+                break;
+            }
             default:
             {
                 LogManager.LogErrorPack("Undefined NPC menu function type", functionType);

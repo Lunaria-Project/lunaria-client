@@ -18,5 +18,6 @@ public partial class PanelManager
         CottonCandyMinigame = 15,
         LibraryMinigame = 16,
         Artifact = 17,
+        SpaceFishing = 18,
     }
 }
