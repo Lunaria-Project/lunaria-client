@@ -1,18 +1,20 @@
 using System;
-using JetBrains.Annotations;
 using Lunaria;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class InventoryCell : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
-    [SerializeField] private Image _image;
+    [SerializeField] private Image[] _images;
     [SerializeField] private GameObject[] _quantityTextObjects;
     [SerializeField] private Text[] _quantityTexts;
-    [SerializeField] private GameObject _selectedObject;
-    [SerializeField] private GameObject _lockedObject;
-    [SerializeField] private GameObject _unlockedObject;
-    [SerializeField, CanBeNull] private GameObject _newObject;
+    [SerializeField] private LayoutSwitcher _layoutSwitcher;
+
+    private const string LockedLayoutKey = "Locked";
+    private const string EmptyLayoutKey = "Empty";
+    private const string IdleLayoutKey = "Idle";
+    private const string SelectedLayoutKey = "Selected";
+    private const string NewLayoutKey = "New";
 
     public int ItemDataId { get; private set; }
     private int _index;
@@ -43,15 +45,23 @@ public class InventoryCell : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         ItemDataId = itemId;
 
         var itemData = GameData.Instance.GetItemData(itemId);
-        _image.SetActive(true);
-        _image.SetSprite(ResourceManager.Instance.LoadSprite(itemData.IconResourceKey));
+        _images.SetActiveAll(true);
+        _images.SetSprites(ResourceManager.Instance.LoadSprite(itemData.IconResourceKey));
         _quantityTextObjects.SetActiveAll(true);
         _quantityTexts.SetTexts(quantity.ToPrice());
 
-        _selectedObject.SetActive(isSelected);
-        if (_newObject != null)
+        var isNew = !UserData.Instance.CheckedNewItemIds.Contains(itemId);
+        if (isSelected)
         {
-            _newObject.SetActive(!UserData.Instance.CheckedNewItemIds.Contains(itemId));
+            _layoutSwitcher.SetLayout(SelectedLayoutKey);
+        }
+        else if (isNew)
+        {
+            _layoutSwitcher.SetLayout(NewLayoutKey);
+        }
+        else
+        {
+            _layoutSwitcher.SetLayout(IdleLayoutKey);
         }
     }
 
@@ -59,20 +69,15 @@ public class InventoryCell : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     {
         _index = -1;
         ItemDataId = 0;
-        _image.SetActive(false);
+        _images.SetActiveAll(false);
         _quantityTextObjects.SetActiveAll(false);
-        _selectedObject.SetActive(false);
-        if (_newObject != null)
-        {
-            _newObject.SetActive(false);
-        }
+        _layoutSwitcher.SetLayout(EmptyLayoutKey);
     }
 
     public void SetLocked(bool isLocked)
     {
         SeyEmpty();
-        _lockedObject.SetActive(isLocked);
-        _unlockedObject.SetActive(!isLocked);
+        _layoutSwitcher.SetLayout(isLocked ? LockedLayoutKey : EmptyLayoutKey);
     }
 
     public void OnBeginDrag(PointerEventData eventData)
