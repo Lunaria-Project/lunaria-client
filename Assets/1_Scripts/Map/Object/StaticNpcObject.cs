@@ -5,13 +5,13 @@ using UnityEngine;
 public class StaticNpcObject : MapObject
 {
     [SerializeField] private MouseButtonTrigger _mouseButtonTrigger;
-    [SerializeField] private CircleCollider2D _collider2D;
+    [SerializeField] private Collider2D _collider2D;
 #if UNITY_EDITOR
     [ValueDropdown("@DataIdDropDownList.GetNpcDataIds()")]
 #endif
     [SerializeField] private int _npcId;
 
-    public CircleCollider2D Collider => _collider2D;
+    public Collider2D Collider => _collider2D;
     public float DistanceToPlayer { get; private set; }
     private MapStaticNpcMenuData _menuData;
     private bool _isNearBy;
