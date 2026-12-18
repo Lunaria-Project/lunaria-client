@@ -40,11 +40,6 @@ public static class LocalizationKey
     public static readonly LocalKey SlimeMinigameResultPopup_Title = new("SlimeMinigameResultPopup.Title");
     public static readonly LocalKey SlimeMinigameResultPopup_Description = new("SlimeMinigameResultPopup.Description");
     public static readonly LocalKey SlimeMinigameResultPopup_NoRewardDescription = new("SlimeMinigameResultPopup.NoRewardDescription");
-    public static readonly LocalKey LibraryMinigameResultPopup_NoRewardTitle = new("LibraryMinigameResultPopup.NoRewardTitle");
-    public static readonly LocalKey LibraryMinigameResultPopup_Title = new("LibraryMinigameResultPopup.Title");
-    public static readonly LocalKey LibraryMinigameResultPopup_Description = new("LibraryMinigameResultPopup.Description");
-    public static readonly LocalKey LibraryMinigameResultPopup_NoRewardDescription = new("LibraryMinigameResultPopup.NoRewardDescription");
-    public static readonly LocalKey LibraryMinigameResultPopup_Score = new("LibraryMinigameResultPopup.Score");
     public static readonly LocalKey MinigameResultPopup_Title = new("MinigameResultPopup.Title");
     public static readonly LocalKey MinigameResultPopup_NoRewardTitle = new("MinigameResultPopup.NoRewardTitle");
     public static readonly LocalKey PowderMinigameResultPopup_Description = new("PowderMinigameResultPopup.Description");
@@ -76,4 +71,9 @@ public static class LocalizationKey
     public static readonly LocalKey FamiliarSelectPopup_WorkingTimeMessage = new("FamiliarSelectPopup.WorkingTimeMessage");
     public static readonly LocalKey DayFormat = new("DayFormat");
     public static readonly LocalKey MinigameNotEnoughHpWarning = new("MinigameNotEnoughHpWarning");
+    public static readonly LocalKey LibraryMinigameResultPopup_NoRewardTitle = new("LibraryMinigameResultPopup.NoRewardTitle");
+    public static readonly LocalKey LibraryMinigameResultPopup_Title = new("LibraryMinigameResultPopup.Title");
+    public static readonly LocalKey LibraryMinigameResultPopup_Description = new("LibraryMinigameResultPopup.Description");
+    public static readonly LocalKey LibraryMinigameResultPopup_NoRewardDescription = new("LibraryMinigameResultPopup.NoRewardDescription");
+    public static readonly LocalKey LibraryMinigameResultPopup_Score = new("LibraryMinigameResultPopup.Score");
 }
