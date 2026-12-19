@@ -62,7 +62,10 @@ namespace Lunaria
         public void Refresh()
         {
             if (!isActiveAndEnabled || !gameObject.scene.IsValid()) return;
-            if (_rect == null) _rect = (RectTransform)transform;
+            if (_rect == null)
+            {
+                _rect = (RectTransform)transform;
+            }
             var parent = _rect.parent as RectTransform;
             if (parent == null)
             {
@@ -73,7 +76,11 @@ namespace Lunaria
             }
 
             Vector2 size = parent.rect.size;
-            if (size.x <= 0f || size.y <= 0f) { RemoveBackground(); return; }
+            if (size.x <= 0f || size.y <= 0f)
+            {
+                RemoveBackground();
+                return;
+            }
             if (!_dirty && parent == _previousParent && size == _previousSize) return;
 
             Vector2 designSize = new Vector2(
@@ -131,7 +138,9 @@ namespace Lunaria
             // Place directly behind this view without changing the order of other UI.
             _background.SetSiblingIndex(_rect.GetSiblingIndex());
             if (_background.GetSiblingIndex() > _rect.GetSiblingIndex())
+            {
                 _background.SetSiblingIndex(_rect.GetSiblingIndex());
+            }
 
             Vector2 gap = new Vector2(Mathf.Max(0f, available.x - content.x), Mathf.Max(0f, available.y - content.y));
             float left = gap.x * alignment.x;
@@ -157,11 +166,23 @@ namespace Lunaria
         private void RemoveBackground()
         {
             if (_background == null) return;
-            _background.gameObject.SetActive(false);
-            if (Application.isPlaying) Destroy(_background.gameObject);
-            else DestroyImmediate(_background.gameObject);
+            var backgroundObject = _background.gameObject;
+            backgroundObject.SetActive(false);
             _background = null;
             _bars = null;
+
+            if (Application.isPlaying)
+            {
+                Destroy(backgroundObject);
+                return;
+            }
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.delayCall += () =>
+            {
+                if (backgroundObject == null) return;
+                DestroyImmediate(backgroundObject);
+            };
+#endif
         }
 
         public static float CalculateScale(Vector2 available, Vector2 reference, ScaleMode mode)
