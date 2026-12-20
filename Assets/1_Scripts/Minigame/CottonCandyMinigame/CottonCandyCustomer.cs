@@ -38,8 +38,10 @@ public class CottonCandyCustomer : MonoBehaviour
         var justArrived = false;
         if (!_arrived)
         {
-            transform.position = Vector3.MoveTowards(transform.position, _targetPosition, speed * deltaTime);
-            if (transform.position == _targetPosition)
+            // Canvas 스케일에 따라 transform.position 재조회 시 float 오차가 생기므로 MoveTowards 결과로 판정
+            var nextPosition = Vector3.MoveTowards(transform.position, _targetPosition, speed * deltaTime);
+            transform.position = nextPosition;
+            if (nextPosition == _targetPosition)
             {
                 _arrived = true;
                 justArrived = true;
