@@ -2,7 +2,7 @@ using System;
 
 public class GameSetting : Singleton<GameSetting>
 {
-    public int SecondsPerGameHour { get; private set; }
+    public int RealMinutesPerGameDay { get; private set; }
     public int StartUserHp { get; private set; }
     public int MaximumUserHp { get; private set; }
     public int LunitesPerSolari { get; private set; }
@@ -37,7 +37,7 @@ public class GameSetting : Singleton<GameSetting>
             var name = (string)row[1];
             switch (name)
             {
-                case "SecondsPerGameHour": SecondsPerGameHour = Convert.ToInt32(row[2]); break;
+                case "RealMinutesPerGameDay": RealMinutesPerGameDay = Convert.ToInt32(row[2]); break;
                 case "StartUserHp": StartUserHp = Convert.ToInt32(row[2]); break;
                 case "MaximumUserHp": MaximumUserHp = Convert.ToInt32(row[2]); break;
                 case "LunitesPerSolari": LunitesPerSolari = Convert.ToInt32(row[2]); break;

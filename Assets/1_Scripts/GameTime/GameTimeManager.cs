@@ -23,11 +23,13 @@ public class GameTimeManager : SingletonMonoBehaviour<GameTimeManager>
     protected override void Update()
     {
         if (!_isInitialized || IsPaused) return;
-        if (GameSetting.Instance.SecondsPerGameHour <= 0) return;
+        if (GameSetting.Instance.RealMinutesPerGameDay <= 0) return;
         if (CutsceneManager.Instance.IsPlaying) return;
 
-        // 현실 Δt → 게임 초 환산: (1시간=3600초) * (Δt / 현실_초당_게임1시간)
-        _currentDaySeconds += Time.deltaTime * (TimeUtil.MinutesPerHour * TimeUtil.SecondsPerMinute) * _timeSpeedMultiplier / GameSetting.Instance.SecondsPerGameHour;
+        // 현실 Δt → 게임 초 환산: Δt * (게임 하루 길이(초) / 현실 하루 길이(초))
+        var gameDaySeconds = GameSetting.Instance.EndGameTimeSeconds - GameSetting.Instance.StartGameTimeSeconds;
+        var realDaySeconds = GameSetting.Instance.RealMinutesPerGameDay * TimeUtil.SecondsPerMinute;
+        _currentDaySeconds += Time.deltaTime * gameDaySeconds * _timeSpeedMultiplier / (double)realDaySeconds;
 
         var currentDaySecondsToInt = Mathf.FloorToInt((float)_currentDaySeconds);
         var tenMinuteIndex = TimeUtil.GetTenMinuteIntervalIndex(currentDaySecondsToInt);
