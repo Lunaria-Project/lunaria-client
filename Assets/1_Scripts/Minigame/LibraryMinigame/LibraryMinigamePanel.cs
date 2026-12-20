@@ -15,6 +15,15 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
     private const float TimeAttackSeconds = 10f;
     private static readonly int TimeAttackState = Animator.StringToHash("Base Layer.item_minigame_timer_timeattack");
 
+    [Tooltip("한 번에 집는 책 수. 바닥: 클릭한 책 + 랜덤 책, 선반: 클릭한 서가를 가운데로 한 이웃 서가 수")]
+    [SerializeField, Range(1, BooksPerSelection)] private int _pickCount = BooksPerSelection;
+
+#if UNITY_EDITOR
+    private int PickCount => EditorSinglePick ? 1 : _pickCount;
+#else
+    private int PickCount => _pickCount;
+#endif
+
     private readonly List<(Book Book, int CursorOffset)> _selectedBooks = new(BooksPerSelection);
     private readonly Book[,] _shelfBooks = new Book[ShelfCellCount, BooksPerShelf];
     private readonly bool[] _shelfMatchCounted = new bool[ShelfCellCount];
@@ -198,7 +207,7 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
         if (clickedBook.IsPlaced || clickedBook.IsMoving) return;
 
         var randomCandidates = _books.FindAll(book => book != clickedBook && !book.IsPlaced && !book.IsMoving);
-        if (randomCandidates.Count > 0)
+        if (PickCount >= 2 && randomCandidates.Count > 0)
         {
             var leftIndex = Random.Range(0, randomCandidates.Count);
             _selectedBooks.Add((randomCandidates[leftIndex], -1));
@@ -206,7 +215,7 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
         }
 
         _selectedBooks.Add((clickedBook, 0));
-        if (randomCandidates.Count > 0)
+        if (PickCount >= 3 && randomCandidates.Count > 0)
         {
             var rightIndex = Random.Range(0, randomCandidates.Count);
             _selectedBooks.Add((randomCandidates[rightIndex], 1));
@@ -348,8 +357,8 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
         if (_shelfBooks[centerCellIndex, 0] == null) return;
 
         var column = centerCellIndex % ShelfColumnCount;
-        var firstCell = column == 0 ? centerCellIndex : centerCellIndex - 1;
-        var lastCell = column == ShelfColumnCount - 1 ? centerCellIndex : centerCellIndex + 1;
+        var firstCell = column == 0 || PickCount < 3 ? centerCellIndex : centerCellIndex - 1;
+        var lastCell = column == ShelfColumnCount - 1 || PickCount < 2 ? centerCellIndex : centerCellIndex + 1;
         for (var cellIndex = firstCell; cellIndex <= lastCell; cellIndex++)
         {
             if (IsShelfComplete(cellIndex)) continue;

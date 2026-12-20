@@ -5,6 +5,17 @@ public static partial class LunariaMenu
 {
     private const string ToggleVisualizeColliderMenuName = "Lunaria/Debug/Visualize Collider";
     private const string ToggleLibraryRetryButtonMenuName = "Lunaria/Debug/도서관 다시하기 버튼 표시";
+    private const string ToggleLibrarySinglePickMenuName = "Lunaria/Debug/도서관 책 1권씩 집기";
+
+    [MenuItem(ToggleLibrarySinglePickMenuName)]
+    private static void ToggleLibrarySinglePick() => LibraryMinigamePanel.EditorSinglePick = !LibraryMinigamePanel.EditorSinglePick;
+
+    [MenuItem(ToggleLibrarySinglePickMenuName, true)]
+    private static bool ToggleLibrarySinglePickValidate()
+    {
+        Menu.SetChecked(ToggleLibrarySinglePickMenuName, LibraryMinigamePanel.EditorSinglePick);
+        return true;
+    }
 
     [MenuItem(ToggleLibraryRetryButtonMenuName)]
     private static void ToggleLibraryRetryButton()

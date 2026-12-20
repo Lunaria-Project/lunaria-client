@@ -97,7 +97,14 @@ public partial class LibraryMinigamePanel
 
 #if UNITY_EDITOR
     private const string EditorRetryButtonPref = "Lunaria.LibraryMinigame.ShowRetryButton";
+    private const string EditorSinglePickPref = "Lunaria.LibraryMinigame.SinglePick";
     private UiButton _editorRetryButton;
+
+    internal static bool EditorSinglePick
+    {
+        get => UnityEditor.EditorPrefs.GetBool(EditorSinglePickPref);
+        set => UnityEditor.EditorPrefs.SetBool(EditorSinglePickPref, value);
+    }
 
     internal static bool EditorRetryButtonVisible
     {
