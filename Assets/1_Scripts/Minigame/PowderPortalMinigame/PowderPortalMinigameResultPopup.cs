@@ -30,6 +30,7 @@ public class PowderPortalMinigameResultPopup : Popup<PowderPortalMinigameResultP
 
     protected override void OnShow(PowderPortalMinigameResultPopupParameter parameter)
     {
+        _reward = default;
         _retryAction = parameter.RetryAction;
         _hideAction = parameter.HideAction;
         _scoreText.SetText(parameter.Score.ToString());
@@ -63,8 +64,11 @@ public class PowderPortalMinigameResultPopup : Popup<PowderPortalMinigameResultP
 
     protected override void OnHide()
     {
-        UserData.Instance.AddReward(_reward.Id, _reward.Quantity);
-        UserData.Instance.RecordPlayerMinigameReward(MinigameType.PowderPortal, _reward.Id, _reward.Quantity);
+        if (_reward.Quantity > 0)
+        {
+            UserData.Instance.AddReward(_reward.Id, _reward.Quantity);
+            UserData.Instance.RecordPlayerMinigameReward(MinigameType.PowderPortal, _reward.Id, _reward.Quantity);
+        }
 
         var infoData = GameData.Instance.GetMinigameInfoData(MinigameType.PowderPortal);
         GameTimeManager.Instance.AddHours(infoData.DurationHours);

@@ -29,6 +29,7 @@ public class CottonCandyMinigameResultPopup : Popup<CottonCandyMinigameResultPop
 
     protected override void OnShow(CottonCandyMinigameResultPopupParameter parameter)
     {
+        _reward = default;
         _retryAction = parameter.RetryAction;
         _hideAction = parameter.HideAction;
 
@@ -61,8 +62,11 @@ public class CottonCandyMinigameResultPopup : Popup<CottonCandyMinigameResultPop
 
     protected override void OnHide()
     {
-        UserData.Instance.AddReward(_reward.Id, _reward.Quantity);
-        UserData.Instance.RecordPlayerMinigameReward(MinigameType.CottonCandy, _reward.Id, _reward.Quantity);
+        if (_reward.Quantity > 0)
+        {
+            UserData.Instance.AddReward(_reward.Id, _reward.Quantity);
+            UserData.Instance.RecordPlayerMinigameReward(MinigameType.CottonCandy, _reward.Id, _reward.Quantity);
+        }
 
         var infoData = GameData.Instance.GetMinigameInfoData(MinigameType.CottonCandy);
         GameTimeManager.Instance.AddHours(infoData.DurationHours);

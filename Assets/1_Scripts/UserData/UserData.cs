@@ -32,6 +32,8 @@ public class UserDataInfo
 
     public void AddItem(int itemId, long quantity)
     {
+        if (quantity == 0) return;
+
         for (var i = 0; i < ItemList.Count; i++)
         {
             if (ItemList[i].ItemId != itemId) continue;
