@@ -368,7 +368,20 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 811726173392460239}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 891425361487780677}
+        m_TargetAssemblyTypeName: InventoryQuickBlock, Assembly-CSharp
+        m_MethodName: OnInventoryButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _animationType: 0
 --- !u!114 &6239253725129104311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,6 +508,8 @@ MonoBehaviour:
   - {fileID: 7411911923629645847}
   - {fileID: 1782153864583123022}
   - {fileID: 7586819611203190999}
+  _showInventoryButton: 0
+  _inventoryButton: {fileID: 7906726112163519804}
 --- !u!114 &3413702029966851047
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -4,6 +4,8 @@ using UnityEngine;
 public class InventoryQuickBlock : MonoBehaviour
 {
     [SerializeField] private InventoryQuickSlot[] _quickSlots;
+    [SerializeField] private bool _showInventoryButton;
+    [SerializeField] private GameObject _inventoryButton;
 
     private bool _isInitialized;
 
@@ -84,5 +86,11 @@ public class InventoryQuickBlock : MonoBehaviour
             _quickSlots[i].SetLocked(false);
             _quickSlots[i].Refresh();
         }
+        _inventoryButton.SetActive(_showInventoryButton);
+    }
+    
+    public void OnInventoryButtonClick()
+    {
+        PopupManager.Instance.ShowPopupWithEmptyParameter(PopupManager.Type.Inventory);
     }
 }
