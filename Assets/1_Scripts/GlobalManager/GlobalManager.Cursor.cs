@@ -21,6 +21,7 @@ public partial class GlobalManager
         public Vector2 Offset;
         public float Scale;
         public CursorLayout Layout;
+        public bool ShowEffect;
     }
     
     public enum CursorLayout
@@ -37,6 +38,7 @@ public partial class GlobalManager
     [SerializeField] private float _spriteDuration = 0.2f;
     [SerializeField] private SerializedCursorData _cursorPrefix = new();
     [SerializeField] private LayoutSwitcher _layoutSwitcher;
+    [SerializeField] private GameObject _cursorEffect;
     [SerializeField] private GameObject _starEffect;
     [SerializeField] private RectTransform[] _clickEffectRectTransforms;
 
@@ -77,7 +79,9 @@ public partial class GlobalManager
         _cursorImageRectTransform.SetLocalScale(data.Scale);
         
         _layoutSwitcher.SetLayout(data.Layout.ToString());
-        
+
+        _cursorEffect.SetActive(data.ShowEffect);
+
         UpdateCursor();
     }
 
