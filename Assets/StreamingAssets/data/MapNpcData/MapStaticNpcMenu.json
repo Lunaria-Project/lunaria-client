@@ -1,0 +1,74 @@
+{
+  "types": {
+    "NpcId": "int;id",
+    "MenuName": "local_string;[NpcId][Order]",
+    "ShowRequirement": "enum<RequirementType>",
+    "ShowRequirementValues": "list<int>",
+    "Order": "int",
+    "Priority": "int",
+    "FunctionType": "enum<NpcMenuFunctionType>",
+    "FunctionValue": "int"
+  },
+  "rows": [
+    [
+      1000031,
+      "MapNpcData.MapStaticNpcMenu.1000031.1",
+      "AlwaysTrue",
+      "",
+      1,
+      1,
+      "PlayPowderPortalMinigame",
+      0
+    ],
+    [
+      1000084,
+      "MapNpcData.MapStaticNpcMenu.1000084.1",
+      "AlwaysTrue",
+      "",
+      1,
+      1,
+      "PlayCottonCandyMinigame",
+      0
+    ],
+    [
+      1000117,
+      "MapNpcData.MapStaticNpcMenu.1000117.1",
+      "AlwaysTrue",
+      "",
+      1,
+      1,
+      "PlayLibraryMinigame",
+      0
+    ],
+    [
+      1000122,
+      "",
+      "AlwaysTrue",
+      "",
+      1,
+      1,
+      "ShowArtifactPanel",
+      0
+    ],
+    [
+      1000131,
+      "",
+      "AlwaysTrue",
+      "",
+      1,
+      1,
+      "ShowSpaceFishingPanel",
+      0
+    ],
+    [
+      1000132,
+      "",
+      "AlwaysTrue",
+      "",
+      1,
+      1,
+      "FinishDay",
+      0
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "types": {
+    "MinigameType": "enum<MinigameType>;key",
+    "DurationHours": "int",
+    "FamiliarDurationHours": "int",
+    "MinigameSeconds": "int",
+    "EquippedArtifactType": "enum<ArtifactType>",
+    "Title": "string",
+    "Description": "string",
+    "FamiliarRewardIds": "list<int>;id",
+    "FamiliarRewardQuantities": "list<int>",
+    "RequiredHp": "int"
+  },
+  "rows": [
+    [
+      "Slime",
+      2,
+      0,
+      60,
+      "Bubblegun",
+      "캐치캐치 슬라임!!",
+      "방을 너무 오래 비워두었나? 끈적끈적한 슬라임들이 등장해서 방을\\n어지럽히기 시작했어! 하지만 걱정마 버블건과 함께라면 한방에 슥삭!\\n이 버릇없는 젤리들에게 건법으로 예의를 가르쳐주자!",
+      "1000036",
+      "0",
+      30
+    ],
+    [
+      "PowderPortal",
+      2,
+      3,
+      60,
+      "Powder",
+      "나 대신 포탈로 전송 부탁해!",
+      "파우더는 습기에 약해서 수분관리를 수분관리를 해줘야 하거든\\n준비가 된 사역마들은 천계나 마계 포탈로 슝! 알지?\\n아직 준비가 안 된 애들이 보이면 파우더룸으로 다시 보내줘! ",
+      "1000046",
+      "20",
+      30
+    ],
+    [
+      "CottonCandy",
+      2,
+      3,
+      60,
+      "Stick",
+      "솜사탕",
+      "솜사탕 미니게임 설명 (MinigameData)",
+      "1000083",
+      "3",
+      30
+    ],
+    [
+      "Library",
+      2,
+      3,
+      60,
+      "Stick",
+      "도서관 책 정리",
+      "도서관 미니게임 설명 (MinigameData)",
+      "1000118",
+      "5",
+      30
+    ]
+  ]
+}

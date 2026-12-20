@@ -1,0 +1,48 @@
+{
+  "types": {
+    "NpcId": "int;id",
+    "MenuName": "local_string;[NpcId][Order]",
+    "ShowRequirement": "enum<RequirementType>",
+    "ShowRequirementValues": "list<int>",
+    "Order": "int",
+    "Priority": "int",
+    "ShowMenuPopup": "bool",
+    "FunctionType": "enum<NpcMenuFunctionType>",
+    "FunctionValue": "int;id"
+  },
+  "rows": [
+    [
+      1000009,
+      "MapNpcData.MapNpcMenu.1000009.1",
+      "AlwaysTrue",
+      "",
+      1,
+      10,
+      0,
+      "PlaySlimeMinigame",
+      0
+    ],
+    [
+      1000030,
+      "MapNpcData.MapNpcMenu.1000030.1",
+      "AlwaysTrue",
+      "",
+      1,
+      1,
+      0,
+      "PlayCutscene",
+      1000033
+    ],
+    [
+      1000078,
+      "MapNpcData.MapNpcMenu.1000078.1",
+      "AlwaysTrue",
+      "",
+      1,
+      1,
+      0,
+      "PlayCutscene",
+      1000080
+    ]
+  ]
+}

@@ -1,0 +1,120 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.2.7f2
+CRC: 1338973601
+HashAppended: 0
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: tween
+      Dependencies: {}
+    Info_1:
+      Name: index
+      Dependencies: {}
+    Info_2:
+      Name: common_ui
+      Dependencies:
+        Dependency_0: tween
+        Dependency_1: myhome
+        Dependency_2: character
+        Dependency_3: artifact
+        Dependency_4: powder_shop
+        Dependency_5: item
+        Dependency_6: cotton_candy_shop
+    Info_3:
+      Name: map_character
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: myhome
+        Dependency_2: powder_shop
+        Dependency_3: cotton_candy_shop
+    Info_4:
+      Name: title
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: cotton_candy_shop
+    Info_5:
+      Name: myhome
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: character
+        Dependency_2: powder_shop
+        Dependency_3: item
+        Dependency_4: cotton_candy_shop
+    Info_6:
+      Name: shopping_square
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: cotton_candy_shop
+    Info_7:
+      Name: receipt
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: character
+        Dependency_2: item
+        Dependency_3: cotton_candy_shop
+    Info_8:
+      Name: character
+      Dependencies: {}
+    Info_9:
+      Name: artifact
+      Dependencies: {}
+    Info_10:
+      Name: powder_shop
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: map_character
+        Dependency_2: myhome
+        Dependency_3: artifact
+        Dependency_4: item
+        Dependency_5: cotton_candy_shop
+    Info_11:
+      Name: inventory
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: myhome
+        Dependency_2: character
+        Dependency_3: artifact
+        Dependency_4: item
+        Dependency_5: cotton_candy_shop
+    Info_12:
+      Name: item
+      Dependencies: {}
+    Info_13:
+      Name: cotton_candy_shop
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: map_character
+        Dependency_2: myhome
+        Dependency_3: character
+        Dependency_4: artifact
+        Dependency_5: item
+    Info_14:
+      Name: loading
+      Dependencies: {}
+    Info_15:
+      Name: skin_artifact
+      Dependencies: {}
+    Info_16:
+      Name: blanket_shop
+      Dependencies:
+        Dependency_0: cotton_candy_shop
+    Info_17:
+      Name: library
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: myhome
+        Dependency_2: item
+        Dependency_3: cotton_candy_shop
+    Info_18:
+      Name: artifact_panel
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: map_character
+        Dependency_2: receipt
+        Dependency_3: item
+        Dependency_4: cotton_candy_shop
+    Info_19:
+      Name: space_fishing
+      Dependencies:
+        Dependency_0: common_ui
+        Dependency_1: item
