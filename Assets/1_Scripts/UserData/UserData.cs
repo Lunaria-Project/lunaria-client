@@ -99,6 +99,10 @@ public partial class UserData : Singleton<UserData>
                 _userDataInfo.AddItem(id, data.Quantity);
             }
         }
+#if LUNARIA_CHEAT
+        // 치트로 아이템이 언락 슬롯보다 많아지면 최대 슬롯 수 안에서 언락 슬롯을 늘린다.
+        _userDataInfo.UnlockedInventorySlotCount = Mathf.Clamp(_userDataInfo.ItemList.Count, _userDataInfo.UnlockedInventorySlotCount, GameSetting.Instance.MaxInventorySlotCount);
+#endif
         InitUserHp();
 
         GameTimeManager.Instance.OnIntervalChanged -= OnIntervalChanged;
