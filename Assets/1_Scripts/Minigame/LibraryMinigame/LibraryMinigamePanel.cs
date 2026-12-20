@@ -134,7 +134,7 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
 
     private void InitTimer()
     {
-        var configuredSeconds = GameData.Instance.GetMinigameInfoData(MinigameType.Library)?.MinigameSeconds ?? 0;
+        var configuredSeconds = GameData.Instance.TryGetMinigameInfoData(MinigameType.Library, out var infoData) ? infoData.MinigameSeconds : 0;
         _minigameTime = configuredSeconds > 0 ? configuredSeconds : DefaultMinigameSeconds;
         _remainingTime = _minigameTime;
 

@@ -70,8 +70,9 @@ public class MinigameReadyPopup : EmptyParamPopup
         if (!UserData.Instance.HasEnoughUserHp(infoData.RequiredHp)) return;
 
         var requiredArtifactType = infoData.EquippedArtifactType;
-        var artifactData = GameData.Instance.GetArtifactData(UserData.Instance.EquippedArtifactId);
-        if (artifactData?.ArtifactType != requiredArtifactType)
+        var hasRequiredArtifact = GameData.Instance.TryGetArtifactData(UserData.Instance.EquippedArtifactId, out var artifactData)
+                                  && artifactData.ArtifactType == requiredArtifactType;
+        if (!hasRequiredArtifact)
         {
             if (!UserData.Instance.TrySetEquippedArtifact(requiredArtifactType))
             {

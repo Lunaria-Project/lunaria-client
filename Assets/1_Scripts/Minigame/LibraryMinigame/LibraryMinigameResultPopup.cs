@@ -81,8 +81,7 @@ public class LibraryMinigameResultPopup : Popup<LibraryMinigameResultPopupParame
         {
             foreach (var (id, _) in _rewards)
             {
-                var itemData = GameData.Instance.GetItemData(id);
-                if (itemData == null) continue;
+                if (!GameData.Instance.TryGetItemData(id, out var itemData)) continue;
                 return itemData;
             }
             return null;
@@ -103,8 +102,10 @@ public class LibraryMinigameResultPopup : Popup<LibraryMinigameResultPopupParame
             UserData.Instance.RecordPlayerMinigameRewards(MinigameType.Library, _rewards);
         }
 
-        var infoData = GameData.Instance.GetMinigameInfoData(MinigameType.Library);
-        if (infoData != null) GameTimeManager.Instance.AddHours(infoData.DurationHours);
+        if (GameData.Instance.TryGetMinigameInfoData(MinigameType.Library, out var infoData))
+        {
+            GameTimeManager.Instance.AddHours(infoData.DurationHours);
+        }
     }
 
     public void OnRetryButtonClick()

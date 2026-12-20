@@ -13,6 +13,8 @@ namespace Generated
         public int Order { get; private set; }
         public int RequiredCoinQuantity { get; private set; }
 
+        public static readonly ArtifactCraftData Invalid = new(default, new List<int>(), new List<int>(), default, new List<int>(), default, default);
+
         public ArtifactCraftData(int id, List<int> materialIds, List<int> materialQuantities, RequirementType requirementType, List<int> requirementValues, int order, int requiredCoinQuantity)
         {
             Id = id;
@@ -31,6 +33,8 @@ namespace Generated
         public string Name { get; private set; }
         public string ResourceKey { get; private set; }
 
+        public static readonly CharacterInfoData Invalid = new(default, string.Empty, string.Empty);
+
         public CharacterInfoData(int id, string name, string resourceKey)
         {
             Id = id;
@@ -48,6 +52,8 @@ namespace Generated
         public List<int> IntValues { get; private set; }
         public List<string> StringValues { get; private set; }
         public Vector2 Position { get; private set; }
+
+        public static readonly CutsceneData Invalid = new(default, default, default, string.Empty, new List<int>(), new List<string>(), default);
 
         public CutsceneData(int cutsceneId, int order, CutsceneCommand cutsceneCommand, string cutsceneMessage, List<int> intValues, List<string> stringValues, Vector2 position)
         {
@@ -72,6 +78,8 @@ namespace Generated
         public List<int> RewardQuantities { get; private set; }
         public bool IsRepeatable { get; private set; }
 
+        public static readonly CutsceneInfoData Invalid = new(default, string.Empty, default, new List<int>(), default, new List<int>(), new List<int>(), default);
+
         public CutsceneInfoData(int cutsceneId, string cutsceneName, RequirementType triggerRequirementType, List<int> triggerRequirementValues, int priority, List<int> rewardIds, List<int> rewardQuantities, bool isRepeatable)
         {
             CutsceneId = cutsceneId;
@@ -93,6 +101,8 @@ namespace Generated
         public string SelectionTitle { get; private set; }
         public int SelectionCutsceneId { get; private set; }
 
+        public static readonly CutsceneSelectionData Invalid = new(default, default, new List<int>(), string.Empty, default);
+
         public CutsceneSelectionData(int selectionId, RequirementType showRequirement, List<int> showRequirementValues, string selectionTitle, int selectionCutsceneId)
         {
             SelectionId = selectionId;
@@ -111,6 +121,8 @@ namespace Generated
         public string DisplayName { get; private set; }
         public string ResourceKey { get; private set; }
 
+        public static readonly EnumData Invalid = new(string.Empty, string.Empty, string.Empty, string.Empty, string.Empty);
+
         public EnumData(string enumName, string order, string value, string displayName, string resourceKey)
         {
             EnumName = enumName;
@@ -127,6 +139,8 @@ namespace Generated
         public string Name { get; private set; }
         public string Value { get; private set; }
         public string Design { get; private set; }
+
+        public static readonly GameSettingData Invalid = new(string.Empty, string.Empty, string.Empty, string.Empty);
 
         public GameSettingData(string dataType, string name, string value, string design)
         {
@@ -145,6 +159,8 @@ namespace Generated
         public string ja { get; private set; }
         public bool UseInCode { get; private set; }
 
+        public static readonly LocalizationData Invalid = new(string.Empty, string.Empty, string.Empty, string.Empty, default);
+
         public LocalizationData(string key, string ko, string en, string ja, bool useInCode)
         {
             key = key;
@@ -160,6 +176,8 @@ namespace Generated
         public int Id { get; private set; }
         public ArtifactType ArtifactType { get; private set; }
         public string ResourceKey { get; private set; }
+
+        public static readonly ArtifactData Invalid = new(default, default, string.Empty);
 
         public ArtifactData(int id, ArtifactType artifactType, string resourceKey)
         {
@@ -178,6 +196,8 @@ namespace Generated
         public int MaxHp { get; private set; }
         public bool IsTemporary { get; private set; }
 
+        public static readonly FamiliarCallData Invalid = new(default, default, string.Empty, string.Empty, default, default);
+
         public FamiliarCallData(int id, int familiarId, string resourceKey, string name, int maxHp, bool isTemporary)
         {
             Id = id;
@@ -194,6 +214,8 @@ namespace Generated
         public int ItemId { get; private set; }
         public int Quantity { get; private set; }
 
+        public static readonly InitialItemData Invalid = new(default, default);
+
         public InitialItemData(int itemId, int quantity)
         {
             ItemId = itemId;
@@ -205,6 +227,8 @@ namespace Generated
     {
         public ItemType ItemType { get; private set; }
         public InventoryTabType InventoryTabType { get; private set; }
+
+        public static readonly InventoryTabData Invalid = new(default, default);
 
         public InventoryTabData(ItemType itemType, InventoryTabType inventoryTabType)
         {
@@ -223,6 +247,8 @@ namespace Generated
         public int Order { get; private set; }
         public int ItemValue { get; private set; }
         public int DailyUseMaxCount { get; private set; }
+
+        public static readonly ItemData Invalid = new(default, string.Empty, string.Empty, string.Empty, default, default, default, default);
 
         public ItemData(int id, string name, string description, string iconResourceKey, ItemType itemType, int order, int itemValue, int dailyUseMaxCount)
         {
@@ -245,6 +271,8 @@ namespace Generated
         public string ResourceKey { get; private set; }
         public LoadingType LoadingType { get; private set; }
 
+        public static readonly LoadingData Invalid = new(default, string.Empty, string.Empty, string.Empty, default);
+
         public LoadingData(int id, string description, string prefabResourceKey, string resourceKey, LoadingType loadingType)
         {
             Id = id;
@@ -262,6 +290,8 @@ namespace Generated
         public List<float> SpritePositionAndScale { get; private set; }
         public float ColliderRadius { get; private set; }
         public List<float> CompassUIPosition { get; private set; }
+
+        public static readonly MapNpcInfoData Invalid = new(default, default, new List<float>(), default, new List<float>());
 
         public MapNpcInfoData(int npcId, int characterId, List<float> spritePositionAndScale, float colliderRadius, List<float> compassUIPosition)
         {
@@ -285,6 +315,8 @@ namespace Generated
         public NpcMenuFunctionType FunctionType { get; private set; }
         public int FunctionValue { get; private set; }
 
+        public static readonly MapNpcMenuData Invalid = new(default, string.Empty, default, new List<int>(), default, default, default, default, default);
+
         public MapNpcMenuData(int npcId, string menuName, RequirementType showRequirement, List<int> showRequirementValues, int order, int priority, bool showMenuPopup, NpcMenuFunctionType functionType, int functionValue)
         {
             NpcId = npcId;
@@ -307,6 +339,8 @@ namespace Generated
         public MapType MapType { get; private set; }
         public List<float> Positions { get; private set; }
 
+        public static readonly MapNpcPositionData Invalid = new(default, default, new List<int>(), default, new List<float>());
+
         public MapNpcPositionData(int npcId, RequirementType showRequirement, List<int> showRequirementValues, MapType mapType, List<float> positions)
         {
             NpcId = npcId;
@@ -327,6 +361,8 @@ namespace Generated
         public int Priority { get; private set; }
         public NpcMenuFunctionType FunctionType { get; private set; }
         public int FunctionValue { get; private set; }
+
+        public static readonly MapStaticNpcMenuData Invalid = new(default, string.Empty, default, new List<int>(), default, default, default, default);
 
         public MapStaticNpcMenuData(int npcId, string menuName, RequirementType showRequirement, List<int> showRequirementValues, int order, int priority, NpcMenuFunctionType functionType, int functionValue)
         {
@@ -354,6 +390,8 @@ namespace Generated
         public List<int> FamiliarRewardQuantities { get; private set; }
         public int RequiredHp { get; private set; }
 
+        public static readonly MinigameInfoData Invalid = new(default, default, default, default, default, string.Empty, string.Empty, new List<int>(), new List<int>(), default);
+
         public MinigameInfoData(MinigameType minigameType, int durationHours, int familiarDurationHours, int minigameSeconds, ArtifactType equippedArtifactType, string title, string description, List<int> familiarRewardIds, List<int> familiarRewardQuantities, int requiredHp)
         {
             MinigameType = minigameType;
@@ -376,6 +414,8 @@ namespace Generated
         public List<int> RewardIds { get; private set; }
         public List<int> RewardQuantities { get; private set; }
 
+        public static readonly MinigameRewardData Invalid = new(default, default, new List<int>(), new List<int>());
+
         public MinigameRewardData(MinigameType minigameType, int scoreValue, List<int> rewardIds, List<int> rewardQuantities)
         {
             MinigameType = minigameType;
@@ -388,6 +428,8 @@ namespace Generated
     public partial class RequirementInfoData
     {
         public RequirementType RequirementType { get; private set; }
+
+        public static readonly RequirementInfoData Invalid = new(default);
 
         public RequirementInfoData(RequirementType requirementType)
         {
@@ -403,6 +445,8 @@ namespace Generated
         public ShopType ShopType { get; private set; }
         public MinigameType MinigameType { get; private set; }
         public string IconResourceKey { get; private set; }
+
+        public static readonly ShopInfoData Invalid = new(default, default, default, default, default, string.Empty);
 
         public ShopInfoData(int shopId, int startTime, int endTime, ShopType shopType, MinigameType minigameType, string iconResourceKey)
         {
@@ -426,6 +470,8 @@ namespace Generated
         public List<int> SaleRequirementValues { get; private set; }
         public int PriceItemId { get; private set; }
         public int PriceQuantity { get; private set; }
+
+        public static readonly ShopProductData Invalid = new(default, default, default, default, default, default, new List<int>(), default, default);
 
         public ShopProductData(int shopId, int productId, int productItemId, int refreshAmount, int maxPurchasableQuantity, RequirementType saleRequirementType, List<int> saleRequirementValues, int priceItemId, int priceQuantity)
         {

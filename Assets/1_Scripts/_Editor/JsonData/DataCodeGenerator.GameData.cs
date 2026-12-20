@@ -103,6 +103,9 @@ public static partial class DataCodeGenerator
 
             sb.AppendLine();
 
+            sb.AppendIndentedLine($"public static readonly {className} Invalid = new({MakeInvalidConstructorArgs(sheet)});", 2);
+            sb.AppendLine();
+
             var paramList = MakeConstructorParams(sheet);
             sb.AppendIndentedLine($"public {className}({paramList})", 2);
             sb.AppendIndentedLine("{", 2);
@@ -149,7 +152,12 @@ public static partial class DataCodeGenerator
                 sb.AppendIndentedLine($"// {sheet.SheetName}Data - {className}, key: {KeyColumnName}", 1);
                 sb.AppendIndentedLine($"public IReadOnlyDictionary<{csType}, {className}> DT{className} => _dt{className};", 1);
                 sb.AppendIndentedLine($"public bool TryGet{className}({csType} key, out {className} result) => DT{className}.TryGetValue(key, out result);", 1);
-                sb.AppendIndentedLine($"public {className} Get{className}({csType} key) => DT{className}.TryGetValue(key, out var result) ? result : null;", 1);
+                sb.AppendIndentedLine($"public {className} Get{className}({csType} key)", 1);
+                sb.AppendIndentedLine("{", 1);
+                sb.AppendIndentedLine($"if (DT{className}.TryGetValue(key, out var result)) return result;", 2);
+                sb.AppendIndentedLine($"LogManager.LogErrorPack(\"[GameData] {className}: key를 찾을 수 없습니다.\", key);", 2);
+                sb.AppendIndentedLine($"return {className}.Invalid;", 2);
+                sb.AppendIndentedLine("}", 1);
                 sb.AppendIndentedLine($"public bool Contains{className}({csType} key) => DT{className}.ContainsKey(key);", 1);
                 sb.AppendIndentedLine($"private readonly Dictionary<{csType}, {className}> _dt{className} = new();", 1);
             }
@@ -289,6 +297,30 @@ public static partial class DataCodeGenerator
         }
 
         return string.Join(", ", parts);
+    }
+
+    private static string MakeInvalidConstructorArgs(SheetInfo sheet)
+    {
+        var args = new List<string>();
+        for (var i = 0; i < sheet.ColumnNames.Length; i++)
+        {
+            if (!TryGetCsType(sheet.ColumnTypes[i], out var csType, out var columnType)) continue;
+
+            if (columnType is ColumnType.ListInt or ColumnType.ListString or ColumnType.ListFloat)
+            {
+                args.Add($"new {csType}()");
+            }
+            else if (csType == TypeMap[_stringType])
+            {
+                args.Add("string.Empty");
+            }
+            else
+            {
+                args.Add("default");
+            }
+        }
+
+        return string.Join(", ", args);
     }
 
     private static bool CanGenerateCode(string sheetName)
