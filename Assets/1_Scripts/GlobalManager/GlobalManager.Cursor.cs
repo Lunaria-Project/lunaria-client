@@ -81,6 +81,8 @@ public partial class GlobalManager
         _layoutSwitcher.SetLayout(data.Layout.ToString());
 
         _cursorEffect.SetActive(data.ShowEffect);
+        // cursor Image가 상위 오브젝트로 있기 때문에 scale 상쇄
+        _cursorEffect.transform.SetLocalScale(1 / data.Scale);
 
         UpdateCursor();
     }
