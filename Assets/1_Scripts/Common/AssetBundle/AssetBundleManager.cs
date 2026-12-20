@@ -9,6 +9,7 @@ public class AssetBundleManager : Singleton<AssetBundleManager>
 {
     public const string AssetBundlePath = "Assets/11_AssetBundles";
     private const string AssetBundleFolderName = "11_AssetBundles";
+    private const string StreamingBundleFolderName = "AssetBundles";
     private const string IndexBundleName = "0_index";
     private const string IndexFileName = "asset_bundle_index.bytes";
     private const string EncryptionKey = "your-secret-key"; // TODO(지선) : 뭐로 할까?
@@ -55,6 +56,7 @@ public class AssetBundleManager : Singleton<AssetBundleManager>
     {
         asset = null;
         if (string.IsNullOrEmpty(assetName)) return false;
+        if (_index == null) return false;
         if (!_index.TryGetEntry(assetName, out var entry)) return false;
 
 #if UNITY_EDITOR
@@ -65,6 +67,15 @@ public class AssetBundleManager : Singleton<AssetBundleManager>
         if (bundle == null) return false;
 
         asset = bundle.LoadAsset<T>(entry.AssetPathInUnity);
+        if (asset == null)
+        {
+            var go = bundle.LoadAsset<GameObject>(entry.AssetPathInUnity);
+            if (go != null)
+            {
+                asset = go.GetComponent<T>();
+            }
+        }
+
         if (asset == null)
         {
             Debug.LogError($"Failed to load asset from bundle. Bundle: {entry.AssetBundleName}, Path: {entry.AssetPathInUnity}");
@@ -95,7 +106,7 @@ public class AssetBundleManager : Singleton<AssetBundleManager>
             return cached;
         }
 
-        var bundlePath = Path.Combine(Application.streamingAssetsPath, AssetBundleFolderName, assetBundleName);
+        var bundlePath = Path.Combine(Application.streamingAssetsPath, StreamingBundleFolderName, assetBundleName);
         var bundle = AssetBundle.LoadFromFile(bundlePath);
         if (bundle == null)
         {
@@ -161,7 +172,7 @@ public class AssetBundleManager : Singleton<AssetBundleManager>
         var indexFileBundlePath = Path.Combine(folderPath, IndexBundleName);
         return Path.Combine(indexFileBundlePath, IndexFileName);
 #else
-        return Path.Combine(Application.streamingAssetsPath, AssetBundleFolderName, IndexBundleName, IndexFileName);
+        return Path.Combine(Application.streamingAssetsPath, StreamingBundleFolderName, IndexBundleName, IndexFileName);
 #endif
     }
 }
