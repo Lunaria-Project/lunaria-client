@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Generated;
 using Lunaria;
 using UnityEngine;
@@ -26,17 +27,15 @@ public class PowderPortalMinigameResultPopup : Popup<PowderPortalMinigameResultP
 
     private Action _retryAction;
     private Action _hideAction;
-    private (int Id, long Quantity) _reward;
+    private readonly List<(int Id, long Quantity)> _rewards = new();
 
     protected override void OnShow(PowderPortalMinigameResultPopupParameter parameter)
     {
-        _reward = default;
         _retryAction = parameter.RetryAction;
         _hideAction = parameter.HideAction;
         _scoreText.SetText(parameter.Score.ToString());
 
-        var minigameRewardData = GetMinigameRewardData();
-        var hasReward = parameter.Score > 0;
+        var hasReward = GameData.Instance.TryGetMinigameRewards(MinigameType.PowderPortal, parameter.Score, _rewards);
         _layoutSwitcher.SetLayout(hasReward ? NormalLayoutKey : NoRewardLayoutKey);
 
         _titleText.SetText(hasReward ? LocalizationKey.MinigameResultPopup_Title.Text() : LocalizationKey.MinigameResultPopup_NoRewardTitle.Text());
@@ -45,30 +44,16 @@ public class PowderPortalMinigameResultPopup : Popup<PowderPortalMinigameResultP
 
         if (!hasReward) return;
 
-        _reward = (minigameRewardData.RewardIds.GetAt(0), minigameRewardData.RewardQuantities.GetAt(0));
-        var itemData = GameData.Instance.GetItemData(_reward.Id);
+        var reward = _rewards.GetAt(0);
+        var itemData = GameData.Instance.GetItemData(reward.Id);
         _rewardImage.SetSprite(ResourceManager.Instance.LoadSprite(itemData.IconResourceKey));
-        _rewardQuantityText.SetText(LocalizationKey.ItemCount1.Format(_reward.Quantity));
-        return;
-
-        MinigameRewardData GetMinigameRewardData()
-        {
-            foreach (var data in GameData.Instance.DTMinigameRewardData)
-            {
-                if (data.MinigameType != MinigameType.PowderPortal) continue;
-                return data;
-            }
-            return null;
-        }
+        _rewardQuantityText.SetText(LocalizationKey.ItemCount1.Format(reward.Quantity));
     }
 
     protected override void OnHide()
     {
-        if (_reward.Quantity > 0)
-        {
-            UserData.Instance.AddReward(_reward.Id, _reward.Quantity);
-            UserData.Instance.RecordPlayerMinigameReward(MinigameType.PowderPortal, _reward.Id, _reward.Quantity);
-        }
+        UserData.Instance.AddRewards(_rewards);
+        UserData.Instance.RecordPlayerMinigameRewards(MinigameType.PowderPortal, _rewards);
 
         var infoData = GameData.Instance.GetMinigameInfoData(MinigameType.PowderPortal);
         GameTimeManager.Instance.AddHours(infoData.DurationHours);

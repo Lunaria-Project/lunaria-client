@@ -33,21 +33,7 @@ public class SlimeMinigameResultPopup : Popup<SlimeMinigameResultPopupParameter>
         _retryAction = parameter.RetryAction;
         _hideAction = parameter.HideAction;
 
-        var rewardScore = 0;
-        foreach (var data in GameData.Instance.DTMinigameRewardData)
-        {
-            if (data.MinigameType != MinigameType.Slime) continue;
-            if (parameter.Score < data.ScoreValue || data.ScoreValue < rewardScore) continue;
-            rewardScore = data.ScoreValue;
-            _rewards.Clear();
-            var rewardCount = Mathf.Min(data.RewardIds.Count, data.RewardQuantities.Count);
-            for (var i = 0; i < rewardCount; i++)
-            {
-                _rewards.Add((data.RewardIds[i], data.RewardQuantities[i]));
-            }
-        }
-
-        var hasReward = rewardScore != 0;
+        var hasReward = GameData.Instance.TryGetMinigameRewards(MinigameType.Slime, parameter.Score, _rewards);
         _layoutSwitcher.SetLayout(hasReward ? NormalLayoutKey : NoRewardLayoutKey);
 
         _titleText.SetText(hasReward ? LocalizationKey.SlimeMinigameResultPopup_Title.Text() : LocalizationKey.SlimeMinigameResultPopup_NoRewardTitle.Text());

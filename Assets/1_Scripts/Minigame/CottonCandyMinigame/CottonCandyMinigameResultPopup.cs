@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Generated;
 using Lunaria;
 using UnityEngine;
@@ -25,16 +26,14 @@ public class CottonCandyMinigameResultPopup : Popup<CottonCandyMinigameResultPop
 
     private Action _retryAction;
     private Action _hideAction;
-    private (int Id, long Quantity) _reward;
+    private readonly List<(int Id, long Quantity)> _rewards = new();
 
     protected override void OnShow(CottonCandyMinigameResultPopupParameter parameter)
     {
-        _reward = default;
         _retryAction = parameter.RetryAction;
         _hideAction = parameter.HideAction;
 
-        var minigameRewardData = GetMinigameRewardData();
-        var hasReward = parameter.Score > 0;
+        var hasReward = GameData.Instance.TryGetMinigameRewards(MinigameType.CottonCandy, parameter.Score, _rewards);
         _layoutSwitcher.SetLayout(hasReward ? NormalLayoutKey : NoRewardLayoutKey);
 
         _titleText.SetText(hasReward ? LocalizationKey.MinigameResultPopup_Title.Text() : LocalizationKey.MinigameResultPopup_NoRewardTitle.Text());
@@ -43,30 +42,16 @@ public class CottonCandyMinigameResultPopup : Popup<CottonCandyMinigameResultPop
 
         if (!hasReward) return;
 
-        _reward = (minigameRewardData.RewardIds.GetAt(0), minigameRewardData.RewardQuantities.GetAt(0) * parameter.Score);
-        var itemData = GameData.Instance.GetItemData(_reward.Id);
+        var reward = _rewards.GetAt(0);
+        var itemData = GameData.Instance.GetItemData(reward.Id);
         _rewardImage.SetSprite(ResourceManager.Instance.LoadSprite(itemData.IconResourceKey));
-        _rewardQuantityText.SetText(LocalizationKey.ItemCount1.Format(_reward.Quantity));
-        return;
-
-        MinigameRewardData GetMinigameRewardData()
-        {
-            foreach (var data in GameData.Instance.DTMinigameRewardData)
-            {
-                if (data.MinigameType != MinigameType.CottonCandy) continue;
-                return data;
-            }
-            return null;
-        }
+        _rewardQuantityText.SetText(LocalizationKey.ItemCount1.Format(reward.Quantity));
     }
 
     protected override void OnHide()
     {
-        if (_reward.Quantity > 0)
-        {
-            UserData.Instance.AddReward(_reward.Id, _reward.Quantity);
-            UserData.Instance.RecordPlayerMinigameReward(MinigameType.CottonCandy, _reward.Id, _reward.Quantity);
-        }
+        UserData.Instance.AddRewards(_rewards);
+        UserData.Instance.RecordPlayerMinigameRewards(MinigameType.CottonCandy, _rewards);
 
         var infoData = GameData.Instance.GetMinigameInfoData(MinigameType.CottonCandy);
         GameTimeManager.Instance.AddHours(infoData.DurationHours);

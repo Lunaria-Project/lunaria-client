@@ -410,15 +410,17 @@ namespace Generated
     public partial class MinigameRewardData
     {
         public MinigameType MinigameType { get; private set; }
+        public bool IsScoreValueRewardMultiplier { get; private set; }
         public int ScoreValue { get; private set; }
         public List<int> RewardIds { get; private set; }
         public List<int> RewardQuantities { get; private set; }
 
-        public static readonly MinigameRewardData Invalid = new(default, default, new List<int>(), new List<int>());
+        public static readonly MinigameRewardData Invalid = new(default, default, default, new List<int>(), new List<int>());
 
-        public MinigameRewardData(MinigameType minigameType, int scoreValue, List<int> rewardIds, List<int> rewardQuantities)
+        public MinigameRewardData(MinigameType minigameType, bool isScoreValueRewardMultiplier, int scoreValue, List<int> rewardIds, List<int> rewardQuantities)
         {
             MinigameType = minigameType;
+            IsScoreValueRewardMultiplier = isScoreValueRewardMultiplier;
             ScoreValue = scoreValue;
             RewardIds = rewardIds;
             RewardQuantities = rewardQuantities;

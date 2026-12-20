@@ -197,7 +197,7 @@ public partial class GameData
         _dtMinigameRewardData.Clear();
         foreach (var row in rows)
         {
-            var newData = new MinigameRewardData(((string)row[0]).ParseEnum<MinigameType>(), Convert.ToInt32(row[1]), (row[2] as string).ParseIntList(), (row[3] as string).ParseIntList());
+            var newData = new MinigameRewardData(((string)row[0]).ParseEnum<MinigameType>(), Convert.ToString(row[1]).ParseBool(), Convert.ToInt32(row[2]), (row[3] as string).ParseIntList(), (row[4] as string).ParseIntList());
             _dtMinigameRewardData.Add(newData);
         }
     }

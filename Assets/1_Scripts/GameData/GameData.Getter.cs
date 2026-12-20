@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Generated;
 using JetBrains.Annotations;
+using UnityEngine;
 
 public partial class GameData
 {
@@ -114,5 +115,28 @@ public partial class GameData
             result.Add(data);
         }
         return result;
+    }
+
+    public bool TryGetMinigameRewards(MinigameType minigameType, int score, List<(int Id, long Quantity)> result)
+    {
+        result.Clear();
+
+        MinigameRewardData rewardData = null;
+        foreach (var data in _dtMinigameRewardData)
+        {
+            if (data.MinigameType != minigameType) continue;
+            if (score < data.ScoreValue) continue;
+            if (rewardData != null && data.ScoreValue < rewardData.ScoreValue) continue;
+            rewardData = data;
+        }
+        if (rewardData == null) return false;
+
+        var multiplier = rewardData.IsScoreValueRewardMultiplier ? score / rewardData.ScoreValue : 1;
+        var rewardCount = Mathf.Min(rewardData.RewardIds.Count, rewardData.RewardQuantities.Count);
+        for (var i = 0; i < rewardCount; i++)
+        {
+            result.Add((rewardData.RewardIds.GetAt(i), (long)rewardData.RewardQuantities.GetAt(i) * multiplier));
+        }
+        return result.Count > 0;
     }
 }

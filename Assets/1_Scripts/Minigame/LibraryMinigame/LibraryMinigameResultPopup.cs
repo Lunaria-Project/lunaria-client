@@ -32,22 +32,8 @@ public class LibraryMinigameResultPopup : Popup<LibraryMinigameResultPopupParame
     {
         _retryAction = parameter.RetryAction;
         _hideAction = parameter.HideAction;
-        _rewards.Clear();
 
-        var hasReward = parameter.ParchmentCount > 0;
-        if (hasReward)
-        {
-            var minigameRewardData = GetMinigameRewardData();
-            if (minigameRewardData == null)
-            {
-                hasReward = false;
-            }
-            else
-            {
-                var quantityPerShelf = minigameRewardData.RewardQuantities.GetAt(0);
-                _rewards.Add((minigameRewardData.RewardIds.GetAt(0), quantityPerShelf * parameter.ParchmentCount));
-            }
-        }
+        var hasReward = GameData.Instance.TryGetMinigameRewards(MinigameType.Library, parameter.ParchmentCount, _rewards);
 
         _layoutSwitcher.SetLayout(hasReward ? NormalLayoutKey : NoRewardLayoutKey);
         _titleText.SetText(hasReward ? LocalizationKey.LibraryMinigameResultPopup_Title : LocalizationKey.LibraryMinigameResultPopup_NoRewardTitle);
@@ -66,16 +52,6 @@ public class LibraryMinigameResultPopup : Popup<LibraryMinigameResultPopupParame
             _resultText.SetText(LocalizationKey.LibraryMinigameResultPopup_NoRewardDescription);
         }
         return;
-
-        MinigameRewardData GetMinigameRewardData()
-        {
-            foreach (var data in GameData.Instance.DTMinigameRewardData)
-            {
-                if (data.MinigameType != MinigameType.Library) continue;
-                return data;
-            }
-            return null;
-        }
 
         ItemData GetParchmentRewardData()
         {
