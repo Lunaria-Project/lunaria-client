@@ -96,6 +96,7 @@ public enum NpcMenuFunctionType
     PlayLibraryMinigame = 6,
     ShowArtifactPanel = 7,
     ShowSpaceFishingPanel = 8,
+    FinishDay = 9,
 }
 
 [SerializeEnum]

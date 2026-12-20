@@ -98,6 +98,14 @@ public class GameTimeManager : SingletonMonoBehaviour<GameTimeManager>
         OnEndDay?.Invoke();
     }
 
+    public void FinishDay()
+    {
+        if (!_isInitialized) return;
+
+        Clear();
+        OnEndDay?.Invoke();
+    }
+
     public void Pause(Object locker)
     {
         if (!_isInitialized) return;

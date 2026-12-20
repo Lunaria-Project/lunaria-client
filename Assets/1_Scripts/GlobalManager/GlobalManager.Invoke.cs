@@ -41,6 +41,18 @@ public partial class GlobalManager
                 PanelManager.Instance.ShowPanel(PanelManager.Type.SpaceFishing);
                 break;
             }
+            case NpcMenuFunctionType.FinishDay:
+            {
+                var parameter = new SystemTwoButtonParameter
+                {
+                    Description = "하루를 종료?", // TODO: 로컬키로 교체
+                    ConfirmButtonText = LocalizationKey.ConfirmButton,
+                    CancelButtonText = LocalizationKey.CancelButton,
+                    OnConfirm = GameTimeManager.Instance.FinishDay,
+                };
+                PopupManager.Instance.ShowPopup(PopupManager.Type.SystemButton, parameter);
+                break;
+            }
             default:
             {
                 LogManager.LogErrorPack("Undefined NPC menu function type", functionType);

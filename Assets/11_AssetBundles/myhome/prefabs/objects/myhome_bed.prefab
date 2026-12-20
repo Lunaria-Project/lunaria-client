@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2941250519500125159}
-  - component: {fileID: 8485291657600706065}
+  - component: {fileID: 6390020051399458169}
   m_Layer: 0
   m_Name: myhome_bed
   m_TagString: Untagged
@@ -34,7 +34,7 @@ Transform:
   - {fileID: 5211153401745792590}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8485291657600706065
+--- !u!114 &6390020051399458169
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -43,10 +43,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 451596204777499659}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c4d07d1df23a445ba7c0f326ba28155, type: 3}
+  m_Script: {fileID: 11500000, guid: be069cfff05074179825db5ede93354f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MapObject
+  m_EditorClassIdentifier: Assembly-CSharp::StaticNpcObject
   _transform: {fileID: 2941250519500125159}
+  _behindTrigger: {fileID: 0}
+  _spriteRenderers: []
+  _mouseButtonTrigger: {fileID: 606788658419409314}
+  _collider2D: {fileID: 3911276638956668259}
+  _npcId: 1000132
 --- !u!1 &6484954619187057774
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,6 +153,7 @@ GameObject:
   - component: {fileID: 5211153401745792590}
   - component: {fileID: 3911276638956668259}
   - component: {fileID: 1680064186987069267}
+  - component: {fileID: 606788658419409314}
   m_Layer: 0
   m_Name: collider_wall (6)
   m_TagString: Untagged
@@ -236,3 +242,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColliderVisualizer
   _gizmosColor: {r: 1, g: 0, b: 0, a: 0.65}
+--- !u!114 &606788658419409314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8480266871715380162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c2de93cb919e4dcf9beb78db14c520a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MouseButtonTrigger
