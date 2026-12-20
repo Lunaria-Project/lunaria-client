@@ -50,6 +50,7 @@ public class CottonCandyBlock : MonoBehaviour
     public bool IsComplete => _state == CottonCandyMakeState.Complete;
     public CottonCandyMakeState State => _state;
     public bool IsLastTier => _currentTier >= _tiers.Length - 1;
+    public bool CanSelectColorShape => _state == CottonCandyMakeState.SelectingColorShape || (_state == CottonCandyMakeState.Making && _currentStepTurns <= 0f);
 
     public void SetOnTierAdvancedAction(Action action)
     {
@@ -82,10 +83,19 @@ public class CottonCandyBlock : MonoBehaviour
 
     public void StartMaking(CottonCandyColor color, CottonCandyShape shape)
     {
-        if (_state != CottonCandyMakeState.SelectingColorShape) return;
+        if (!CanSelectColorShape) return;
+
+        var isReselecting = _state == CottonCandyMakeState.Making;
+
+        if (isReselecting)
+        {
+            _madeLayers.RemoveAt(_madeLayers.Count - 1);
+        }
         _madeLayers.Add((color, shape));
         _tiers.GetAt(_currentTier).SetSprite(ResourceManager.Instance.LoadCottonCandyMinigameSprite(_currentTier, color, shape));
         LogManager.LogColor("[CottonCandyMinigame] 선택 완료: " + color + " " + shape, Color.pink);
+
+        if (isReselecting) return;
         SetState(CottonCandyMakeState.Making);
     }
 

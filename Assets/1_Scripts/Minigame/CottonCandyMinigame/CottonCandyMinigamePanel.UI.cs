@@ -144,6 +144,8 @@ public partial class CottonCandyMinigamePanel
 
     private void OnColorButtonClick(CottonCandyMakeButton clicked)
     {
+        if (!_cottonCandyBlock.CanSelectColorShape) return;
+
         foreach (var button in _colorButtons)
         {
             button.SetSelected(button == clicked);
@@ -155,6 +157,8 @@ public partial class CottonCandyMinigamePanel
 
     private void OnShapeButtonClick(CottonCandyMakeButton clicked)
     {
+        if (!_cottonCandyBlock.CanSelectColorShape) return;
+
         foreach (var button in _shapeButtons)
         {
             button.SetSelected(button == clicked);
