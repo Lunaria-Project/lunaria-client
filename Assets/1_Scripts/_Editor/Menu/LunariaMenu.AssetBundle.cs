@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -18,6 +19,9 @@ public static partial class LunariaMenu
     [MenuItem("Lunaria/AssetBundles/Build AssetBundles")]
     private static void BuildAssetBundles()
     {
+        // 0. Warn if any bundle depends on another bundle (dependencies are loaded via manifest at runtime)
+        WarnAssetBundleDependencies();
+
         // 1. Build index first
         AssetBundleManager.BuildIndex();
 
@@ -55,6 +59,32 @@ public static partial class LunariaMenu
 
         var bytes = File.ReadAllBytes(path);
         LogManager.Log($"Index file size = {bytes.Length} bytes");
+    }
+
+    private static void WarnAssetBundleDependencies()
+    {
+        var warningLines = new List<string>();
+        var bundleNames = AssetDatabase.GetAllAssetBundleNames();
+        try
+        {
+            for (var i = 0; i < bundleNames.Length; i++)
+            {
+                var bundleName = bundleNames.GetAt(i);
+                EditorUtility.DisplayProgressBar("AssetBundle 의존성 검사", bundleName, (float)i / bundleNames.Length);
+                foreach (var dependency in AssetBundleDependencyUtil.Collect(bundleName))
+                {
+                    warningLines.Add($"{bundleName} → {dependency.DependencyBundleName} : {dependency.DependencyPath} (참조 {dependency.ReferencerPaths.Count}개)");
+                }
+            }
+        }
+        finally
+        {
+            EditorUtility.ClearProgressBar();
+        }
+
+        if (warningLines.Count == 0) return;
+
+        LogManager.LogWarning($"[AssetBundle] Build: 다른 번들을 참조하는 리소스 {warningLines.Count}건\n{string.Join("\n", warningLines)}");
     }
 
     private static void CopyJsonDataToStreamingAssets()
