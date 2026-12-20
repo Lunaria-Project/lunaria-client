@@ -60,7 +60,7 @@ public class GameTimeManager : SingletonMonoBehaviour<GameTimeManager>
         startGameTime.SetTime(GameSetting.Instance.StartGameTimeSeconds);
 
         _timeSpeedMultiplier = 1;
-#if UNITY_EDITOR
+#if LUNARIA_CHEAT
         var userData = ResourceManager.Instance.LoadScriptableObject<UserDataCheatAsset>("user_data_cheat_asset");
         _timeSpeedMultiplier *= userData.TimeSpeedMultiplier <= 0 ? 1 : userData.TimeSpeedMultiplier;
 #endif

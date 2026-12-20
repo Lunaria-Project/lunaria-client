@@ -19,7 +19,7 @@ public class TitleMainPanel : Panel<TitleMainPanel>
         _isStarting = false;
         _loadButton.SetActive(UserData.Instance.HasSaveData);
         _editorObject.SetActive(false);
-#if UNITY_EDITOR
+#if LUNARIA_CHEAT
         _editorObject.SetActive(true);
 #endif
     }
@@ -67,7 +67,7 @@ public class TitleMainPanel : Panel<TitleMainPanel>
 
     public void OnStartWithCheatButtonClick()
     {
-#if UNITY_EDITOR
+#if LUNARIA_CHEAT
         var userDataInfo = new UserDataInfo();
         var userData = ResourceManager.Instance.LoadScriptableObject<UserDataCheatAsset>("user_data_cheat_asset");
         foreach (var (id, quantity) in userData.UserInventory)
