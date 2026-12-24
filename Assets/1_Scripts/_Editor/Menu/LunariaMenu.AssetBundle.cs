@@ -34,7 +34,7 @@ public static partial class LunariaMenu
         // 3. Build asset bundles
         BuildPipeline.BuildAssetBundles(
             StreamingAssetBundlePath,
-            BuildAssetBundleOptions.None,
+            BuildAssetBundleOptions.ChunkBasedCompression,
             EditorUserBuildSettings.activeBuildTarget);
 
         // 4. Copy index file to StreamingAssets
