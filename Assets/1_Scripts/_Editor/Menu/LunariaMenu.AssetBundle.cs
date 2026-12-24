@@ -13,11 +13,9 @@ public static partial class LunariaMenu
     private static void BuildIndex()
     {
         AssetBundleManager.BuildIndex();
-        CopyIndexToStreamingAssets();
     }
 
-    [MenuItem("Lunaria/AssetBundles/Build AssetBundles")]
-    private static void BuildAssetBundles()
+    private static bool BuildAssetBundles(BuildTarget target)
     {
         // 0. Warn if any bundle depends on another bundle (dependencies are loaded via manifest at runtime)
         WarnAssetBundleDependencies();
@@ -32,10 +30,15 @@ public static partial class LunariaMenu
         }
 
         // 3. Build asset bundles
-        BuildPipeline.BuildAssetBundles(
+        var manifest = BuildPipeline.BuildAssetBundles(
             StreamingAssetBundlePath,
             BuildAssetBundleOptions.ChunkBasedCompression,
-            EditorUserBuildSettings.activeBuildTarget);
+            target);
+        if (manifest == null)
+        {
+            LogManager.LogError($"[AssetBundle] Build: 번들 빌드 실패 (target={target})");
+            return false;
+        }
 
         // 4. Copy index file to StreamingAssets
         CopyIndexToStreamingAssets();
@@ -45,6 +48,7 @@ public static partial class LunariaMenu
 
         AssetDatabase.Refresh();
         Debug.Log($"AssetBundles built to: {StreamingAssetBundlePath}");
+        return true;
     }
 
     [MenuItem("Lunaria/AssetBundles/Check AssetBundle Index File Size")]
