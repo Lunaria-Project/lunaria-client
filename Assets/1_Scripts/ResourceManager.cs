@@ -18,6 +18,11 @@ public class ResourceManager : Singleton<ResourceManager>
         return AssetBundleManager.Instance.TryLoadAsset<TData>(resourceKey, out var data) ? data : Resources.Load<TData>(resourceKey);
     }
 
+    public GameObject LoadTitlePrefab()
+    {
+        return AssetBundleManager.Instance.TryLoadAsset<GameObject>("title", out var prefab) ? prefab : null;
+    }
+
     public PopupBase LoadPopupPrefab(string resourceKey)
     {
         return LoadPrefab<PopupBase>(resourceKey);

@@ -35,7 +35,11 @@ public class SingletonMonoBehaviour<T> : MonoBehaviour where T : SingletonMonoBe
         if (!_instance)
         {
             _instance = (T)this;
-            DontDestroyOnLoad(gameObject);
+            // DontDestroyOnLoad는 최상위 오브젝트에만 적용된다. 자식이면 최상위 오브젝트를 따라 유지된다
+            if (transform.parent == null)
+            {
+                DontDestroyOnLoad(gameObject);
+            }
         }
         else if (_instance != this)
         {

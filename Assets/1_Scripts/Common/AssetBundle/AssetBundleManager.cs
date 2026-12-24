@@ -11,9 +11,11 @@ public class AssetBundleManager : Singleton<AssetBundleManager>
     private const string AssetBundleFolderName = "11_AssetBundles";
     private const string IndexBundleName = "0_index";
     private const string IndexFileName = "asset_bundle_index.bytes";
+    private const string ManifestAssetName = "AssetBundleManifest";
     private const string EncryptionKey = "your-secret-key"; // TODO(지선) : 뭐로 할까?
 
     private AssetBundleIndex _index;
+    private AssetBundleManifest _manifest;
     private readonly Dictionary<string, AssetBundle> _loadedBundleByName = new();
 
     protected override void OnInit()
@@ -43,6 +45,17 @@ public class AssetBundleManager : Singleton<AssetBundleManager>
         }
 
         _index.MakeEntryDictionary();
+
+#if !UNITY_EDITOR
+        var manifestBundle = LoadBundleFile(StreamingBundleFolderName);
+        if (manifestBundle == null) return;
+
+        _manifest = manifestBundle.LoadAsset<AssetBundleManifest>(ManifestAssetName);
+        if (_manifest == null)
+        {
+            LogManager.LogError("[AssetBundle] Manager: AssetBundleManifest 로드 실패");
+        }
+#endif
     }
 
     protected override void OnDestroy()
@@ -89,6 +102,19 @@ public class AssetBundleManager : Singleton<AssetBundleManager>
     }
 
     private AssetBundle LoadBundle(string assetBundleName)
+    {
+        if (_manifest != null)
+        {
+            foreach (var dependencyBundleName in _manifest.GetAllDependencies(assetBundleName))
+            {
+                LoadBundleFile(dependencyBundleName);
+            }
+        }
+
+        return LoadBundleFile(assetBundleName);
+    }
+
+    private AssetBundle LoadBundleFile(string assetBundleName)
     {
         if (_loadedBundleByName.TryGetValue(assetBundleName, out var cached))
         {
