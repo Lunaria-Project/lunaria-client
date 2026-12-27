@@ -30010,14 +30010,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &501500729899928838
-Transform:
+--- !u!224 &501500729899928838
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5419233692054164073}
-  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -30026,6 +30025,11 @@ Transform:
   - {fileID: 4989067094264471478}
   m_Father: {fileID: 797855042342199689}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5517970426518504180
 GameObject:
   m_ObjectHideFlags: 0
@@ -31037,7 +31041,7 @@ ParticleSystem:
       m_PostInfinity: 2
       m_RotationOrder: 4
   moveWithTransform: 1
-  moveWithCustomTransform: {fileID: 501500729899928838}
+  moveWithCustomTransform: {fileID: 0}
   scalingMode: 0
   randomSeed: 0
   InitialModule:
@@ -47331,11 +47335,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2331191353724481856, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.0010349044
+      value: 0.00089627627
       objectReference: {fileID: 0}
     - target: {fileID: 2331191353724481856, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.00078582764
+      value: -0.0009765625
       objectReference: {fileID: 0}
     - target: {fileID: 4378472135312837239, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_Pivot.x
