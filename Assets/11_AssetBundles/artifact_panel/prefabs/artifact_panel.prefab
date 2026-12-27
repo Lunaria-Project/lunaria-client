@@ -1364,7 +1364,7 @@ ParticleSystem:
       m_PostInfinity: 2
       m_RotationOrder: 4
   moveWithTransform: 1
-  moveWithCustomTransform: {fileID: 6874710283168329671}
+  moveWithCustomTransform: {fileID: 0}
   scalingMode: 0
   randomSeed: 0
   InitialModule:
@@ -2198,7 +2198,7 @@ ParticleSystem:
     rateOverDistance:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.03
+      scalar: 0.06
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -7271,14 +7271,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4246173088147325837
-Transform:
+--- !u!224 &4246173088147325837
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2614165152288076354}
-  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -7287,6 +7286,11 @@ Transform:
   - {fileID: 5343265541086568785}
   m_Father: {fileID: 1591570983501643828}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2646543834508208822
 GameObject:
   m_ObjectHideFlags: 0
@@ -17889,7 +17893,7 @@ ParticleSystem:
       m_PostInfinity: 2
       m_RotationOrder: 4
   moveWithTransform: 1
-  moveWithCustomTransform: {fileID: 4246173088147325837}
+  moveWithCustomTransform: {fileID: 0}
   scalingMode: 0
   randomSeed: 0
   InitialModule:
@@ -18723,7 +18727,7 @@ ParticleSystem:
     rateOverDistance:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.03
+      scalar: 0.06
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -29735,7 +29739,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 61}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 500, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4943192474734229973
@@ -31875,7 +31879,7 @@ ParticleSystem:
     rateOverDistance:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.03
+      scalar: 0.06
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -39737,14 +39741,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6874710283168329671
-Transform:
+--- !u!224 &6874710283168329671
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8524823129147531584}
-  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -39753,6 +39756,11 @@ Transform:
   - {fileID: 550671395282215059}
   m_Father: {fileID: 8229698682085356946}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8628604019429638093
 GameObject:
   m_ObjectHideFlags: 0
@@ -47335,11 +47343,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2331191353724481856, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.00089627627
+      value: 0.0008861125
       objectReference: {fileID: 0}
     - target: {fileID: 2331191353724481856, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.0009765625
+      value: -0.0009689331
       objectReference: {fileID: 0}
     - target: {fileID: 4378472135312837239, guid: bef76ba3f0175475c984bdd419fd8a01, type: 3}
       propertyPath: m_Pivot.x
