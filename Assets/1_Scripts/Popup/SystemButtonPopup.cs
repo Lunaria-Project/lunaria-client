@@ -26,6 +26,7 @@ public class SystemButtonPopup : Popup<SystemButtonPopupParameter>
 
     private Action _onConfirm;
     private Action _onCancel;
+    private bool _hasCancelButton;
 
     protected override void OnShow(SystemButtonPopupParameter parameter)
     {
@@ -37,11 +38,13 @@ public class SystemButtonPopup : Popup<SystemButtonPopupParameter>
         {
             case SystemOneButtonParameter:
             {
+                _hasCancelButton = false;
                 _cancelButton.SetActive(false);
                 break;
             }
             case SystemTwoButtonParameter twoButton:
             {
+                _hasCancelButton = true;
                 _cancelButton.SetActive(true);
                 _cancelButtonText.SetText(twoButton.CancelButtonText);
                 _onCancel = twoButton.OnCancel;
@@ -51,6 +54,21 @@ public class SystemButtonPopup : Popup<SystemButtonPopupParameter>
     }
 
     protected override void OnHide() { }
+
+    protected override bool OnHideByEscapeKey()
+    {
+        var onEscape = _hasCancelButton ? _onCancel : _onConfirm;
+        onEscape?.Invoke();
+        return true;
+    }
+
+    protected override void OnKeyInput()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            OnConfirmButtonClick();
+        }
+    }
 
     public void OnConfirmButtonClick()
     {
