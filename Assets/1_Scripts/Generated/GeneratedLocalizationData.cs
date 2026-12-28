@@ -76,4 +76,9 @@ public static class LocalizationKey
     public static readonly LocalKey LibraryMinigameResultPopup_Description = new("LibraryMinigameResultPopup.Description");
     public static readonly LocalKey LibraryMinigameResultPopup_NoRewardDescription = new("LibraryMinigameResultPopup.NoRewardDescription");
     public static readonly LocalKey LibraryMinigameResultPopup_Score = new("LibraryMinigameResultPopup.Score");
+    public static readonly LocalKey ToastMessage_NeedStick = new("ToastMessage.NeedStick");
+    public static readonly LocalKey ToastMessage_NeedPowder = new("ToastMessage.NeedPowder");
+    public static readonly LocalKey ToastMessage_NeedBubbleGun = new("ToastMessage.NeedBubbleGun");
+    public static readonly LocalKey ToastMessage_NeedGrinder = new("ToastMessage.NeedGrinder");
+    public static readonly LocalKey ToastMessage_NeedPendant = new("ToastMessage.NeedPendant");
 }

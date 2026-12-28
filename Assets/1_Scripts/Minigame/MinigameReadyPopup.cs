@@ -79,7 +79,16 @@ public class MinigameReadyPopup : EmptyParamPopup
                 var cutsceneId = GetArtifactCutsceneId();
                 if (cutsceneId == 0)
                 {
-                    GlobalManager.Instance.ShowToastMessage("필요한 아티팩트를 보유하고 있지 않습니다.");
+                    var toastMessage = requiredArtifactType switch
+                    {
+                        ArtifactType.Stick     => LocalizationKey.ToastMessage_NeedStick.Text(),
+                        ArtifactType.Powder    => LocalizationKey.ToastMessage_NeedPowder.Text(),
+                        ArtifactType.Bubblegun => LocalizationKey.ToastMessage_NeedBubbleGun.Text(),
+                        ArtifactType.Grinder   => LocalizationKey.ToastMessage_NeedGrinder.Text(),
+                        ArtifactType.Pendant   => LocalizationKey.ToastMessage_NeedPendant.Text(),
+                        _                      => string.Empty,
+                    };
+                    GlobalManager.Instance.ShowToastMessage(toastMessage);
                     return;
                 }
                 OnHideButtonClick();
