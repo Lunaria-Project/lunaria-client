@@ -9,6 +9,7 @@ public partial class PopupManager : SingletonMonoBehaviour<PopupManager>
     [SerializeField] private Image _backgroundImage;
 
     private List<PopupBase> PopupList { get; set; } = new();
+    private int _lastShownFrame;
 
     public bool IsShownAnyPopup => PopupList.Count > 0;
 
@@ -18,20 +19,26 @@ public partial class PopupManager : SingletonMonoBehaviour<PopupManager>
         UpdateBackground();
     }
 
-    protected override void Update()
+    // 팝업을 닫은 키가 같은 프레임에 다른 Update에서 또 처리되는 것을 방지
+    protected void LateUpdate()
     {
         if (PopupList.Count <= 0) return;
+        if (Time.frameCount == _lastShownFrame) return;
         if (InputManager.Instance.IsBlocked) return;
+
+        var currentPopup = PopupList.GetLast();
+        if (currentPopup == null) return;
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            var currentPopup = PopupList.GetLast();
-            if (currentPopup == null) return;
             if (!currentPopup.HideWithEscapeKey()) return;
             if (!currentPopup.OnHideByEscapeKeyInternal()) return;
 
             currentPopup.OnHideButtonClick();
+            return;
         }
+
+        currentPopup.OnKeyInputInternal();
     }
 
     public PopupBase ShowPopup(Type popupType, IPopupParameter parameter)
@@ -39,6 +46,7 @@ public partial class PopupManager : SingletonMonoBehaviour<PopupManager>
         var popup = CreatePopupInstance(popupType);
         if (popup == null) return null;
 
+        _lastShownFrame = Time.frameCount;
         PushPopup(popup);
         popup.ShowInternal(popupType, parameter);
         UpdateBackground();

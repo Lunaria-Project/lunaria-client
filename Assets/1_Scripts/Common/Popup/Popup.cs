@@ -54,6 +54,8 @@ public abstract class PopupBase : MonoBehaviour
         return true;
     }
 
+    protected virtual void OnKeyInput() { }
+
     protected abstract void OnShowInternal(object parameterObject);
 
     protected abstract void OnHideInternal();
@@ -61,6 +63,11 @@ public abstract class PopupBase : MonoBehaviour
     internal bool OnHideByEscapeKeyInternal()
     {
         return OnHideByEscapeKey();
+    }
+
+    internal void OnKeyInputInternal()
+    {
+        OnKeyInput();
     }
 
     internal void ShowInternal(PopupManager.Type type, object parameterObject)
