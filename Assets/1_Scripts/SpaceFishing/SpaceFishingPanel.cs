@@ -19,14 +19,18 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     [SerializeField] private GameObject _moreRewardButton;
     [SerializeField] private Text _moreRewardCount;
 
+    [Header("Player")]
+    [SerializeField] private SpaceFishingPlayer _player;
+
     [Header("Cast")]
     [SerializeField] private SimpleGauge _castGauge;
     [SerializeField] private float _castGaugeSpeed = 1f;
+    [SerializeField] private float _castMinDistance = 150f;
+    [SerializeField] private float _castMaxDistance = 600f;
+    [SerializeField] private PolygonCollider2D _castArea;
 
     [Header("Fishing Float")]
     [SerializeField] private RectTransform _fishingFloatRectTransform;
-    [SerializeField] private RectTransform _fishingFloatMinPoint;
-    [SerializeField] private RectTransform _fishingFloatMaxPoint;
     [SerializeField] private float _throwDuration = 0.6f;
     [SerializeField] private float _throwJumpPower = 150f;
     [SerializeField] private float _waveHeight = 6f;
@@ -64,14 +68,21 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
 
     protected void Update()
     {
-        UpdateFishingLine();
-
-        if (PopupManager.Instance.IsShownAnyPopup) return;
-        if (InputManager.Instance.IsBlocked) return;
+        if (PopupManager.Instance.IsShownAnyPopup || InputManager.Instance.IsBlocked)
+        {
+            _player.StopMove();
+            return;
+        }
 
         _stateElapsedTime += Time.deltaTime;
         UpdateState();
         UpdateInput();
+    }
+
+    protected void LateUpdate()
+    {
+        // TODO(지선): 낚싯대 끝(_rodTipPoint)을 스파인 본을 따라가도록 변경 (BoneFollowerGraphic)
+        UpdateFishingLine();
     }
 
     private void UpdateFishingLine()
@@ -92,6 +103,11 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     {
         switch (_state)
         {
+            case State.Idle:
+            {
+                _player.UpdateMove(Time.deltaTime);
+                break;
+            }
             case State.Casting:
             {
                 _castRatio = Mathf.PingPong(_stateElapsedTime * _castGaugeSpeed, MaxRatio);
@@ -190,10 +206,19 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
 
     protected override void OnShow(params object[] args)
     {
+        var artifactData = GameData.Instance.GetArtifactData(UserData.Instance.EquippedArtifactId);
+        if (artifactData.ArtifactType is not ArtifactType.Stick)
+        {
+            LogManager.LogErrorPack($"[SpaceFishing] Panel: {ArtifactType.Stick.GetDisplayName()}이(가) 장착되지 않았습니다.", artifactData.ArtifactType);
+            HidePanel();
+            return;
+        }
+
         GlobalManager.Instance.IsMinigamePlaying = true;
         _infoObject.SetActive(true);
         _moreRewardButton.SetActive(false);
         ChangeState(State.Idle);
+        _player.RefreshSkin();
     }
 
     protected override void OnHide()
@@ -206,6 +231,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     {
         _state = state;
         _stateElapsedTime = 0f;
+        _player.StopMove();
 
         _castGauge.gameObject.SetActive(_state is State.Casting);
         _timingGauge.gameObject.SetActive(_state is State.Timing);
@@ -231,11 +257,24 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             case State.Throwing:
             {
                 LogManager.Log($"[SpaceFishing] Panel: 찌 던지기 ratio={_castRatio:0.##}");
-                var targetPosition = Vector2.Lerp(_fishingFloatMinPoint.anchoredPosition, _fishingFloatMaxPoint.anchoredPosition, _castRatio);
                 DOTween.Kill(_fishingFloatRectTransform);
+                _fishingFloatRectTransform.position = _player.transform.position;
+                var castDistance = Mathf.Lerp(_castMinDistance, _castMaxDistance, _castRatio);
+                var targetPosition = _fishingFloatRectTransform.anchoredPosition + _player.LookDirection * castDistance;
                 _fishingFloatRectTransform.position = _rodTipPoint.position;
                 _fishingFloatRectTransform.DOJumpAnchorPos(targetPosition, _throwJumpPower, ThrowJumpCount, _throwDuration)
-                    .OnComplete(() => ChangeState(State.Waiting));
+                    .OnComplete(() =>
+                    {
+                        if (_castArea.OverlapPoint(_fishingFloatRectTransform.position))
+                        {
+                            ChangeState(State.Waiting);
+                        }
+                        else
+                        {
+                            LogManager.Log("[SpaceFishing] Panel: 찌 던지기 실패 (낚시 영역 밖)");
+                            ChangeState(State.Idle);
+                        }
+                    });
                 break;
             }
             case State.Waiting:
