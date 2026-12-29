@@ -81,8 +81,9 @@ public partial class PopupManager : SingletonMonoBehaviour<PopupManager>
             return;
         }
 
-        HidePopupInternal(PopupList.GetLast());
-        PopupList.RemoveLast();
+        // 닫힘 콜백에서 새 팝업을 열 수 있으므로 목록에서 먼저 뺀다
+        var lastPopup = PopupList.RemoveLast();
+        HidePopupInternal(lastPopup);
         UpdateBackground();
         await UniTask.NextFrame();
     }
@@ -106,13 +107,15 @@ public partial class PopupManager : SingletonMonoBehaviour<PopupManager>
 
     private async UniTask HideAllPopupsInternal()
     {
-        for (var index = PopupList.Count - 1; index >= 0; index--)
+        // 닫힘 콜백에서 새 팝업을 열 수 있으므로 목록을 먼저 비운다
+        var popups = PopupList;
+        PopupList = new List<PopupBase>();
+
+        for (var index = popups.Count - 1; index >= 0; index--)
         {
-            var popup = PopupList[index];
-            HidePopupInternal(popup);
+            HidePopupInternal(popups.GetAt(index));
         }
 
-        PopupList.Clear();
         UpdateBackground();
         await UniTask.NextFrame();
     }
