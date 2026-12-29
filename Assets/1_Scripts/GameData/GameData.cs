@@ -11,14 +11,15 @@ public partial class GameData : Singleton<GameData>
     
     public void LoadGameData()
     {
-        var sheets = JsonDataLoader.LoadAllSheets();
+        var jsonTexts = JsonDataLoader.LoadJsonTexts();
+        var sheets = JsonDataLoader.LoadAllSheets(jsonTexts);
         if (sheets.IsNullOrEmpty())
         {
             LogManager.LogWarning("[GameDataRuntimeLoader] No sheets found.");
             return;
         }
 
-        LoadLocalString();
+        LoadLocalString(jsonTexts);
         
         const string EnumDataFileName = "Enum";
         const string GameSettingDataFileName = "GameSetting";

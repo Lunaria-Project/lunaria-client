@@ -1,8 +1,6 @@
 using System.Collections.Generic;
-using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using UnityEngine;
 
 public partial class GameData
 {
@@ -20,29 +18,24 @@ public partial class GameData
 
     private Dictionary<string, LocalString> _localStringDictionaryCache = new();
 
-    private void LoadLocalString()
+    private void LoadLocalString(Dictionary<string, string> jsonTexts)
     {
-#if UNITY_EDITOR
-        var localDataPath = Path.Combine(JsonDataRepositorySetting.GetRepoPath(), "data/LocalData/LocalData.json");
-        var localizationPath = Path.Combine(JsonDataRepositorySetting.GetRepoPath(), "data/GameData/Localization.json");
-#else
-        var localDataPath = Path.Combine(Application.streamingAssetsPath, "data/LocalData/LocalData.json");
-        var localizationPath = Path.Combine(Application.streamingAssetsPath, "data/GameData/Localization.json");
-#endif
+        const string LocalDataPath = "LocalData/LocalData.json";
+        const string LocalizationPath = "GameData/Localization.json";
+
         _localStringDictionaryCache.Clear();
-        MergeLocalDataDictionary(localDataPath);
-        MergeLocalizationRows(localizationPath);
+        MergeLocalDataDictionary(jsonTexts, LocalDataPath);
+        MergeLocalizationRows(jsonTexts, LocalizationPath);
     }
 
-    private void MergeLocalDataDictionary(string jsonFilePath)
+    private void MergeLocalDataDictionary(Dictionary<string, string> jsonTexts, string path)
     {
-        if (string.IsNullOrEmpty(jsonFilePath) || !File.Exists(jsonFilePath))
+        if (!jsonTexts.TryGetValue(path, out var jsonText))
         {
-            LogManager.LogError($"JSON repo not found: {jsonFilePath}");
+            LogManager.LogError($"[GameData] LoadLocalString: JSON not found (path={path})");
             return;
         }
 
-        var jsonText = File.ReadAllText(jsonFilePath);
         var dictionary = JsonConvert.DeserializeObject<Dictionary<string, LocalString>>(jsonText);
         if (dictionary == null) return;
         foreach (var pair in dictionary)
@@ -51,15 +44,14 @@ public partial class GameData
         }
     }
 
-    private void MergeLocalizationRows(string jsonFilePath)
+    private void MergeLocalizationRows(Dictionary<string, string> jsonTexts, string path)
     {
-        if (string.IsNullOrEmpty(jsonFilePath) || !File.Exists(jsonFilePath))
+        if (!jsonTexts.TryGetValue(path, out var jsonText))
         {
-            LogManager.LogError($"JSON repo not found: {jsonFilePath}");
+            LogManager.LogError($"[GameData] LoadLocalString: JSON not found (path={path})");
             return;
         }
 
-        var jsonText = File.ReadAllText(jsonFilePath);
         var root = JObject.Parse(jsonText);
         var rows = (JArray)root["rows"];
         if (rows == null) return;

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json.Linq;
-using UnityEngine;
 
 public class SheetInfo
 {
@@ -14,24 +13,55 @@ public class SheetInfo
 
 public static class JsonDataLoader
 {
-    public static List<SheetInfo> LoadAllSheets()
-    {
-        var list = new List<SheetInfo>();
+    private const char PathSeparator = '/';
 
+    /// <summary>
+    /// data 폴더 기준 상대 경로(예: "GameData/Localization.json")를 키로 하는 JSON 텍스트를 불러온다.
+    /// </summary>
+    public static Dictionary<string, string> LoadJsonTexts()
+    {
 #if UNITY_EDITOR
+        const string EditorOnlyFolderPrefix = "_meta/";
+
+        var jsonTexts = new Dictionary<string, string>();
         var repoPath = Path.Combine(JsonDataRepositorySetting.GetRepoPath(), "data");
-#else
-        var repoPath = Path.Combine(Application.streamingAssetsPath, "data");
-#endif
-        if (string.IsNullOrEmpty(repoPath) || !Directory.Exists(repoPath))
+        if (!Directory.Exists(repoPath))
         {
-            LogManager.LogError($"JSON repo not found: {repoPath}");
-            return list;
+            LogManager.LogError($"[JsonDataLoader] LoadJsonTexts: JSON repo not found (path={repoPath})");
+            return jsonTexts;
         }
 
         foreach (var file in Directory.GetFiles(repoPath, "*.json", SearchOption.AllDirectories))
         {
-            var text = File.ReadAllText(file);
+            var relPath = Path.GetRelativePath(repoPath, file).Replace(Path.DirectorySeparatorChar, PathSeparator);
+            if (relPath.StartsWith(EditorOnlyFolderPrefix)) continue;
+            jsonTexts[relPath] = File.ReadAllText(file);
+        }
+
+        return jsonTexts;
+#else
+        var archivePath = GameDataArchive.FilePath;
+        if (!File.Exists(archivePath))
+        {
+            LogManager.LogError($"[JsonDataLoader] LoadJsonTexts: Archive not found (path={archivePath})");
+            return new Dictionary<string, string>();
+        }
+
+        return GameDataArchive.Read(archivePath);
+#endif
+    }
+
+    public static List<SheetInfo> LoadAllSheets()
+    {
+        return LoadAllSheets(LoadJsonTexts());
+    }
+
+    public static List<SheetInfo> LoadAllSheets(Dictionary<string, string> jsonTexts)
+    {
+        var list = new List<SheetInfo>();
+
+        foreach (var (relPath, text) in jsonTexts)
+        {
             var root = JObject.Parse(text);
 
             var typesObj = (JObject)root["types"];
@@ -54,10 +84,9 @@ public static class JsonDataLoader
                 rows.Add(arr);
             }
 
-            var relPath = Path.GetRelativePath(repoPath, file);
-            var firstSep = relPath.IndexOf(Path.DirectorySeparatorChar);
+            var firstSep = relPath.IndexOf(PathSeparator);
             var parentName = relPath.Substring(0, firstSep);
-            var sheetName = Path.GetFileNameWithoutExtension(file);
+            var sheetName = Path.GetFileNameWithoutExtension(relPath);
             list.Add(new SheetInfo
             {
                 FileName = parentName,

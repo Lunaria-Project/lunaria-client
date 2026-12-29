@@ -43,8 +43,8 @@ public static partial class LunariaMenu
         // 4. Copy index file to StreamingAssets
         CopyIndexToStreamingAssets();
 
-        // 5. Copy JSON data to StreamingAssets
-        CopyJsonDataToStreamingAssets();
+        // 5. Pack JSON data into a single binary file in StreamingAssets
+        if (!CreateGameDataArchive()) return false;
 
         AssetDatabase.Refresh();
         Debug.Log($"AssetBundles built to: {StreamingAssetBundlePath}");
@@ -91,36 +91,25 @@ public static partial class LunariaMenu
         LogManager.LogWarning($"[AssetBundle] Build: 다른 번들을 참조하는 리소스 {warningLines.Count}건\n{string.Join("\n", warningLines)}");
     }
 
-    private static void CopyJsonDataToStreamingAssets()
+    private static bool CreateGameDataArchive()
     {
-        var srcDir = Path.Combine(JsonDataRepositorySetting.GetRepoPath(), "data");
-        var destDir = Path.Combine(Application.streamingAssetsPath, "data");
-
-        if (Directory.Exists(destDir))
+        var jsonTexts = JsonDataLoader.LoadJsonTexts();
+        if (jsonTexts.Count == 0)
         {
-            Directory.Delete(destDir, true);
+            LogManager.LogError("[GameDataArchive] Create: 묶을 JSON 데이터가 없음");
+            return false;
         }
 
-        CopyDirectory(srcDir, destDir);
-        Debug.Log($"JSON data copied to: {destDir}");
-    }
-
-    private static void CopyDirectory(string srcDir, string destDir)
-    {
-        Directory.CreateDirectory(destDir);
-
-        foreach (var file in Directory.GetFiles(srcDir))
+        // 이전 빌드의 JSON이 남지 않도록 비우고 새로 만든다
+        if (Directory.Exists(GameDataArchive.DirectoryPath))
         {
-            if (Path.GetExtension(file) == ".meta") continue;
-            var destFile = Path.Combine(destDir, Path.GetFileName(file));
-            File.Copy(file, destFile, true);
+            Directory.Delete(GameDataArchive.DirectoryPath, true);
         }
 
-        foreach (var subDir in Directory.GetDirectories(srcDir))
-        {
-            var destSubDir = Path.Combine(destDir, Path.GetFileName(subDir));
-            CopyDirectory(subDir, destSubDir);
-        }
+        Directory.CreateDirectory(GameDataArchive.DirectoryPath);
+        GameDataArchive.Write(GameDataArchive.FilePath, jsonTexts);
+        LogManager.Log($"[GameDataArchive] Create: JSON {jsonTexts.Count}개 (path={GameDataArchive.FilePath})");
+        return true;
     }
 
     private static void CopyIndexToStreamingAssets()
