@@ -2,8 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using Sirenix.OdinInspector;
-using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -22,6 +20,7 @@ public static class HierarchyLinkIcon
     private const float IconSize = 12f;
     private const float PrefabArrowWidth = 16f; // 프리팹 인스턴스의 열기 화살표와 겹치지 않도록 비워두는 폭
     private const double CollectInterval = 0.5;
+    private const string IconName = "Linked";
     private const BindingFlags FieldFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
 
     private static readonly Color IconColor = new(0.35f, 0.7f, 1f);
@@ -154,7 +153,7 @@ public static class HierarchyLinkIcon
             selectionRect.center.y - IconSize / 2f,
             IconSize,
             IconSize);
-        SdfIcons.DrawIcon(iconRect, SdfIconType.Link45deg, IconColor);
+        GUI.DrawTexture(iconRect, EditorGUIUtility.IconContent(IconName).image, ScaleMode.ScaleToFit, true, 0f, IconColor, 0f, 0f);
         if (GUI.Button(iconRect, linkInfo.Content, GUIStyle.none))
         {
             ShowLinkMenu(iconRect, linkInfo);
