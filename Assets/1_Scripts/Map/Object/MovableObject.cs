@@ -9,6 +9,7 @@ public abstract class MovableObject : MapObject
     [SerializeField] private SpriteRenderer _characterSpriteRenderer;
     [SerializeField, CanBeNull] private SkeletonAnimation _skeletonAnimation;
     [SerializeField] private Transform _spriteTransform;
+    [SerializeField] private Transform _visualTransform;
 
     [Header("[Move]")]
     [SerializeField] private Rigidbody2D _rigidbody2D;
@@ -187,9 +188,12 @@ public abstract class MovableObject : MapObject
 
     private void UpdateZPosition()
     {
-        var pos = Transform.localPosition;
-        if (Mathf.Approximately(pos.z, pos.y)) return;
-        Transform.localPosition = new Vector3(pos.x, pos.y, pos.y);
+        // 루트 Transform에 쓰면 Rigidbody2D 보간 위치가 물리 위치를 덮어써 이동이 느려짐
+        var rootPosition = Transform.localPosition;
+        var visualPosition = _visualTransform.localPosition;
+        var visualZ = rootPosition.y - rootPosition.z;
+        if (Mathf.Approximately(visualPosition.z, visualZ)) return;
+        _visualTransform.localPosition = new Vector3(visualPosition.x, visualPosition.y, visualZ);
     }
 
     #region Sprite
