@@ -8,6 +8,7 @@ public partial class GlobalManager
 
     private void UpdateKey()
     {
+        if (!GameTimeManager.Instance.IsInitialized) return;
         if (!CanPlayerMove()) return;
         if (Input.GetKeyDown(KeyCode.Q))
         {
