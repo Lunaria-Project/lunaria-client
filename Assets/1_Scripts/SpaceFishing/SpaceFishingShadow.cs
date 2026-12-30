@@ -48,6 +48,7 @@ public class SpaceFishingShadow : MonoBehaviour
 
     private const int RandomPointTryCount = 30;
     private const int BlinkPhaseCount = 2;
+    private const float MinFlipDistance = 0.01f;
 
     private State _state = State.Hidden;
     private float _appearTimer;
@@ -203,6 +204,7 @@ public class SpaceFishingShadow : MonoBehaviour
             return;
         }
 
+        RefreshBodyDirection(nextPosition);
         transform.localPosition = nextPosition;
         _hasSwimTarget = nextPosition != _swimTargetPosition;
     }
@@ -225,8 +227,16 @@ public class SpaceFishingShadow : MonoBehaviour
     private bool MoveTowards(Vector2 targetPosition, float maxDistance, float stopDistance = 0f)
     {
         var nextPosition = Vector2.MoveTowards(transform.localPosition, targetPosition, maxDistance);
+        RefreshBodyDirection(nextPosition);
         transform.localPosition = nextPosition;
         return Vector2.Distance(nextPosition, targetPosition) <= stopDistance;
+    }
+
+    private void RefreshBodyDirection(Vector2 nextPosition)
+    {
+        var moveX = nextPosition.x - transform.localPosition.x;
+        if (Mathf.Abs(moveX) < MinFlipDistance) return;
+        _bodyObject.transform.localScale = new Vector3(Mathf.Sign(moveX), 1f, 1f);
     }
 
     private Vector2 GetFloatPosition()
