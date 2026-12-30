@@ -42,6 +42,15 @@ public partial class LibraryMinigamePanel : Panel<LibraryMinigamePanel>, IPointe
 
     protected override void OnShow(params object[] args)
     {
+        var artifactData = GameData.Instance.GetArtifactData(UserData.Instance.EquippedArtifactId);
+        var requiredArtifactType = GameData.Instance.GetMinigameInfoData(MinigameType.Library).EquippedArtifactType;
+        if (artifactData.ArtifactType != requiredArtifactType)
+        {
+            LogManager.LogErrorPack($"[LibraryMinigame] Panel: {requiredArtifactType.GetDisplayName()}이(가) 장착되지 않았습니다.", artifactData.ArtifactType);
+            HidePanel();
+            return;
+        }
+
         GlobalManager.Instance.IsMinigamePlaying = true;
         GameTimeManager.Instance.Pause(this);
         StartSession();
