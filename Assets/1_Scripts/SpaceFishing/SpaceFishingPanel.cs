@@ -325,12 +325,6 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         if (PopupManager.Instance.ContainsPopup(PopupManager.Type.SpaceFishingResult)) return;
 
         ChangeState(State.Idle);
-        if (_rewards.Count == 0)
-        {
-            HidePanel();
-            return;
-        }
-
         var parameter = new SpaceFishingResultPopupParameter { Rewards = _rewards };
         var popup = PopupManager.Instance.ShowPopup(PopupManager.Type.SpaceFishingResult, parameter);
         popup.SetOnHideAction(HidePanel);

@@ -10,6 +10,7 @@ public struct SpaceFishingResultPopupParameter : IPopupParameter
 public class SpaceFishingResultPopup : Popup<SpaceFishingResultPopupParameter>
 {
     [SerializeField] private ItemThumbnail[] _rewardThumbnails;
+    [SerializeField] private GameObject _emptyObject;
     [SerializeField] private float _keyInputDelay = 1f;
 
     private float _keyInputEnableTime;
@@ -22,6 +23,7 @@ public class SpaceFishingResultPopup : Popup<SpaceFishingResultPopupParameter>
         var rewards = parameter.Rewards;
         LogManager.Assert(rewards.Count <= _rewardThumbnails.Length, $"[SpaceFishingResultPopup] OnShow: Reward count({rewards.Count}) must be <= thumbnail count({_rewardThumbnails.Length})");
 
+        _emptyObject.SetActive(rewards.Count == 0);
         for (var i = 0; i < _rewardThumbnails.Length; i++)
         {
             var thumbnail = _rewardThumbnails.GetAt(i);
