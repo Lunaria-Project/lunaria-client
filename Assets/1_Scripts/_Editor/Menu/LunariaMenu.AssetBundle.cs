@@ -100,7 +100,6 @@ public static partial class LunariaMenu
             return false;
         }
 
-        // 이전 빌드의 JSON이 남지 않도록 비우고 새로 만든다
         if (Directory.Exists(GameDataArchive.DirectoryPath))
         {
             Directory.Delete(GameDataArchive.DirectoryPath, true);

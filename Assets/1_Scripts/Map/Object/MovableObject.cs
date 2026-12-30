@@ -18,6 +18,7 @@ public abstract class MovableObject : MapObject
 
     public CircleCollider2D Collider => _collider2D;
     public Vector2 MoveDirection { get; protected set; }
+    public Vector2 LookDirection { get; private set; }
     protected float MoveSpeedRate { get; set; } = 1f;
     protected Vector2 CurrentMoveDirection => _forceMoveDirection != Vector2.zero ? _forceMoveDirection : MoveDirection;
     [CanBeNull] protected SkeletonAnimation SkeletonAnimation => _skeletonAnimation;
@@ -58,6 +59,10 @@ public abstract class MovableObject : MapObject
         base.Update();
         if (!GlobalManager.Instance.CanPlayerMove()) return;
         UpdateAutoMove();
+        if (CurrentMoveDirection != Vector2.zero)
+        {
+            LookDirection = CurrentMoveDirection.normalized;
+        }
         UpdateAnimation(Time.deltaTime);
         UpdateZPosition();
     }
@@ -80,6 +85,7 @@ public abstract class MovableObject : MapObject
         base.InitPositionAndScale(initPosition, spritePosition, spriteScale, colliderScale);
 
         _isFacingFront = true;
+        LookDirection = Vector2.down;
         if (Config == null)
         {
             Config = ResourceManager.Instance.LoadMapConfig();

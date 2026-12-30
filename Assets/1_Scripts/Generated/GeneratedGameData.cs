@@ -488,4 +488,30 @@ namespace Generated
             PriceQuantity = priceQuantity;
         }
     }
+
+    public partial class SpaceFishingItemData
+    {
+        public int ProductItemId { get; private set; }
+        public float Weight { get; private set; }
+        public float TimingGaugeMin { get; private set; }
+        public float TimingGaugeMax { get; private set; }
+        public float ReelingSpeedRatio { get; private set; }
+        public int CountMin { get; private set; }
+        public int CountMax { get; private set; }
+        public float ShadowSize { get; private set; }
+
+        public static readonly SpaceFishingItemData Invalid = new(default, default, default, default, default, default, default, default);
+
+        public SpaceFishingItemData(int productItemId, float weight, float timingGaugeMin, float timingGaugeMax, float reelingSpeedRatio, int countMin, int countMax, float shadowSize)
+        {
+            ProductItemId = productItemId;
+            Weight = weight;
+            TimingGaugeMin = timingGaugeMin;
+            TimingGaugeMax = timingGaugeMax;
+            ReelingSpeedRatio = reelingSpeedRatio;
+            CountMin = countMin;
+            CountMax = countMax;
+            ShadowSize = shadowSize;
+        }
+    }
 }

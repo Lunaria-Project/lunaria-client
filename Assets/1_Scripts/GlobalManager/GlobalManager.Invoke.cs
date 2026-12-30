@@ -38,6 +38,13 @@ public partial class GlobalManager
             }
             case NpcMenuFunctionType.ShowSpaceFishingPanel:
             {
+                var hasStick = GameData.Instance.TryGetArtifactData(UserData.Instance.EquippedArtifactId, out var artifactData)
+                               && artifactData.ArtifactType is ArtifactType.Stick;
+                if (!hasStick && !UserData.Instance.TrySetEquippedArtifact(ArtifactType.Stick))
+                {
+                    ShowToastMessage(LocalizationKey.ToastMessage_NeedStick.Text());
+                    break;
+                }
                 PanelManager.Instance.ShowPanel(PanelManager.Type.SpaceFishing);
                 break;
             }

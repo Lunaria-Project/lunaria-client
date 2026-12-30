@@ -214,4 +214,16 @@ public partial class GameData
     }
     public bool ContainsShopProductData(int key) => DTShopProductData.ContainsKey(key);
     private readonly Dictionary<int, ShopProductData> _dtShopProductData = new();
+
+    // SpaceFishingItemData - SpaceFishingItemData, key: ProductItemId
+    public IReadOnlyDictionary<int, SpaceFishingItemData> DTSpaceFishingItemData => _dtSpaceFishingItemData;
+    public bool TryGetSpaceFishingItemData(int key, out SpaceFishingItemData result) => DTSpaceFishingItemData.TryGetValue(key, out result);
+    public SpaceFishingItemData GetSpaceFishingItemData(int key)
+    {
+        if (DTSpaceFishingItemData.TryGetValue(key, out var result)) return result;
+        LogManager.LogErrorPack("[GameData] SpaceFishingItemData: key를 찾을 수 없습니다.", key);
+        return SpaceFishingItemData.Invalid;
+    }
+    public bool ContainsSpaceFishingItemData(int key) => DTSpaceFishingItemData.ContainsKey(key);
+    private readonly Dictionary<int, SpaceFishingItemData> _dtSpaceFishingItemData = new();
 }

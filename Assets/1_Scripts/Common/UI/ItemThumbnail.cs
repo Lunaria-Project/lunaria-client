@@ -4,9 +4,16 @@ namespace Lunaria
 {
     public class ItemThumbnail : MonoBehaviour
     {
+        public enum QuantityFormatType
+        {
+            Number,
+            Multiply,
+        }
+
         [SerializeField] private Image[] _images;
         [SerializeField] private Text[] _quantityTexts;
         [SerializeField] private Text[] _nameTexts;
+        [SerializeField] private QuantityFormatType _quantityFormatType = QuantityFormatType.Number;
 
         public void SetData(int itemId)
         {
@@ -18,7 +25,14 @@ namespace Lunaria
         public void SetData(int itemId, long quantity)
         {
             SetData(itemId);
-            _quantityTexts.SetTexts(quantity.ToPrice());
+
+            var quantityText = _quantityFormatType switch
+            {
+                QuantityFormatType.Number   => quantity.ToPrice(),
+                QuantityFormatType.Multiply => $"x{quantity.ToPrice()}",
+                _                           => string.Empty,
+            };
+            _quantityTexts.SetTexts(quantityText);
         }
     }
 }

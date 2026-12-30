@@ -1,0 +1,40 @@
+using System.Collections.Generic;
+using Lunaria;
+using UnityEngine;
+
+public struct SpaceFishingResultPopupParameter : IPopupParameter
+{
+    public List<(int Id, long Quantity)> Rewards { get; init; }
+}
+
+public class SpaceFishingResultPopup : Popup<SpaceFishingResultPopupParameter>
+{
+    [SerializeField] private ItemThumbnail[] _rewardThumbnails;
+
+    protected override void OnShow(SpaceFishingResultPopupParameter parameter)
+    {
+        var rewards = parameter.Rewards;
+        LogManager.Assert(rewards.Count <= _rewardThumbnails.Length, $"[SpaceFishingResultPopup] OnShow: Reward count({rewards.Count}) must be <= thumbnail count({_rewardThumbnails.Length})");
+
+        for (var i = 0; i < _rewardThumbnails.Length; i++)
+        {
+            var thumbnail = _rewardThumbnails.GetAt(i);
+            var hasReward = i < rewards.Count;
+            thumbnail.gameObject.SetActive(hasReward);
+            if (!hasReward) continue;
+
+            var (id, quantity) = rewards.GetAt(i);
+            thumbnail.SetData(id, quantity);
+        }
+    }
+
+    protected override void OnHide() { }
+
+    protected override void OnKeyInput()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            OnHideButtonClick();
+        }
+    }
+}

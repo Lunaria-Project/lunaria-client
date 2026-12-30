@@ -4,9 +4,6 @@ using System.IO.Compression;
 using UnityEngine;
 using CompressionLevel = System.IO.Compression.CompressionLevel;
 
-/// <summary>
-/// 데이터 JSON들을 압축된 바이너리 파일 하나로 묶고 푼다. (빌드 전용, 에디터에서는 JSON을 직접 읽는다)
-/// </summary>
 public static class GameDataArchive
 {
     public static string DirectoryPath => Path.Combine(Application.streamingAssetsPath, "data");
