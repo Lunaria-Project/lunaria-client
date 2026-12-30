@@ -9,9 +9,12 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         Idle,
         Casting, // 찌 던지기 전 힘 조절
         Throwing, // 찌 던지기
+        ThrowFailed, // 낚시 영역 밖에 떨어진 찌를 잠시 보여주기
         Waiting, // 입질 기다리기
         Timing, // 타이밍 맞추기
+        TimingResult, // 멈춘 바와 판정 결과를 잠시 보여주기
         Reeling, // 릴 감기 (연타)
+        Retrieving, // 실패 후 찌를 낚싯대 끝으로 회수
     }
 
     [SerializeField] private GameObject _infoObject;
@@ -33,12 +36,17 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     [SerializeField] private RectTransform _fishingFloatRectTransform;
     [SerializeField] private float _throwDuration = 0.6f;
     [SerializeField] private float _throwJumpPower = 150f;
+    [SerializeField] private float _throwFailShowTime = 1f;
+    [SerializeField] private float _retrieveDuration = 0.25f;
     [SerializeField] private float _waveHeight = 6f;
     [SerializeField] private float _waveDuration = 0.8f;
 
     [Header("Fishing Line")]
     [SerializeField] private RectTransform _rodTipPoint;
-    [SerializeField] private RectTransform _fishingLineRectTransform;
+    [SerializeField] private SpaceFishingLine _fishingLine;
+    [SerializeField] private float _lineThrowBendRatio = 0.25f;
+    [SerializeField] private float _lineSagRatio = 0.1f;
+    [SerializeField] private float _lineBendDuration = 0.3f;
 
     [Header("Bite")]
     [SerializeField] private float _biteWaitTime = 3f;
@@ -46,7 +54,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     [Header("Timing")]
     [SerializeField] private SpaceFishingTimingGauge _timingGauge;
     [SerializeField] private float _timingLineSpeed = 1.5f;
-    [SerializeField, Range(0f, 1f)] private float _timingZoneWidth = 0.15f;
+    [SerializeField] private float _timingResultShowTime = 0.5f;
 
     [Header("Reeling")]
     [SerializeField] private SimpleGauge _reelGauge;
@@ -62,6 +70,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     private float _stateElapsedTime;
     private float _castRatio;
     private float _timingLineRatio;
+    private bool _isTimingSuccess;
     private float _reelRatio;
 
     #region Update
@@ -74,29 +83,17 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             return;
         }
 
+        // 플레이어가 마지막으로 본 게이지 위치로 판정하도록 입력을 먼저 처리한다
+        UpdateInput();
         _stateElapsedTime += Time.deltaTime;
         UpdateState();
-        UpdateInput();
     }
 
     protected void LateUpdate()
     {
         // TODO(지선): 낚싯대 끝(_rodTipPoint)을 스파인 본을 따라가도록 변경 (BoneFollowerGraphic)
-        UpdateFishingLine();
-    }
-
-    private void UpdateFishingLine()
-    {
-        if (!_fishingLineRectTransform.gameObject.activeSelf) return;
-
-        var lineParent = _fishingLineRectTransform.parent;
-        Vector2 start = lineParent.InverseTransformPoint(_rodTipPoint.position);
-        Vector2 end = lineParent.InverseTransformPoint(_fishingFloatRectTransform.position);
-        var direction = end - start;
-
-        _fishingLineRectTransform.localPosition = start;
-        _fishingLineRectTransform.sizeDelta = new Vector2(direction.magnitude, _fishingLineRectTransform.sizeDelta.y);
-        _fishingLineRectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+        if (!_fishingLine.gameObject.activeSelf) return;
+        _fishingLine.SetPoints(_rodTipPoint.position, _fishingFloatRectTransform.position);
     }
 
     private void UpdateState()
@@ -114,6 +111,14 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 _castGauge.normalizedValue = _castRatio;
                 break;
             }
+            case State.ThrowFailed:
+            {
+                if (_stateElapsedTime >= _throwFailShowTime)
+                {
+                    ChangeState(State.Retrieving);
+                }
+                break;
+            }
             case State.Waiting:
             {
                 if (_stateElapsedTime >= _biteWaitTime)
@@ -128,6 +133,14 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 _timingGauge.SetLine(_timingLineRatio);
                 break;
             }
+            case State.TimingResult:
+            {
+                if (_stateElapsedTime >= _timingResultShowTime)
+                {
+                    ChangeState(_isTimingSuccess ? State.Reeling : State.Retrieving);
+                }
+                break;
+            }
             case State.Reeling:
             {
                 _reelRatio = Mathf.Max(0f, _reelRatio - _reelDecayPerSecond * Time.deltaTime);
@@ -135,7 +148,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 if (_reelRatio <= 0f)
                 {
                     LogManager.Log("[SpaceFishing] Panel: 릴링 실패");
-                    ChangeState(State.Idle);
+                    ChangeState(State.Retrieving);
                 }
                 break;
             }
@@ -155,9 +168,9 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         }
         else if (Input.GetKeyDown(KeyCode.F))
         {
-            if (_state is State.Idle) return;
+            if (_state is State.Idle or State.Retrieving) return;
             LogManager.Log("[SpaceFishing] Panel: 낚시 취소");
-            ChangeState(State.Idle);
+            ChangeState(_state is State.Casting ? State.Idle : State.Retrieving);
         }
     }
 
@@ -177,15 +190,9 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             }
             case State.Timing:
             {
-                if (_timingGauge.IsLineInZone())
-                {
-                    ChangeState(State.Reeling);
-                }
-                else
-                {
-                    LogManager.Log($"[SpaceFishing] Panel: 판정 실패 line={_timingLineRatio:0.##}");
-                    ChangeState(State.Idle);
-                }
+                _isTimingSuccess = _timingGauge.IsLineInZone();
+                LogManager.Log($"[SpaceFishing] Panel: 판정 {(_isTimingSuccess ? "성공" : "실패")} line={_timingLineRatio:0.##}");
+                ChangeState(State.TimingResult);
                 break;
             }
             case State.Reeling:
@@ -234,12 +241,12 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         _player.StopMove();
 
         _castGauge.gameObject.SetActive(_state is State.Casting);
-        _timingGauge.gameObject.SetActive(_state is State.Timing);
+        _timingGauge.gameObject.SetActive(_state is State.Timing or State.TimingResult);
         _reelGauge.gameObject.SetActive(_state is State.Reeling);
 
-        var isFishingFloatVisible = _state is State.Throwing or State.Waiting or State.Timing or State.Reeling;
+        var isFishingFloatVisible = _state is State.Throwing or State.ThrowFailed or State.Waiting or State.Timing or State.TimingResult or State.Reeling or State.Retrieving;
         _fishingFloatRectTransform.gameObject.SetActive(isFishingFloatVisible);
-        _fishingLineRectTransform.gameObject.SetActive(isFishingFloatVisible);
+        _fishingLine.gameObject.SetActive(isFishingFloatVisible);
 
         switch (_state)
         {
@@ -257,6 +264,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             case State.Throwing:
             {
                 LogManager.Log($"[SpaceFishing] Panel: 찌 던지기 ratio={_castRatio:0.##}");
+                _fishingLine.SetBendRatio(_lineThrowBendRatio);
                 DOTween.Kill(_fishingFloatRectTransform);
                 _fishingFloatRectTransform.position = _player.transform.position;
                 var castDistance = Mathf.Lerp(_castMinDistance, _castMaxDistance, _castRatio);
@@ -272,13 +280,19 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                         else
                         {
                             LogManager.Log("[SpaceFishing] Panel: 찌 던지기 실패 (낚시 영역 밖)");
-                            ChangeState(State.Idle);
+                            ChangeState(State.ThrowFailed);
                         }
                     });
                 break;
             }
+            case State.ThrowFailed:
+            {
+                _fishingLine.PlayBendRatio(-_lineSagRatio, _lineBendDuration);
+                break;
+            }
             case State.Waiting:
             {
+                _fishingLine.PlayBendRatio(-_lineSagRatio, _lineBendDuration);
                 _fishingFloatRectTransform.DOAnchorPosY(_fishingFloatRectTransform.anchoredPosition.y + _waveHeight, _waveDuration)
                     .SetEase(Ease.InOutSine)
                     .SetLoops(InfiniteLoops, LoopType.Yoyo);
@@ -287,14 +301,24 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             case State.Timing:
             {
                 _timingLineRatio = 0f;
-                _timingGauge.SetZone(Random.Range(0f, MaxRatio - _timingZoneWidth), _timingZoneWidth);
+                _timingGauge.SetRandomZone();
                 _timingGauge.SetLine(_timingLineRatio);
                 break;
             }
             case State.Reeling:
             {
+                _fishingLine.PlayBendRatio(0f, _lineBendDuration);
                 _reelRatio = _reelStartRatio;
                 _reelGauge.normalizedValue = _reelRatio;
+                break;
+            }
+            case State.Retrieving:
+            {
+                _fishingLine.PlayBendRatio(0f, _retrieveDuration);
+                DOTween.Kill(_fishingFloatRectTransform);
+                _fishingFloatRectTransform.DOMove(_rodTipPoint.position, _retrieveDuration)
+                    .SetEase(Ease.InQuad)
+                    .OnComplete(() => ChangeState(State.Idle));
                 break;
             }
         }

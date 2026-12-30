@@ -708,7 +708,7 @@ RectTransform:
   m_GameObject: {fileID: 2005387172546349863}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7876869568783759938}
@@ -736,27 +736,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 2005387172546349863}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 521a39c30f99c4819887832eec37de9b, type: 3}
+  m_Script: {fileID: 11500000, guid: 9010a701efd1746c298e7fb0ed728345, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Lunaria.Image
+  m_EditorClassIdentifier: Assembly-CSharp::SpaceFishingLine
   m_Material: {fileID: 0}
   m_Color: {r: 0.11792451, g: 0.37163594, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fca2ffb97165c4961ae66291495ddcae, type: 3}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  _thickness: 3
 --- !u!1 &2063202573331144430
 GameObject:
   m_ObjectHideFlags: 0
@@ -975,20 +966,25 @@ MonoBehaviour:
   _player: {fileID: 5509884392808890714}
   _castGauge: {fileID: 2613572225510489329}
   _castGaugeSpeed: 1
-  _castMinDistance: 150
-  _castMaxDistance: 600
+  _castMinDistance: 100
+  _castMaxDistance: 500
   _castArea: {fileID: 5031131411881545576}
   _fishingFloatRectTransform: {fileID: 7876869568783759938}
   _throwDuration: 0.6
   _throwJumpPower: 150
+  _throwFailShowTime: 1
+  _retrieveDuration: 0.25
   _waveHeight: 6
   _waveDuration: 0.8
   _rodTipPoint: {fileID: 6432630265400341211}
-  _fishingLineRectTransform: {fileID: 2389953753204583723}
+  _fishingLine: {fileID: 2770255392761455947}
+  _lineThrowBendRatio: 0.25
+  _lineSagRatio: 0.1
+  _lineBendDuration: 0.3
   _biteWaitTime: 3
   _timingGauge: {fileID: 542385467564097104}
   _timingLineSpeed: 1.5
-  _timingZoneWidth: 0.15
+  _timingResultShowTime: 0.5
   _reelGauge: {fileID: 865931686546442983}
   _reelStartRatio: 0.3
   _reelAmountPerPress: 0.08
@@ -1120,9 +1116,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpaceFishingPlayer
   _skeletonAnimation: {fileID: 160052011037463957}
-  _flipTransform: {fileID: 2158947555192597810}
+  _flipTransform: {fileID: 1408660521075108941}
   _walkableArea: {fileID: 2178882569696944297}
   _moveSpeed: 300
+  _diagonalKeepTime: 0.1
 --- !u!1 &2696036063804713604
 GameObject:
   m_ObjectHideFlags: 0
@@ -2490,7 +2487,7 @@ RectTransform:
   m_GameObject: {fileID: 6009336206303731581}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6432630265400341211}
@@ -3132,8 +3129,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb09abf2bb4284b57993f488d1c586f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpaceFishingTimingGauge
-  _zoneRectTransform: {fileID: 0}
-  _lineRectTransform: {fileID: 0}
+  _zoneRectTransform: {fileID: 7337473363380930691}
+  _lineRectTransform: {fileID: 5256099403571892724}
+  _zoneMinSize: 0.2
+  _zoneMaxSize: 0.4
 --- !u!1 &7819457163952992257
 GameObject:
   m_ObjectHideFlags: 0
@@ -3793,7 +3792,7 @@ RectTransform:
   m_GameObject: {fileID: 8811316464043142014}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8467180486205607477}
