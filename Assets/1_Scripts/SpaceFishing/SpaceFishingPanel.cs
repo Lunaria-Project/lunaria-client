@@ -202,15 +202,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (_state is not State.Idle) return;
-            if (_rewards.Count == 0)
-            {
-                HidePanel();
-                return;
-            }
-
-            var parameter = new SpaceFishingResultPopupParameter { Rewards = _rewards };
-            var popup = PopupManager.Instance.ShowPopup(PopupManager.Type.SpaceFishingResult, parameter);
-            popup.SetOnHideAction(HidePanel);
+            FinishFishing();
         }
         else if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -284,6 +276,9 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         }
 
         GlobalManager.Instance.IsMinigamePlaying = true;
+        GlobalManager.Instance.IsSpaceFishingPlaying = true;
+        GameTimeManager.Instance.OnEndDay -= FinishFishing;
+        GameTimeManager.Instance.OnEndDay += FinishFishing;
         _infoObject.SetActive(true);
         _caughtCount = 0;
         _rewards.Clear();
@@ -303,7 +298,25 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     protected override void OnHide()
     {
         GlobalManager.Instance.IsMinigamePlaying = false;
+        GlobalManager.Instance.IsSpaceFishingPlaying = false;
+        GameTimeManager.Instance.OnEndDay -= FinishFishing;
         ChangeState(State.Idle);
+    }
+
+    private void FinishFishing()
+    {
+        if (PopupManager.Instance.ContainsPopup(PopupManager.Type.SpaceFishingResult)) return;
+
+        ChangeState(State.Idle);
+        if (_rewards.Count == 0)
+        {
+            HidePanel();
+            return;
+        }
+
+        var parameter = new SpaceFishingResultPopupParameter { Rewards = _rewards };
+        var popup = PopupManager.Instance.ShowPopup(PopupManager.Type.SpaceFishingResult, parameter);
+        popup.SetOnHideAction(HidePanel);
     }
 
     private void ShowReward(int itemId, int quantity)

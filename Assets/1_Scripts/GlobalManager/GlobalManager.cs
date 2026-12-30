@@ -17,6 +17,7 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
     public event Action OnApplicationResume;
     public event Action<bool> OnInventoryPopupShown;
     public bool IsMinigamePlaying;
+    public bool IsSpaceFishingPlaying;
 
     private bool _isDayRunning;
     private ShopType _currentShopType;
@@ -127,6 +128,7 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
     private bool CanShowDailyReceipt()
     {
         if (_isShortcutInvoking) return false;
+        if (IsSpaceFishingPlaying) return false;
         //if (PopupManager.Instance.IsShownAnyPopup) return false;
         return true;
     }

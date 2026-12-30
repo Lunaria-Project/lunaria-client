@@ -10,9 +10,15 @@ public struct SpaceFishingResultPopupParameter : IPopupParameter
 public class SpaceFishingResultPopup : Popup<SpaceFishingResultPopupParameter>
 {
     [SerializeField] private ItemThumbnail[] _rewardThumbnails;
+    [SerializeField] private float _keyInputDelay = 1f;
+
+    private float _keyInputEnableTime;
 
     protected override void OnShow(SpaceFishingResultPopupParameter parameter)
     {
+        // 줄감기 연타 중에 하루가 끝나면 누르던 스페이스바로 팝업이 바로 닫힌다
+        _keyInputEnableTime = Time.unscaledTime + _keyInputDelay;
+
         var rewards = parameter.Rewards;
         LogManager.Assert(rewards.Count <= _rewardThumbnails.Length, $"[SpaceFishingResultPopup] OnShow: Reward count({rewards.Count}) must be <= thumbnail count({_rewardThumbnails.Length})");
 
@@ -32,6 +38,7 @@ public class SpaceFishingResultPopup : Popup<SpaceFishingResultPopupParameter>
 
     protected override void OnKeyInput()
     {
+        if (Time.unscaledTime < _keyInputEnableTime) return;
         if (Input.GetKeyDown(KeyCode.Space))
         {
             OnHideButtonClick();
