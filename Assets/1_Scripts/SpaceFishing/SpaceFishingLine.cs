@@ -2,9 +2,6 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// 낚싯대 끝과 찌를 잇는 곡선을 그린다.
-/// </summary>
 public class SpaceFishingLine : MaskableGraphic
 {
     [SerializeField] private float _thickness = 3f;
@@ -29,9 +26,6 @@ public class SpaceFishingLine : MaskableGraphic
         SetVerticesDirty();
     }
 
-    /// <summary>
-    /// 줄 길이 대비 휘는 정도. 양수면 위로 휘고, 음수면 아래로 처진다.
-    /// </summary>
     public void SetBendRatio(float bendRatio)
     {
         DOTween.Kill(this);

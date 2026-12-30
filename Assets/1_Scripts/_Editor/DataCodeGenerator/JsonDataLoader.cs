@@ -15,9 +15,6 @@ public static class JsonDataLoader
 {
     private const char PathSeparator = '/';
 
-    /// <summary>
-    /// data 폴더 기준 상대 경로(예: "GameData/Localization.json")를 키로 하는 JSON 텍스트를 불러온다.
-    /// </summary>
     public static Dictionary<string, string> LoadJsonTexts()
     {
 #if UNITY_EDITOR

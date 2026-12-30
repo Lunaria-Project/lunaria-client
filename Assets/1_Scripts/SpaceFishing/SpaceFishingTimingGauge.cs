@@ -35,7 +35,6 @@ public class SpaceFishingTimingGauge : MonoBehaviour
 
     public bool IsLineInZone()
     {
-        // 바가 구간에 조금이라도 걸치면 성공으로 본다
         var gaugeHeight = ((RectTransform)_lineRectTransform.parent).rect.height;
         var lineHalfRatio = _lineRectTransform.rect.height * Half / gaugeHeight;
         return _lineRatio + lineHalfRatio >= _zoneStart && _lineRatio - lineHalfRatio <= _zoneEnd;
