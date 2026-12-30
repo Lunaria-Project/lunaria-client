@@ -38,6 +38,7 @@ public partial class GlobalManager
             }
             case NpcMenuFunctionType.ShowSpaceFishingPanel:
             {
+                if (!UserData.Instance.HasEnoughUserHp(GameSetting.Instance.SpaceFishingCastHp)) break;
                 if (!UserData.Instance.HasEmptyInventorySlot()) break;
 
                 var hasStick = GameData.Instance.TryGetArtifactData(UserData.Instance.EquippedArtifactId, out var artifactData)
