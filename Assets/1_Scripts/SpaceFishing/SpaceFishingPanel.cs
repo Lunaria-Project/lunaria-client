@@ -69,6 +69,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     private const float MaxRatio = 1f;
     private const int ThrowJumpCount = 1;
     private const int InfiniteLoops = -1;
+    private const int MaxMoreRewardCount = 99;
 
     private State _state = State.Idle;
     private float _stateElapsedTime;
@@ -77,6 +78,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     private float _timingLineRatio;
     private bool _isTimingSuccess;
     private float _reelRatio;
+    private int _caughtCount;
 
     #region Update
 
@@ -165,7 +167,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             }
             case State.Reeling:
             {
-                _reelRatio = Mathf.Max(0f, _reelRatio - _reelDecayPerSecond * Time.deltaTime);
+                _reelRatio = Mathf.Max(0f, _reelRatio - _reelDecayPerSecond * _targetShadow.ItemData.ReelingSpeedRatio * Time.deltaTime);
                 _reelGauge.normalizedValue = _reelRatio;
                 if (_reelRatio <= 0f || _stateElapsedTime >= _reelLimitTime)
                 {
@@ -245,7 +247,11 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 _reelGauge.normalizedValue = _reelRatio;
                 if (_reelRatio >= MaxRatio)
                 {
-                    LogManager.Log("[SpaceFishing] Panel: 낚시 성공");
+                    var itemData = _targetShadow.ItemData;
+                    var itemCount = Random.Range(itemData.CountMin, itemData.CountMax + 1);
+                    UserData.Instance.AddReward(itemData.ProductItemId, itemCount);
+                    ShowReward(itemData.ProductItemId, itemCount);
+                    LogManager.Log($"[SpaceFishing] Panel: 낚시 성공 (id={itemData.ProductItemId}, count={itemCount})");
                     _targetShadow.Hide();
                     _targetShadow = null;
                     ChangeState(State.Idle);
@@ -269,6 +275,11 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
 
         GlobalManager.Instance.IsMinigamePlaying = true;
         _infoObject.SetActive(true);
+        _caughtCount = 0;
+        foreach (var thumbnail in _rewardThumbnails)
+        {
+            thumbnail.gameObject.SetActive(false);
+        }
         _moreRewardButton.SetActive(false);
         ChangeState(State.Idle);
         _player.RefreshSkin();
@@ -282,6 +293,23 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     {
         GlobalManager.Instance.IsMinigamePlaying = false;
         ChangeState(State.Idle);
+    }
+
+    private void ShowReward(int itemId, int quantity)
+    {
+        _caughtCount++;
+
+        if (_caughtCount <= _rewardThumbnails.Length)
+        {
+            var thumbnail = _rewardThumbnails.GetAt(_caughtCount - 1);
+            thumbnail.SetData(itemId, quantity);
+            thumbnail.gameObject.SetActive(true);
+            return;
+        }
+
+        var moreCount = _caughtCount - _rewardThumbnails.Length;
+        _moreRewardCount.SetText(moreCount > MaxMoreRewardCount ? $"{MaxMoreRewardCount}+" : moreCount.ToString());
+        _moreRewardButton.SetActive(true);
     }
 
     private void ChangeState(State state)
@@ -358,7 +386,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             {
                 _targetShadow.HideExclamation();
                 _timingLineRatio = 0f;
-                _timingGauge.SetRandomZone();
+                _timingGauge.SetRandomZone(_targetShadow.ItemData.TimingGaugeMin, _targetShadow.ItemData.TimingGaugeMax);
                 _timingGauge.SetLine(_timingLineRatio);
                 break;
             }

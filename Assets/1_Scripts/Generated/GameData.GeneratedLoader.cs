@@ -235,6 +235,17 @@ public partial class GameData
         }
     }
 
+    private void LoadSpaceFishingItemData(List<object[]> rows)
+    {
+        if (rows.IsNullOrEmpty()) return;
+        _dtSpaceFishingItemData.Clear();
+        foreach (var row in rows)
+        {
+            var newData = new SpaceFishingItemData(Convert.ToInt32(row[0]), Convert.ToSingle(row[1]), Convert.ToSingle(row[2]), Convert.ToSingle(row[3]), Convert.ToSingle(row[4]), Convert.ToInt32(row[5]), Convert.ToInt32(row[6]), Convert.ToSingle(row[7]));
+            _dtSpaceFishingItemData.Add(newData.ProductItemId, newData);
+        }
+    }
+
     private void InvokeLoadForSheet(string sheetName, List<object[]> rows)
     {
         switch (sheetName)
@@ -260,6 +271,7 @@ public partial class GameData
             case "RequirementInfo": LoadRequirementInfoData(rows); break;
             case "ShopInfo": LoadShopInfoData(rows); break;
             case "ShopProduct": LoadShopProductData(rows); break;
+            case "SpaceFishingItem": LoadSpaceFishingItemData(rows); break;
         }
     }
 }

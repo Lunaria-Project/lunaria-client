@@ -4,8 +4,6 @@ public class SpaceFishingTimingGauge : MonoBehaviour
 {
     [SerializeField] private RectTransform _zoneRectTransform;
     [SerializeField] private RectTransform _lineRectTransform;
-    [SerializeField, Range(0f, 1f)] private float _zoneMinSize = 0.1f;
-    [SerializeField, Range(0f, 1f)] private float _zoneMaxSize = 0.2f;
 
     private const float MaxRatio = 1f;
     private const float Half = 0.5f;
@@ -14,9 +12,9 @@ public class SpaceFishingTimingGauge : MonoBehaviour
     private float _zoneEnd;
     private float _lineRatio;
 
-    public void SetRandomZone()
+    public void SetRandomZone(float minSize, float maxSize)
     {
-        var zoneSize = Random.Range(_zoneMinSize, _zoneMaxSize);
+        var zoneSize = Random.Range(minSize, maxSize);
         _zoneStart = Random.Range(0f, MaxRatio - zoneSize);
         _zoneEnd = _zoneStart + zoneSize;
         _zoneRectTransform.anchorMin = new Vector2(_zoneRectTransform.anchorMin.x, _zoneStart);

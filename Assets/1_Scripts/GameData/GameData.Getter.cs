@@ -139,4 +139,25 @@ public partial class GameData
         }
         return result.Count > 0;
     }
+
+    public SpaceFishingItemData GetRandomSpaceFishingItemData()
+    {
+        var totalWeight = 0f;
+        foreach (var (_, data) in _dtSpaceFishingItemData)
+        {
+            totalWeight += data.Weight;
+        }
+
+        var result = SpaceFishingItemData.Invalid;
+        var remainingWeight = UnityEngine.Random.Range(0f, totalWeight);
+        foreach (var (_, data) in _dtSpaceFishingItemData)
+        {
+            if (data.Weight <= 0f) continue;
+
+            result = data;
+            remainingWeight -= data.Weight;
+            if (remainingWeight <= 0f) break;
+        }
+        return result;
+    }
 }

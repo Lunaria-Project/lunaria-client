@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Generated;
 using UnityEngine;
 
 public class SpaceFishingShadow : MonoBehaviour
@@ -63,6 +64,7 @@ public class SpaceFishingShadow : MonoBehaviour
     private int _touchCount;
     private bool _isRealBite;
 
+    public SpaceFishingItemData ItemData { get; private set; }
     public bool IsBiting => _state is State.Biting;
 
     protected void OnDisable()
@@ -120,6 +122,8 @@ public class SpaceFishingShadow : MonoBehaviour
 
                 transform.localPosition = appearPosition;
                 _stayTimer = _stayTime;
+                ItemData = GameData.Instance.GetRandomSpaceFishingItemData();
+                _bodyObject.transform.localScale = new Vector3(ItemData.ShadowSize, ItemData.ShadowSize, 1f);
                 _bodyObject.SetActive(true);
                 gameObject.SetActive(true);
                 ReturnToSwim();
@@ -236,7 +240,7 @@ public class SpaceFishingShadow : MonoBehaviour
     {
         var moveX = nextPosition.x - transform.localPosition.x;
         if (Mathf.Abs(moveX) < MinFlipDistance) return;
-        _bodyObject.transform.localScale = new Vector3(Mathf.Sign(moveX), 1f, 1f);
+        _bodyObject.transform.localScale = new Vector3(Mathf.Sign(moveX) * ItemData.ShadowSize, ItemData.ShadowSize, 1f);
     }
 
     private Vector2 GetFloatPosition()
