@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using Lunaria;
 using UnityEngine;
@@ -79,6 +80,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     private bool _isTimingSuccess;
     private float _reelRatio;
     private int _caughtCount;
+    private readonly List<(int Id, long Quantity)> _rewards = new();
 
     #region Update
 
@@ -200,7 +202,15 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (_state is not State.Idle) return;
-            HidePanel();
+            if (_rewards.Count == 0)
+            {
+                HidePanel();
+                return;
+            }
+
+            var parameter = new SpaceFishingResultPopupParameter { Rewards = _rewards };
+            var popup = PopupManager.Instance.ShowPopup(PopupManager.Type.SpaceFishingResult, parameter);
+            popup.SetOnHideAction(HidePanel);
         }
         else if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -276,6 +286,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         GlobalManager.Instance.IsMinigamePlaying = true;
         _infoObject.SetActive(true);
         _caughtCount = 0;
+        _rewards.Clear();
         foreach (var thumbnail in _rewardThumbnails)
         {
             thumbnail.gameObject.SetActive(false);
@@ -298,6 +309,16 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     private void ShowReward(int itemId, int quantity)
     {
         _caughtCount++;
+
+        var rewardIndex = _rewards.FindIndex(reward => reward.Id == itemId);
+        if (rewardIndex < 0)
+        {
+            _rewards.Add((itemId, quantity));
+        }
+        else
+        {
+            _rewards[rewardIndex] = (itemId, _rewards.GetAt(rewardIndex).Quantity + quantity);
+        }
 
         if (_caughtCount <= _rewardThumbnails.Length)
         {
