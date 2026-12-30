@@ -172,6 +172,11 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             LogManager.Log("[SpaceFishing] Panel: 낚시 취소");
             ChangeState(_state is State.Casting ? State.Idle : State.Retrieving);
         }
+        else if (_state is State.Casting && !Input.GetKey(KeyCode.Space))
+        {
+            var isHpUsed = UserData.Instance.TryUseUserHp(GameSetting.Instance.SpaceFishingCastHp);
+            ChangeState(isHpUsed ? State.Throwing : State.Idle);
+        }
     }
 
     private void OnSpaceKeyDown()
@@ -182,12 +187,6 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             {
                 if (!UserData.Instance.HasEnoughUserHp(GameSetting.Instance.SpaceFishingCastHp)) return;
                 ChangeState(State.Casting);
-                break;
-            }
-            case State.Casting:
-            {
-                if (!UserData.Instance.TryUseUserHp(GameSetting.Instance.SpaceFishingCastHp)) return;
-                ChangeState(State.Throwing);
                 break;
             }
             case State.Timing:
