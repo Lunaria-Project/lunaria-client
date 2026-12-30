@@ -480,4 +480,10 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     {
         _infoObject.SetActive(!_infoObject.activeSelf);
     }
+
+    public void OnMoreRewardButtonClick()
+    {
+        var parameter = new SpaceFishingResultPopupParameter { Rewards = _rewards };
+        PopupManager.Instance.ShowPopup(PopupManager.Type.SpaceFishingReward, parameter);
+    }
 }

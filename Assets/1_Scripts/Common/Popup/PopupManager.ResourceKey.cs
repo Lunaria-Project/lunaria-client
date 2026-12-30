@@ -30,6 +30,7 @@ public partial class PopupManager
         ArtifactCraft = 23,
         ArtifactCraftResult = 24,
         SpaceFishingResult = 25,
+        SpaceFishingReward = 26,
     }
 
     private readonly Dictionary<Type, string> _popupResourceKey = new()
@@ -59,5 +60,6 @@ public partial class PopupManager
         { Type.ArtifactCraft, "artifact_craft_popup" },
         { Type.ArtifactCraftResult, "artifact_craft_result_popup" },
         { Type.SpaceFishingResult, "space_fishing_result_popup" },
+        { Type.SpaceFishingReward, "space_fishing_reward_popup" },
     };
 }
