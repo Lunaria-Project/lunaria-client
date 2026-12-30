@@ -46,6 +46,26 @@ public partial class UserData // Inventory
         return items;
     }
 
+    public bool HasEmptyInventorySlot(bool showToastMessage = true)
+    {
+        var usedSlotCount = 0;
+        foreach (var (id, _) in _userDataInfo.ItemList)
+        {
+            if (!GameData.Instance.TryGetItemData(id, out var itemData)) continue;
+            if (!GameData.Instance.ContainsInventoryTabData(itemData.ItemType)) continue;
+            usedSlotCount++;
+        }
+        if (usedSlotCount < UnlockedInventorySlotCount) return true;
+
+        LogManager.Log($"[UserInventory] HasEmptyInventorySlot: 인벤토리가 가득 참 (used={usedSlotCount}, unlocked={UnlockedInventorySlotCount})");
+        if (showToastMessage)
+        {
+            // TODO(지선): 로컬라이제이션 키 추가 후 교체
+            GlobalManager.Instance.ShowToastMessage("@인벤토리가 가득 참");
+        }
+        return false;
+    }
+
     public void SortInventory()
     {
         _userDataInfo.ItemList.Sort((a, b) =>

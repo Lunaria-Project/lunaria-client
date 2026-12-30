@@ -245,6 +245,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             case State.Idle:
             {
                 if (!UserData.Instance.HasEnoughUserHp(GameSetting.Instance.SpaceFishingCastHp)) return;
+                if (!UserData.Instance.HasEmptyInventorySlot()) return;
                 ChangeState(State.Casting);
                 break;
             }
