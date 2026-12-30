@@ -180,11 +180,13 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         {
             case State.Idle:
             {
+                if (!UserData.Instance.HasEnoughUserHp(GameSetting.Instance.SpaceFishingCastHp)) return;
                 ChangeState(State.Casting);
                 break;
             }
             case State.Casting:
             {
+                if (!UserData.Instance.TryUseUserHp(GameSetting.Instance.SpaceFishingCastHp)) return;
                 ChangeState(State.Throwing);
                 break;
             }
