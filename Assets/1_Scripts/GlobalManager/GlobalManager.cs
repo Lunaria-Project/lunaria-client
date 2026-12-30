@@ -134,7 +134,7 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
     private void OnDailyReceiptHidden()
     {
         UserData.Instance.ClearDailyMinigameRecords();
-        UserData.Instance.AddDay();
+        UserData.Instance.AddDay(GameTimeManager.Instance.IsFinishedByBed);
         UserData.Instance.Save();
         OnChangeMap(MapType.Myhome);
         StartDay();

@@ -12,6 +12,7 @@ public class GameTimeManager : SingletonMonoBehaviour<GameTimeManager>
     public GameTime CurrentGameTime => _currentGameTime;
     public bool IsInitialized => _isInitialized;
     public bool IsPaused => _pauseLockers.Count > 0;
+    public bool IsFinishedByBed { get; private set; }
 
     private readonly HashSet<Object> _pauseLockers = new();
     private GameTime _currentGameTime;
@@ -72,6 +73,7 @@ public class GameTimeManager : SingletonMonoBehaviour<GameTimeManager>
         _currentIntervalIndex = TimeUtil.GetTenMinuteIntervalIndex(_currentGameTime.TotalSeconds);
 
         _isInitialized = true;
+        IsFinishedByBed = false;
         _pauseLockers.Clear();
     }
 
@@ -98,10 +100,11 @@ public class GameTimeManager : SingletonMonoBehaviour<GameTimeManager>
         OnEndDay?.Invoke();
     }
 
-    public void FinishDay()
+    public void FinishDayByBed()
     {
         if (!_isInitialized) return;
 
+        IsFinishedByBed = true;
         Clear();
         OnEndDay?.Invoke();
     }

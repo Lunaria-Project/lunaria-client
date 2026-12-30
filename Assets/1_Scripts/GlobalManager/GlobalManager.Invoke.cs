@@ -55,7 +55,7 @@ public partial class GlobalManager
                     Description = "하루를 종료?", // TODO: 로컬키로 교체
                     ConfirmButtonText = LocalizationKey.ConfirmButton,
                     CancelButtonText = LocalizationKey.CancelButton,
-                    OnConfirm = GameTimeManager.Instance.FinishDay,
+                    OnConfirm = GameTimeManager.Instance.FinishDayByBed,
                 };
                 PopupManager.Instance.ShowPopup(PopupManager.Type.SystemButton, parameter);
                 break;

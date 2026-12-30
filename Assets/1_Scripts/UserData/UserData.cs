@@ -125,11 +125,11 @@ public partial class UserData : Singleton<UserData>
         _userDataInfo.SlimeGauge = Mathf.Clamp(_userDataInfo.SlimeGauge, 0, 100);
     }
 
-    public void AddDay()
+    public void AddDay(bool isFinishedByBed)
     {
         _userDataInfo.CurrentDay++;
         RefreshFamiliarsOnNewDay();
-        RefreshUserHpOnNewDay(); // 오늘 사용한 아이템 기록으로 보너스를 계산하므로 기록 초기화보다 먼저 호출
+        RefreshUserHpOnNewDay(isFinishedByBed); // 오늘 사용한 아이템 기록으로 보너스를 계산하므로 기록 초기화보다 먼저 호출
         ClearDailyItemUseCounts();
     }
 }

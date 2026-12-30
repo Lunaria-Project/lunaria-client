@@ -30,6 +30,7 @@ public class GameSetting : Singleton<GameSetting>
     public int FamiliarNoEnergyRecoveryHpHour { get; private set; }
     public int FamiliarWorkingConsumingHp { get; private set; }
     public int SpaceFishingCastHp { get; private set; }
+    public int NextDayHpWithoutBed { get; private set; }
 
     public void InvokeLoadForSheet(SheetInfo sheetInfo)
     {
@@ -66,6 +67,7 @@ public class GameSetting : Singleton<GameSetting>
                 case "FamiliarNoEnergyRecoveryHpHour": FamiliarNoEnergyRecoveryHpHour = Convert.ToInt32(row[2]); break;
                 case "FamiliarWorkingConsumingHp": FamiliarWorkingConsumingHp = Convert.ToInt32(row[2]); break;
                 case "SpaceFishingCastHp": SpaceFishingCastHp = Convert.ToInt32(row[2]); break;
+                case "NextDayHpWithoutBed": NextDayHpWithoutBed = Convert.ToInt32(row[2]); break;
             }
         }
     }

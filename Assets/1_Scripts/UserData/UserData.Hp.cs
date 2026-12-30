@@ -3,6 +3,8 @@ using UnityEngine;
 
 public partial class UserData // Hp
 {
+    private const int MaxHpPercent = 100;
+
     public event Action OnUserHpChanged;
 
     public int UserHp => _userDataInfo.UserHp;
@@ -89,10 +91,17 @@ public partial class UserData // Hp
         SetUserHp(MaxUserHp);
     }
 
-    private void RefreshUserHpOnNewDay()
+    private void RefreshUserHpOnNewDay(bool isFinishedByBed)
     {
         _userDataInfo.TodayMaxUserHpBonus = GetNextDayMaxUserHpBonus();
-        RecoverUserHpFull();
+        if (isFinishedByBed)
+        {
+            RecoverUserHpFull();
+        }
+        else
+        {
+            SetUserHp(MaxUserHp * GameSetting.Instance.NextDayHpWithoutBed / MaxHpPercent);
+        }
     }
 
     private void SetUserHp(int hp)
