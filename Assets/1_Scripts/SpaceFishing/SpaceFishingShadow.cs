@@ -50,13 +50,19 @@ public class SpaceFishingShadow : MonoBehaviour
     private const int RandomPointTryCount = 30;
     private const int BlinkPhaseCount = 2;
     private const float MinFlipDistance = 0.01f;
+    private const float Half = 0.5f;
+    private const float FullAngle = 360f;
+    private const float DetourAngleStep = 15f;
+    private const float DetourMaxAngle = 90f;
+    private const float TouchPositionSearchStep = 5f;
+    private const float CircleRadiusShrinkRatio = 0.1f;
 
     private State _state = State.Hidden;
     private float _appearTimer;
     private float _stayTimer;
     private bool _hasSwimTarget;
     private Vector2 _swimTargetPosition;
-    private Transform _floatTransform;
+    private Vector2 _touchPosition;
     private float _biteWaitTime;
     private float _noticeElapsedTime;
     private float _circleAngle;
@@ -81,7 +87,7 @@ public class SpaceFishingShadow : MonoBehaviour
 
     public void StartApproach(Transform floatTransform, float biteWaitTime)
     {
-        _floatTransform = floatTransform;
+        _touchPosition = GetNearestSwimPosition(transform.parent.InverseTransformPoint(floatTransform.position));
         _biteWaitTime = biteWaitTime;
         _noticeElapsedTime = 0f;
         _touchCount = 0;
@@ -118,11 +124,13 @@ public class SpaceFishingShadow : MonoBehaviour
             case State.Hidden:
             {
                 _appearTimer -= dt;
-                if (_appearTimer > 0f || !TryGetRandomSwimPosition(out var appearPosition)) return;
+                if (_appearTimer > 0f) return;
+
+                ItemData = GameData.Instance.GetRandomSpaceFishingItemData();
+                if (!TryGetRandomSwimPosition(out var appearPosition)) return;
 
                 transform.localPosition = appearPosition;
                 _stayTimer = _stayTime;
-                ItemData = GameData.Instance.GetRandomSpaceFishingItemData();
                 _bodyObject.transform.localScale = new Vector3(ItemData.ShadowSize, ItemData.ShadowSize, 1f);
                 _bodyObject.SetActive(true);
                 gameObject.SetActive(true);
@@ -145,10 +153,9 @@ public class SpaceFishingShadow : MonoBehaviour
             }
             case State.Approaching:
             {
-                var floatPosition = GetFloatPosition();
-                if (!MoveTowards(floatPosition, _approachSpeed * dt, _circleRadius)) return;
+                if (!MoveTowards(_touchPosition, _approachSpeed * dt, _circleRadius)) return;
 
-                var offset = (Vector2)transform.localPosition - floatPosition;
+                var offset = (Vector2)transform.localPosition - _touchPosition;
                 _circleAngle = Mathf.Atan2(offset.y, offset.x) * Mathf.Rad2Deg;
                 StartCircling();
                 break;
@@ -157,7 +164,12 @@ public class SpaceFishingShadow : MonoBehaviour
             {
                 _circleAngle += _circleAngleSpeed * dt;
                 Vector2 circleOffset = Quaternion.Euler(0f, 0f, _circleAngle) * Vector2.right * _circleRadius;
-                MoveTowards(GetFloatPosition() + circleOffset, _touchSpeed * dt);
+                var radiusRatio = 1f;
+                while (radiusRatio > 0f && !IsInSwimArea(_touchPosition + circleOffset * radiusRatio))
+                {
+                    radiusRatio -= CircleRadiusShrinkRatio;
+                }
+                MoveTowards(_touchPosition + circleOffset * Mathf.Max(0f, radiusRatio), _touchSpeed * dt);
 
                 _touchTimer -= dt;
                 if (_touchTimer > 0f) return;
@@ -167,7 +179,7 @@ public class SpaceFishingShadow : MonoBehaviour
             }
             case State.Touching:
             {
-                if (!MoveTowards(GetFloatPosition(), _touchSpeed * dt)) return;
+                if (!MoveTowards(_touchPosition, _touchSpeed * dt)) return;
 
                 if (_isRealBite)
                 {
@@ -184,11 +196,6 @@ public class SpaceFishingShadow : MonoBehaviour
                 StartCircling();
                 break;
             }
-            case State.Biting:
-            {
-                transform.localPosition = GetFloatPosition();
-                break;
-            }
         }
     }
 
@@ -202,7 +209,7 @@ public class SpaceFishingShadow : MonoBehaviour
 
         // 목표까지 직선으로 가다가 낚시 영역을 벗어나게 되면 목표를 다시 정한다
         var nextPosition = Vector2.MoveTowards(transform.localPosition, _swimTargetPosition, _swimSpeed * dt);
-        if (IsInSwimArea(transform.localPosition) && !IsInSwimArea(nextPosition))
+        if (!IsInSwimArea(nextPosition))
         {
             _hasSwimTarget = false;
             return;
@@ -230,10 +237,28 @@ public class SpaceFishingShadow : MonoBehaviour
 
     private bool MoveTowards(Vector2 targetPosition, float maxDistance, float stopDistance = 0f)
     {
-        var nextPosition = Vector2.MoveTowards(transform.localPosition, targetPosition, maxDistance);
+        var nextPosition = GetNextPosition(targetPosition, maxDistance);
         RefreshBodyDirection(nextPosition);
         transform.localPosition = nextPosition;
         return Vector2.Distance(nextPosition, targetPosition) <= stopDistance;
+    }
+
+    private Vector2 GetNextPosition(Vector2 targetPosition, float maxDistance)
+    {
+        Vector2 currentPosition = transform.localPosition;
+        var step = Vector2.MoveTowards(currentPosition, targetPosition, maxDistance) - currentPosition;
+        if (IsInSwimArea(currentPosition + step)) return currentPosition + step;
+
+        for (var angle = DetourAngleStep; angle <= DetourMaxAngle; angle += DetourAngleStep)
+        {
+            var leftPosition = currentPosition + (Vector2)(Quaternion.Euler(0f, 0f, angle) * step);
+            if (IsInSwimArea(leftPosition)) return leftPosition;
+
+            var rightPosition = currentPosition + (Vector2)(Quaternion.Euler(0f, 0f, -angle) * step);
+            if (IsInSwimArea(rightPosition)) return rightPosition;
+        }
+
+        return currentPosition;
     }
 
     private void RefreshBodyDirection(Vector2 nextPosition)
@@ -243,12 +268,32 @@ public class SpaceFishingShadow : MonoBehaviour
         _bodyObject.transform.localScale = new Vector3(Mathf.Sign(moveX) * ItemData.ShadowSize, ItemData.ShadowSize, 1f);
     }
 
-    private Vector2 GetFloatPosition()
+    private Vector2 GetNearestSwimPosition(Vector2 localPosition)
     {
-        return transform.parent.InverseTransformPoint(_floatTransform.position);
+        if (IsInSwimArea(localPosition)) return localPosition;
+
+        for (var radius = TouchPositionSearchStep; radius <= _noticeRadius; radius += TouchPositionSearchStep)
+        {
+            for (var angle = 0f; angle < FullAngle; angle += DetourAngleStep)
+            {
+                var position = localPosition + (Vector2)(Quaternion.Euler(0f, 0f, angle) * Vector2.right * radius);
+                if (IsInSwimArea(position)) return position;
+            }
+        }
+
+        return transform.localPosition;
     }
 
     private bool IsInSwimArea(Vector2 localPosition)
+    {
+        var bodyHalfSize = ((RectTransform)_bodyObject.transform).rect.size * (ItemData.ShadowSize * Half);
+        return IsPointInSwimArea(localPosition + bodyHalfSize)
+               && IsPointInSwimArea(localPosition - bodyHalfSize)
+               && IsPointInSwimArea(localPosition + new Vector2(bodyHalfSize.x, -bodyHalfSize.y))
+               && IsPointInSwimArea(localPosition + new Vector2(-bodyHalfSize.x, bodyHalfSize.y));
+    }
+
+    private bool IsPointInSwimArea(Vector2 localPosition)
     {
         return _swimArea.OverlapPoint(transform.parent.TransformPoint(localPosition));
     }
@@ -259,10 +304,8 @@ public class SpaceFishingShadow : MonoBehaviour
         for (var i = 0; i < RandomPointTryCount; i++)
         {
             var worldPosition = new Vector3(Random.Range(bounds.min.x, bounds.max.x), Random.Range(bounds.min.y, bounds.max.y), transform.position.z);
-            if (!_swimArea.OverlapPoint(worldPosition)) continue;
-
             localPosition = transform.parent.InverseTransformPoint(worldPosition);
-            return true;
+            if (IsInSwimArea(localPosition)) return true;
         }
 
         localPosition = default;

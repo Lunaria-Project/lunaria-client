@@ -16,6 +16,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         Timing, // 타이밍 맞추기
         TimingResult, // 멈춘 바와 판정 결과를 잠시 보여주기
         Reeling, // 릴 감기 (연타)
+        Catching, // 낚은 아이템이 찌에 걸려 올라오기
         Retrieving, // 실패 후 찌를 낚싯대 끝으로 회수
     }
 
@@ -67,8 +68,15 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     [SerializeField] private float _reelDecayPerSecond = 0.2f;
     [SerializeField] private float _reelLimitTime = 20f;
 
+    [Header("Catch")]
+    [SerializeField] private ItemThumbnail _catchThumbnail;
+    [SerializeField] private float _catchJumpDuration = 0.6f;
+    [SerializeField] private float _catchJumpPower = 200f;
+    [SerializeField] private float _catchHangLength = 40f;
+    [SerializeField] private float _catchShowTime = 0.5f;
+
     private const float MaxRatio = 1f;
-    private const int ThrowJumpCount = 1;
+    private const int JumpCount = 1;
     private const int InfiniteLoops = -1;
     private const int MaxMoreRewardCount = 99;
 
@@ -79,6 +87,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     private float _timingLineRatio;
     private bool _isTimingSuccess;
     private float _reelRatio;
+    private (int Id, int Quantity) _catchReward;
     private int _caughtCount;
     private readonly List<(int Id, long Quantity)> _rewards = new();
 
@@ -178,6 +187,15 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 }
                 break;
             }
+            case State.Catching:
+            {
+                if (_stateElapsedTime >= _catchJumpDuration + _catchShowTime)
+                {
+                    ShowReward(_catchReward.Id, _catchReward.Quantity);
+                    ChangeState(State.Idle);
+                }
+                break;
+            }
         }
     }
 
@@ -210,14 +228,13 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         }
         else if (Input.GetKeyDown(KeyCode.F))
         {
-            if (_state is State.Idle or State.Retrieving) return;
+            if (_state is State.Idle or State.Retrieving or State.Catching) return;
             LogManager.Log("[SpaceFishing] Panel: 낚시 취소");
             ChangeState(_state is State.Casting ? State.Idle : State.Retrieving);
         }
         else if (_state is State.Casting && !Input.GetKey(KeyCode.Space))
         {
-            var isHpUsed = UserData.Instance.TryUseUserHp(GameSetting.Instance.SpaceFishingCastHp);
-            ChangeState(isHpUsed ? State.Throwing : State.Idle);
+            ChangeState(State.Throwing);
         }
     }
 
@@ -252,11 +269,11 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                     var itemData = _targetShadow.ItemData;
                     var itemCount = Random.Range(itemData.CountMin, itemData.CountMax + 1);
                     UserData.Instance.AddReward(itemData.ProductItemId, itemCount);
-                    ShowReward(itemData.ProductItemId, itemCount);
+                    AddReward(itemData.ProductItemId, itemCount);
                     LogManager.Log($"[SpaceFishing] Panel: 낚시 성공 (id={itemData.ProductItemId}, count={itemCount})");
                     _targetShadow.Hide();
                     _targetShadow = null;
-                    ChangeState(State.Idle);
+                    ChangeState(State.Catching);
                 }
                 break;
             }
@@ -319,9 +336,9 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         popup.SetOnHideAction(HidePanel);
     }
 
-    private void ShowReward(int itemId, int quantity)
+    private void AddReward(int itemId, int quantity)
     {
-        _caughtCount++;
+        _catchReward = (itemId, quantity);
 
         var rewardIndex = _rewards.FindIndex(reward => reward.Id == itemId);
         if (rewardIndex < 0)
@@ -332,6 +349,11 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         {
             _rewards[rewardIndex] = (itemId, _rewards.GetAt(rewardIndex).Quantity + quantity);
         }
+    }
+
+    private void ShowReward(int itemId, int quantity)
+    {
+        _caughtCount++;
 
         if (_caughtCount <= _rewardThumbnails.Length)
         {
@@ -355,6 +377,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         _castGauge.gameObject.SetActive(_state is State.Casting);
         _timingGauge.gameObject.SetActive(_state is State.Timing or State.TimingResult);
         _reelGauge.gameObject.SetActive(_state is State.Reeling);
+        _catchThumbnail.gameObject.SetActive(_state is State.Catching);
 
         var isFishingFloatVisible = _state is not (State.Idle or State.Casting);
         _fishingFloatRectTransform.gameObject.SetActive(isFishingFloatVisible);
@@ -388,11 +411,12 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 var castDistance = Mathf.Lerp(_castMinDistance, _castMaxDistance, _castRatio);
                 var targetPosition = _fishingFloatRectTransform.anchoredPosition + _player.LookDirection * castDistance;
                 _fishingFloatRectTransform.position = _rodTipPoint.position;
-                _fishingFloatRectTransform.DOJumpAnchorPos(targetPosition, _throwJumpPower, ThrowJumpCount, _throwDuration)
+                _fishingFloatRectTransform.DOJumpAnchorPos(targetPosition, _throwJumpPower, JumpCount, _throwDuration)
                     .OnComplete(() =>
                     {
                         if (_castArea.OverlapPoint(_fishingFloatRectTransform.position))
                         {
+                            UserData.Instance.TryUseUserHp(GameSetting.Instance.SpaceFishingCastHp);
                             ChangeState(State.Waiting);
                         }
                         else
@@ -429,6 +453,15 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 _fishingLine.PlayBendRatio(0f, _lineBendDuration);
                 _reelRatio = _reelStartRatio;
                 _reelGauge.normalizedValue = _reelRatio;
+                break;
+            }
+            case State.Catching:
+            {
+                _catchThumbnail.SetData(_catchReward.Id, _catchReward.Quantity);
+                _fishingLine.PlayBendRatio(0f, _catchJumpDuration);
+                DOTween.Kill(_fishingFloatRectTransform);
+                var hangPosition = _fishingFloatRectTransform.parent.InverseTransformPoint(_rodTipPoint.position) + Vector3.down * _catchHangLength;
+                _fishingFloatRectTransform.DOLocalJump(hangPosition, _catchJumpPower, JumpCount, _catchJumpDuration);
                 break;
             }
             case State.Retrieving:
