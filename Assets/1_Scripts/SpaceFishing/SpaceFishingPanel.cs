@@ -11,6 +11,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         Throwing, // 찌 던지기
         ThrowFailed, // 낚시 영역 밖에 떨어진 찌를 잠시 보여주기
         Waiting, // 입질 기다리기
+        Biting, // 느낌표가 뜬 동안 스페이스바로 낚아채기
         Timing, // 타이밍 맞추기
         TimingResult, // 멈춘 바와 판정 결과를 잠시 보여주기
         Reeling, // 릴 감기 (연타)
@@ -49,7 +50,9 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     [SerializeField] private float _lineBendDuration = 0.3f;
 
     [Header("Bite")]
+    [SerializeField] private SpaceFishingShadow[] _shadows;
     [SerializeField] private float _biteWaitTime = 3f;
+    [SerializeField] private float _biteLimitTime = 1f;
 
     [Header("Timing")]
     [SerializeField] private SpaceFishingTimingGauge _timingGauge;
@@ -61,6 +64,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     [SerializeField, Range(0f, 1f)] private float _reelStartRatio = 0.3f;
     [SerializeField] private float _reelAmountPerPress = 0.08f;
     [SerializeField] private float _reelDecayPerSecond = 0.2f;
+    [SerializeField] private float _reelLimitTime = 20f;
 
     private const float MaxRatio = 1f;
     private const int ThrowJumpCount = 1;
@@ -69,6 +73,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
     private State _state = State.Idle;
     private float _stateElapsedTime;
     private float _castRatio;
+    private SpaceFishingShadow _targetShadow;
     private float _timingLineRatio;
     private bool _isTimingSuccess;
     private float _reelRatio;
@@ -86,6 +91,10 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         // 플레이어가 마지막으로 본 게이지 위치로 판정하도록 입력을 먼저 처리한다
         UpdateInput();
         _stateElapsedTime += Time.deltaTime;
+        foreach (var shadow in _shadows)
+        {
+            shadow.UpdateMove(Time.deltaTime);
+        }
         UpdateState();
     }
 
@@ -121,9 +130,22 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             }
             case State.Waiting:
             {
-                if (_stateElapsedTime >= _biteWaitTime)
+                if (_targetShadow == null)
                 {
-                    ChangeState(State.Timing);
+                    FindTargetShadow();
+                }
+                else if (_targetShadow.IsBiting)
+                {
+                    ChangeState(State.Biting);
+                }
+                break;
+            }
+            case State.Biting:
+            {
+                if (_stateElapsedTime >= _biteLimitTime)
+                {
+                    LogManager.Log("[SpaceFishing] Panel: 입질 놓침");
+                    ChangeState(State.Retrieving);
                 }
                 break;
             }
@@ -145,7 +167,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             {
                 _reelRatio = Mathf.Max(0f, _reelRatio - _reelDecayPerSecond * Time.deltaTime);
                 _reelGauge.normalizedValue = _reelRatio;
-                if (_reelRatio <= 0f)
+                if (_reelRatio <= 0f || _stateElapsedTime >= _reelLimitTime)
                 {
                     LogManager.Log("[SpaceFishing] Panel: 릴링 실패");
                     ChangeState(State.Retrieving);
@@ -153,6 +175,22 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 break;
             }
         }
+    }
+
+    private void FindTargetShadow()
+    {
+        var nearestDistance = float.MaxValue;
+        foreach (var shadow in _shadows)
+        {
+            if (!shadow.TryGetNoticeDistance(_fishingFloatRectTransform.position, out var distance)) continue;
+            if (distance >= nearestDistance) continue;
+
+            nearestDistance = distance;
+            _targetShadow = shadow;
+        }
+
+        if (_targetShadow == null) return;
+        _targetShadow.StartApproach(_fishingFloatRectTransform, _biteWaitTime);
     }
 
     private void UpdateInput()
@@ -189,6 +227,11 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 ChangeState(State.Casting);
                 break;
             }
+            case State.Biting:
+            {
+                ChangeState(State.Timing);
+                break;
+            }
             case State.Timing:
             {
                 _isTimingSuccess = _timingGauge.IsLineInZone();
@@ -203,6 +246,8 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
                 if (_reelRatio >= MaxRatio)
                 {
                     LogManager.Log("[SpaceFishing] Panel: 낚시 성공");
+                    _targetShadow.Hide();
+                    _targetShadow = null;
                     ChangeState(State.Idle);
                 }
                 break;
@@ -227,6 +272,10 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         _moreRewardButton.SetActive(false);
         ChangeState(State.Idle);
         _player.RefreshSkin();
+        foreach (var shadow in _shadows)
+        {
+            shadow.Hide();
+        }
     }
 
     protected override void OnHide()
@@ -245,9 +294,15 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
         _timingGauge.gameObject.SetActive(_state is State.Timing or State.TimingResult);
         _reelGauge.gameObject.SetActive(_state is State.Reeling);
 
-        var isFishingFloatVisible = _state is State.Throwing or State.ThrowFailed or State.Waiting or State.Timing or State.TimingResult or State.Reeling or State.Retrieving;
+        var isFishingFloatVisible = _state is not (State.Idle or State.Casting);
         _fishingFloatRectTransform.gameObject.SetActive(isFishingFloatVisible);
         _fishingLine.gameObject.SetActive(isFishingFloatVisible);
+
+        if (_state is State.Idle or State.Retrieving && _targetShadow != null)
+        {
+            _targetShadow.ReturnToSwim();
+            _targetShadow = null;
+        }
 
         switch (_state)
         {
@@ -301,6 +356,7 @@ public class SpaceFishingPanel : Panel<SpaceFishingPanel>
             }
             case State.Timing:
             {
+                _targetShadow.HideExclamation();
                 _timingLineRatio = 0f;
                 _timingGauge.SetRandomZone();
                 _timingGauge.SetLine(_timingLineRatio);
