@@ -29,6 +29,8 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
         GameTimeManager.Instance.OnIntervalChanged += OnIntervalChanged;
         GameTimeManager.Instance.OnEndDay -= OnEndDay;
         GameTimeManager.Instance.OnEndDay += OnEndDay;
+        UserData.Instance.OnFamiliarChanged -= OnFamiliarChanged;
+        UserData.Instance.OnFamiliarChanged += OnFamiliarChanged;
         OnApplicationResume -= HideUserCursor;
         OnApplicationResume += HideUserCursor;
     }
@@ -44,6 +46,10 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
         base.OnDestroy();
         DOTween.Kill(_toastMessageBackgrounds);
         OnApplicationResume -= HideUserCursor;
+        if (UserData.HasInstance)
+        {
+            UserData.Instance.OnFamiliarChanged -= OnFamiliarChanged;
+        }
     }
 
     protected override void Update()

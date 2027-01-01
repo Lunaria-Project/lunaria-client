@@ -22,6 +22,7 @@ public partial class GlobalManager
         public float Scale;
         public CursorLayout Layout;
         public bool ShowEffect;
+        public Vector2 TooltipOffset;
     }
     
     public enum CursorLayout
@@ -43,6 +44,8 @@ public partial class GlobalManager
     [SerializeField] private RectTransform[] _clickEffectRectTransforms;
 
     private readonly List<Sprite> _currentCursorSprites = new();
+    private CursorType _currentCursorType;
+    private Vector2 _currentTooltipOffset;
     private int _currentCursorIndex;
     private float _lastSpriteChangeTime;
     private Vector3 _lastMousePosition;
@@ -51,10 +54,25 @@ public partial class GlobalManager
 
     private const float _starEffectIdleDuration = 0.37f;
 
+    public Vector2 CurrentTooltipOffset => _currentTooltipOffset;
+
     public void SetDefaultCursor()
     {
-        //TODO(지선): 조건 체크해서 Default or DefaultEmpty
-        SetCursor(CursorType.Default);
+        SetCursor(GetDefaultCursorType());
+    }
+
+    private void OnFamiliarChanged()
+    {
+        // 미니게임 전용 커서를 쓰는 중에는 바꾸지 않는다
+        if (_currentCursorType is not (CursorType.Default or CursorType.DefaultEmpty)) return;
+        if (_currentCursorType == GetDefaultCursorType()) return;
+
+        SetDefaultCursor();
+    }
+
+    private static CursorType GetDefaultCursorType()
+    {
+        return UserData.Instance.HasSummonedFamiliar ? CursorType.Default : CursorType.DefaultEmpty;
     }
 
     public void SetCursor(CursorType cursorType)
@@ -65,6 +83,8 @@ public partial class GlobalManager
             LogManager.LogErrorPack("GlobalManager.Cursor: prefix를 찾을 수 없습니다.", cursorType);
             return;
         }
+        _currentCursorType = cursorType;
+        _currentTooltipOffset = data.TooltipOffset;
         _currentCursorSprites.AddRange(data.Sprites);
         if (_currentCursorSprites.IsNullOrEmpty())
         {

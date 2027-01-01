@@ -41,6 +41,7 @@ public partial class UserData // Familiar
 
     public IReadOnlyList<FamiliarInfo> Familiars => _userDataInfo.Familiars;
     public int UnlockedFamiliarSlotCount => _userDataInfo.UnlockedFamiliarSlotCount;
+    public bool HasSummonedFamiliar => _userDataInfo.Familiars.Exists(familiar => familiar.State is FamiliarState.Summoned);
 
     public bool TryAddFamiliar(int familiarCallItemId, bool showToastMessage = true)
     {
