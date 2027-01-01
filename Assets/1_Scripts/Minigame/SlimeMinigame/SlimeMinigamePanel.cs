@@ -155,7 +155,7 @@ public class SlimeMinigamePanel : Panel<SlimeMinigamePanel>
     private IEnumerator CoShowSlime()
     {
         var waitFirstSeconds = _config.GetShowDelayRandomSeconds(SlimeType.Level1);
-        yield return UniTask.Delay(TimeUtil.SecondsToMillis(waitFirstSeconds));
+        yield return UniTask.Delay(TimeUtil.SecondsToMillis(waitFirstSeconds)).ToCoroutine();
         while (true)
         {
             var randomDialogIndex = Random.Range(0, _slimeBlocks.Length);
@@ -172,7 +172,7 @@ public class SlimeMinigamePanel : Panel<SlimeMinigamePanel>
             var touchCount = _config.GetTouchCount(slimeType);
             var score = _config.GetScore(slimeType);
             yield return slimeBlock.Show(slimeType, touchCount, score, scale, delaySeconds).ToCoroutine();
-            yield return UniTask.WaitForSeconds(_config.GetHideDelayRandomSeconds());
+            yield return UniTask.WaitForSeconds(_config.GetHideDelayRandomSeconds()).ToCoroutine();
         }
     }
 
