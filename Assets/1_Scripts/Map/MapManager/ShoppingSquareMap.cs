@@ -7,8 +7,10 @@ public class ShoppingSquareMap : NormalMap
     [SerializeField] private Transform _cottonCandyShopPosition;
     [SerializeField] private Transform _libraryPosition;
     [SerializeField] private ShopObject[] _shopObjects;
+    [SerializeField] private ShortcutZone _shortcutZone;
     
     public ShopObject[] ShopObjects => _shopObjects;
+    public ShortcutZone ShortcutZone => _shortcutZone;
 
     public Vector2 GetPlayerPosition(ShopType type)
     {
