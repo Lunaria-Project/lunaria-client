@@ -78,8 +78,7 @@ public partial class GlobalManager
         }
         SetCameraSize(1);
 
-        GameTimeManager.Instance.Resume(this);
-        LoadingManager.Instance.HideLoading();
+        await FinishLoadingAsync();
     }
 
     private async UniTask GoToMyhomeAsync(LoadingType loadingType)
@@ -93,8 +92,7 @@ public partial class GlobalManager
         SetCameraSize(1);
         ResetCamaraPosition();
 
-        GameTimeManager.Instance.Resume(this);
-        LoadingManager.Instance.HideLoading();
+        await FinishLoadingAsync();
     }
 
     private async UniTask GoToShopAsync(ShopType shopType)
@@ -116,10 +114,18 @@ public partial class GlobalManager
         SetCameraSize(0.5f);
         ResetCamaraPosition();
 
-        GameTimeManager.Instance.Resume(this);
-        LoadingManager.Instance.HideLoading();
+        await FinishLoadingAsync();
 
         _currentShopType = shopType;
+    }
+
+    private async UniTask FinishLoadingAsync()
+    {
+        await UniTask.NextFrame(); // 이전 맵의 Destroy는 프레임 끝에 처리된다
+        await Resources.UnloadUnusedAssets();
+
+        GameTimeManager.Instance.Resume(this);
+        LoadingManager.Instance.HideLoading();
     }
 
     #endregion
