@@ -99,6 +99,18 @@ public class OptionPopup : EmptyParamPopup
         ChangeWindowSize(_windowSizeIndex + 1);
     }
 
+    public void OnTitleButtonClick()
+    {
+        var parameter = new SystemTwoButtonParameter
+        {
+            Description = "타이틀로 나갈까요?\n오늘 진행한 내용은 저장되지 않습니다.", // TODO: 로컬키로 교체
+            ConfirmButtonText = LocalizationKey.ConfirmButton,
+            CancelButtonText = LocalizationKey.CancelButton,
+            OnConfirm = GlobalManager.Instance.GoToTitle,
+        };
+        PopupManager.Instance.ShowPopup(PopupManager.Type.SystemButton, parameter);
+    }
+
     public void OnQuitButtonClick()
     {
         var parameter = new SystemTwoButtonParameter

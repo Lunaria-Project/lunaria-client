@@ -149,6 +149,28 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
 
     #endregion
 
+    #region Title
+
+    public void GoToTitle()
+    {
+        PopupManager.Instance.HideAllPopups().Forget();
+        HideTooltip();
+
+        _isDayRunning = false;
+        GameTimeManager.Instance.Clear();
+        ClearPreviousShortcut();
+
+        SetCameraSize(1);
+        ResetCamaraPosition();
+        SetCursor(CursorType.DefaultEmpty);
+
+        // 씬이 바뀌어도 남는 오브젝트라, 지우지 않으면 PlayScene을 다시 로드할 때 중복된다
+        Destroy(MapManager.Instance.gameObject);
+        PanelManager.Instance.ShowPanel(PanelManager.Type.TitleMain);
+    }
+
+    #endregion
+
     #region ToastMessage
 
     public void ShowToastMessage(string message, float showTimeSeconds = 0.8f)
@@ -283,6 +305,7 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
         if (!_isDayRunning) return false;
         if (IsMinigamePlaying) return false;
         if (_isShortcutInvoking) return false;
+        if (CutsceneManager.Instance.IsPlaying) return false;
         return true;
     }
 
