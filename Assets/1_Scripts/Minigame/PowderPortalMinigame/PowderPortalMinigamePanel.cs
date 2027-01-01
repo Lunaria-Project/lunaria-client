@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Lunaria;
+using Spine.Unity;
 using UnityEngine;
 
 public class PowderPortalMinigamePanel : Panel<PowderPortalMinigamePanel>
@@ -16,6 +17,7 @@ public class PowderPortalMinigamePanel : Panel<PowderPortalMinigamePanel>
     [SerializeField] private GameObject _feverEffectObject;
     [SerializeField] private PowderPortalScoreText[] _scoreTexts;
     [SerializeField] private Image _railImage;
+    [SerializeField] private SkeletonAnimation _playerSkeletonAnimation;
 
     private const float FadeOutDuration = 0.2f;
     private const int FeverComboCount = 10;
@@ -108,6 +110,7 @@ public class PowderPortalMinigamePanel : Panel<PowderPortalMinigamePanel>
         }
         GlobalManager.Instance.IsMinigamePlaying = true;
         GameTimeManager.Instance.Pause(this);
+        PlayerSpineSkinUtil.ApplyArtifactSkin(_playerSkeletonAnimation);
         Init();
     }
 
