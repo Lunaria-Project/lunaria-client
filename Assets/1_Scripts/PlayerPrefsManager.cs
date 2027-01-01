@@ -5,6 +5,8 @@ using UnityEngine;
 public enum PrefKey
 {
     ColliderVisualize,
+    LocalType,
+    WindowWidth,
 }
 
 public static class PlayerPrefsManager
@@ -14,11 +16,15 @@ public static class PlayerPrefsManager
     private static readonly Dictionary<PrefKey, string> KeyMap = new()
     {
         { PrefKey.ColliderVisualize, "ColliderVisualize" },
+        { PrefKey.LocalType, "LocalType" },
+        { PrefKey.WindowWidth, "WindowWidth" },
     };
 
     private static readonly Dictionary<PrefKey, int> DefaultMap = new()
     {
         { PrefKey.ColliderVisualize, 0 },
+        { PrefKey.LocalType, (int)GameData.LocalType.Ko },
+        { PrefKey.WindowWidth, 1600 },
     };
 
     // -------- int --------

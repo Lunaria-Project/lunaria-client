@@ -13,6 +13,14 @@ public class LocalizationImage : MonoBehaviour
     protected void Start()
     {
         ApplyLocalization();
+        GameData.Instance.OnLocalTypeChanged -= ApplyLocalization;
+        GameData.Instance.OnLocalTypeChanged += ApplyLocalization;
+    }
+
+    protected void OnDestroy()
+    {
+        if (!GameData.HasInstance) return;
+        GameData.Instance.OnLocalTypeChanged -= ApplyLocalization;
     }
 
     public void SetResourceKey(string resourceKey)
@@ -30,7 +38,7 @@ public class LocalizationImage : MonoBehaviour
         if (sprite == null)
         {
             LogManager.LogWarning($"[LocalizationImage] ApplyLocalization: 현지화 이미지가 없어 기본 언어로 대체합니다. key={localizedKey}");
-            sprite = ResourceManager.Instance.LoadSprite(localizedKey);
+            sprite = ResourceManager.Instance.LoadSprite($"{_resourceKey}{DefaultPostfix}");
         }
 
         if (sprite == null)
@@ -48,12 +56,12 @@ public class LocalizationImage : MonoBehaviour
 
     private static string GetLocalPostfix()
     {
-        return Application.systemLanguage switch
+        return GameData.Instance.CurrentLocalType switch
         {
-            SystemLanguage.Korean   => "_ko",
-            SystemLanguage.English  => "_en",
-            SystemLanguage.Japanese => "_ja",
-            _                       => DefaultPostfix,
+            GameData.LocalType.Ko => "_ko",
+            GameData.LocalType.En => "_en",
+            GameData.LocalType.Ja => "_ja",
+            _                     => DefaultPostfix,
         };
     }
 }

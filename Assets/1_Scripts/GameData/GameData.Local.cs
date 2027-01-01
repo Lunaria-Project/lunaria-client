@@ -71,17 +71,26 @@ public partial class GameData
 
     public string GetLocalString(string key)
     {
-        if (_localStringDictionaryCache.TryGetValue(key, out var value))
+        return TryGetLocalString(key, out var localString) ? localString : string.Empty;
+    }
+
+    public bool TryGetLocalString(string key, out string localString)
+    {
+        localString = string.Empty;
+        if (string.IsNullOrEmpty(key)) return false;
+        if (!_localStringDictionaryCache.TryGetValue(key, out var value)) return false;
+
+        localString = CurrentLocalType switch
         {
-            return CurrentLocalType switch
-            {
-                LocalType.Ko => value.ko,
-                LocalType.En => value.en,
-                LocalType.Ja => value.ja,
-                _ => string.Empty,
-            };
+            LocalType.Ko => value.ko,
+            LocalType.En => value.en,
+            LocalType.Ja => value.ja,
+            _            => value.ko,
+        };
+        if (string.IsNullOrEmpty(localString))
+        {
+            localString = value.ko ?? string.Empty;
         }
-        if (string.IsNullOrEmpty(key)) return string.Empty;
-        return string.Empty;
+        return true;
     }
 }

@@ -7,10 +7,24 @@ public partial class GameData : Singleton<GameData>
         Ko, En, Ja,
     }
     
+    public event Action OnLocalTypeChanged;
+
     public LocalType CurrentLocalType { get; private set; } = LocalType.Ko;
-    
+
+    public void SetLocalType(LocalType localType)
+    {
+        if (CurrentLocalType == localType) return;
+
+        PlayerPrefsManager.SetEnum(PrefKey.LocalType, localType);
+        // 이름, 대사 등은 로드 시점의 언어로 만들어지므로 데이터를 다시 로드한다
+        LoadGameData();
+        OnLocalTypeChanged?.Invoke();
+    }
+
     public void LoadGameData()
     {
+        CurrentLocalType = PlayerPrefsManager.GetEnum<LocalType>(PrefKey.LocalType);
+
         var jsonTexts = JsonDataLoader.LoadJsonTexts();
         var sheets = JsonDataLoader.LoadAllSheets(jsonTexts);
         if (sheets.IsNullOrEmpty())

@@ -7,23 +7,25 @@ public class LocalizationText : MonoBehaviour
 
     private Lunaria.Text _text;
 
-    private void Start()
+    protected void Start()
     {
         _text = GetComponent<Lunaria.Text>();
         ApplyLocalization();
+        GameData.Instance.OnLocalTypeChanged -= ApplyLocalization;
+        GameData.Instance.OnLocalTypeChanged += ApplyLocalization;
+    }
+
+    protected void OnDestroy()
+    {
+        if (!GameData.HasInstance) return;
+        GameData.Instance.OnLocalTypeChanged -= ApplyLocalization;
     }
 
     private void ApplyLocalization()
     {
         if (string.IsNullOrEmpty(_key)) return;
-        if (!GameData.Instance.TryGetLocalization(_key, out var localization)) return;
+        if (!GameData.Instance.TryGetLocalString(_key, out var localString)) return;
 
-        _text.text = GlobalManager.Instance.LocalType switch
-        {
-            GameData.LocalType.Ko => localization.Ko,
-            GameData.LocalType.En => localization.En,
-            GameData.LocalType.Ja => localization.Ja,
-            _ => localization.Ko,
-        };
+        _text.text = localString;
     }
 }

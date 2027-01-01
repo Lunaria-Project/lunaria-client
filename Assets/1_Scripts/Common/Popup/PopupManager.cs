@@ -22,7 +22,11 @@ public partial class PopupManager : SingletonMonoBehaviour<PopupManager>
     // 팝업을 닫은 키가 같은 프레임에 다른 Update에서 또 처리되는 것을 방지
     protected void LateUpdate()
     {
-        if (PopupList.Count <= 0) return;
+        if (PopupList.Count <= 0)
+        {
+            TryShowOptionPopup();
+            return;
+        }
         if (Time.frameCount == _lastShownFrame) return;
         if (InputManager.Instance.IsBlocked) return;
 
@@ -118,6 +122,16 @@ public partial class PopupManager : SingletonMonoBehaviour<PopupManager>
 
         UpdateBackground();
         await UniTask.NextFrame();
+    }
+
+    private void TryShowOptionPopup()
+    {
+        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (Time.frameCount == _lastShownFrame) return;
+        if (InputManager.Instance.IsBlocked) return;
+        if (!GlobalManager.Instance.CanShowOptionPopup()) return;
+
+        ShowPopupWithEmptyParameter(Type.Option);
     }
 
     private void UpdateBackground()

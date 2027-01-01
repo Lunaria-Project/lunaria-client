@@ -11,8 +11,6 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
     [SerializeField] private Image[] _toastMessageBackgrounds;
     [SerializeField] private Text _toastMessageText;
 
-    public GameData.LocalType LocalType = GameData.LocalType.Ko;
-
     public event Action OnApplicationPaused;
     public event Action OnApplicationResume;
     public event Action<bool> OnInventoryPopupShown;
@@ -273,6 +271,14 @@ public partial class GlobalManager : SingletonMonoBehaviour<GlobalManager>
     #endregion
 
     #region Popup
+
+    public bool CanShowOptionPopup()
+    {
+        if (!_isDayRunning) return false;
+        if (IsMinigamePlaying) return false;
+        if (_isShortcutInvoking) return false;
+        return true;
+    }
 
     public void NotifyInventoryPopupShown(bool isShown)
     {
