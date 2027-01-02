@@ -76,6 +76,7 @@ GameObject:
   - component: {fileID: 8621450798689201136}
   - component: {fileID: 9193823530178226357}
   - component: {fileID: 8090238446331516883}
+  - component: {fileID: 8176935435644791936}
   m_Layer: 5
   m_Name: 'txt_Broken_artifacts_fail '
   m_TagString: Untagged
@@ -83,6 +84,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8176935435644791936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160353008169371546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
+  _key: ArtifactFusionResultPopup.MaterialBroken
 --- !u!224 &8621450798689201136
 RectTransform:
   m_ObjectHideFlags: 0
@@ -517,6 +531,7 @@ GameObject:
   - component: {fileID: 2297320633026775059}
   - component: {fileID: 4731834310796045335}
   - component: {fileID: 3257506840535504019}
+  - component: {fileID: 1461173022928007322}
   m_Layer: 5
   m_Name: txt_Delete_artifacts_fail
   m_TagString: Untagged
@@ -524,6 +539,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
+--- !u!114 &1461173022928007322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310312482841516644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
+  _key: ArtifactFusionResultPopup.MaterialLost
 --- !u!224 &2297320633026775059
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1530,7 +1558,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
-  _key: 
+  _key: ArtifactFusionResultPopup.FailTitle
 --- !u!1 &2647808134387255003
 GameObject:
   m_ObjectHideFlags: 0
@@ -1829,7 +1857,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
-  _key: 
+  _key: ArtifactFusionResultPopup.CloseButton
 --- !u!1 &2834386529292904384
 GameObject:
   m_ObjectHideFlags: 0
@@ -1879,6 +1907,7 @@ GameObject:
   - component: {fileID: 1124263157097251755}
   - component: {fileID: 8487931598832689388}
   - component: {fileID: 3207601930603029718}
+  - component: {fileID: 5944243870755652492}
   m_Layer: 5
   m_Name: txt_Save_artifacts
   m_TagString: Untagged
@@ -1886,6 +1915,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
+--- !u!114 &5944243870755652492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2862699927279365818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
+  _key: ArtifactFusionResultPopup.MaterialPreserved
 --- !u!224 &1124263157097251755
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2530,7 +2572,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
-  _key: 
+  _key: ArtifactFusionResultPopup.RetryButton
 --- !u!1 &3713781310950407905
 GameObject:
   m_ObjectHideFlags: 0
@@ -2949,7 +2991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
-  _key: 
+  _key: ArtifactFusionResultPopup.RetryButton
 --- !u!1 &4138496846504966131
 GameObject:
   m_ObjectHideFlags: 0
@@ -3705,7 +3747,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
-  _key: 
+  _key: ArtifactFusionResultPopup.SuccessTitle
 --- !u!1 &5372995480642521314
 GameObject:
   m_ObjectHideFlags: 0
@@ -4412,7 +4454,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a8e92d6a52264d2a9fa9579e3e0acf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationText
-  _key: 
+  _key: ArtifactFusionResultPopup.ConfirmButton
 --- !u!1 &6229289058999228726
 GameObject:
   m_ObjectHideFlags: 0
