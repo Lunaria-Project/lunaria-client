@@ -20,15 +20,15 @@ public partial class GameData
 
     private void LoadLocalString(Dictionary<string, string> jsonTexts)
     {
-        const string LocalDataPath = "LocalData/LocalData.json";
+        const string LocalizationColumnPath = "GameData/LocalizationColumn.json";
         const string LocalizationPath = "GameData/Localization.json";
 
         _localStringDictionaryCache.Clear();
-        MergeLocalDataDictionary(jsonTexts, LocalDataPath);
+        MergeLocalizationColumnDictionary(jsonTexts, LocalizationColumnPath);
         MergeLocalizationRows(jsonTexts, LocalizationPath);
     }
 
-    private void MergeLocalDataDictionary(Dictionary<string, string> jsonTexts, string path)
+    private void MergeLocalizationColumnDictionary(Dictionary<string, string> jsonTexts, string path)
     {
         if (!jsonTexts.TryGetValue(path, out var jsonText))
         {
